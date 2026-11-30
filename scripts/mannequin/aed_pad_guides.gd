@@ -1,5 +1,5 @@
 extends Node3D
-## Visual pad-placement guidance only. Does not accept pads or advance CCBM.
+## Visual pad-placement guidance only. Does not accept pads or advance the scenario.
 ## All following lengths describe drawing style, not clinical tolerances.
 const GOLD := Color("ffe600")
 ## 14 Nov 2026 (headset: "the dashed lines near the armpit are not so visible"). The

@@ -1,6 +1,0 @@
-(define (problem naret-session)
-  (:domain naret-witness)
-  (:objects patient - object)
-  (:init)
-  (:goal (finished))
-)

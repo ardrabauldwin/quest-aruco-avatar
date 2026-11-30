@@ -40,8 +40,8 @@ class Interpreter extends Node:
 	func cancel_pending() -> void: pass
 	func interpret(text: String, _language: String, _context := "") -> void: asked.append(text)
 
-## CCBM as it answers a clear spoken report: the action goes back to main as "speech".
-class Ccbm extends Node:
+## The report gate as it answers a clear spoken report: the action goes back to main as "speech".
+class Gate extends Node:
 	var host: Node
 	## The two tasks (112, AED) must not wait for the step model: its answer comes later and
 	## is void when another step is accepted meanwhile (headset 21 Nov 2026).
@@ -348,10 +348,10 @@ func run() -> Array[String]:
 	host.add_child(host.llm)
 	host.observation_interpreter = Interpreter.new()
 	host.add_child(host.observation_interpreter)
-	var ccbm := Ccbm.new()
-	ccbm.host = host
-	host.ccbm = ccbm
-	host.add_child(ccbm)
+	var gate := Gate.new()
+	gate.host = host
+	host.report_gate = gate
+	host.add_child(gate)
 	host.interaction = NaretXRInteraction.new()
 	if host.ekg == null:
 		host.ekg = NaretEKG.new()
@@ -389,7 +389,7 @@ func run() -> Array[String]:
 	voices.free()
 	check(silent.is_empty(), "every spoken line has a recorded voice; without one: %s" % [silent])
 	check(_spoken.size() > 40, "the trainings said %d different lines" % _spoken.size())
-	check(ccbm.tasks_via_model == 0, "the 112 and AED tasks are taken directly, never through the step model (%d times)" % ccbm.tasks_via_model)
+	check(gate.tasks_via_model == 0, "the 112 and AED tasks are taken directly, never through the step model (%d times)" % gate.tasks_via_model)
 	for path in ["user://test_flow_choices.cfg", "user://test_flow_calibration.cfg"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	host.interaction.free()

@@ -1,6 +1,6 @@
 extends "res://tests/suite.gd"
 
-class Decisions extends "res://scripts/scenario/ccbm_bridge.gd":
+class Decisions extends "res://scripts/scenario/report_gate.gd":
 	var calls := 0
 	func _request(action: String) -> void:
 		calls += 1

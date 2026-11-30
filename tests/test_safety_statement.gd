@@ -59,8 +59,8 @@ class Interpreter extends Node:
 	func cancel_pending() -> void: pass
 	func interpret(text: String, _language: String, _context := "") -> void: asked.append(text)
 
-## CCBM as it answers an in-order spoken report: it hands the action back to main.
-class Ccbm extends Node:
+## The report gate as it answers an in-order spoken report: it hands the action back to main.
+class Gate extends Node:
 	var host: Node
 	func observe_action(action: String) -> bool:
 		host._on_action(action, {"source": "speech"})
@@ -125,10 +125,10 @@ func run() -> Array[String]:
 	var interpreter := Interpreter.new()
 	host.observation_interpreter = interpreter
 	host.add_child(interpreter)
-	var ccbm := Ccbm.new()
-	ccbm.host = host
-	host.ccbm = ccbm
-	host.add_child(ccbm)
+	var gate := Gate.new()
+	gate.host = host
+	host.report_gate = gate
+	host.add_child(gate)
 	host.director = load("res://scripts/scenario/single_witness_director.gd").new()
 	host.add_child(host.director)
 	host.director.configure(host.scenario, host.get_node("Bystanders/Anna"), host.get_node("Bystanders/Marek"), host.mannequin, null)

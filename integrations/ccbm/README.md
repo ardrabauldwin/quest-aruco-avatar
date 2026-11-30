@@ -20,6 +20,9 @@ Logs: `build/ccbm_linux_setup.log`, `build/ccbm_native_build.log`,
 The AED model with the breath counter (reported-breaths 0..256) had 18,518 states;
 since 27 Nov 2026 the pair of breaths is one predicate (one-breath, actions
 ventilation_first / ventilation_second) and the state space has 158 states.
+Since 30 Nov 2026 the handover/recovery end the exercise in one state (all CPR/AED
+details cleared; 76 finished states became 1), and the breath pair restarts when
+the AED takes over (attach, shock, no shock, reassess): 55 states.
 build.sh and build_android.py now start from an empty build folder, because stale
 objects from a previous model are not recompiled. The successful analyser output
 was printed during validation; `ccbm_native_build.log` retains the earlier

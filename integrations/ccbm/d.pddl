@@ -6,6 +6,9 @@
                ; 27 Nov 2026: one breath of the pair given. Replaces the counter
                ; (reported-breaths 0..256), which no precondition used and which
                ; grew the state space from 158 to 18,518 states.
+               ; 30 Nov 2026: the handover/recovery end the exercise in ONE state
+               ; (all CPR/AED details cleared), and the breath pair restarts when the
+               ; AED takes over (ERC: CPR resumes with compressions): 158 -> 55 states.
                (one-breath))
   (:action begin_check
     :precondition (not (assessing)) :effect (assessing)
@@ -35,7 +38,8 @@
     :precondition (and (compressing) (one-breath) (not (compression-only)) (not (aed-paused)) (not (finished)))
     :effect (not (one-breath)) :observation (seeVentilation 0))
   (:action handover
-    :precondition (and (breathing-checked) (not (finished))) :effect (finished)
+    :precondition (and (breathing-checked) (not (finished)))
+    :effect (and (finished) (not (compressing)) (not (compression-only)) (not (one-breath)) (not (aed-requested)) (not (aed-attached)) (not (aed-paused)) (not (analysis-cleared)) (not (analyzed)) (not (shock-needed)) (not (no-shock)) (not (shock-cleared)))
     :observation (seeHandover 0))
 
   (:action request_aed
@@ -43,7 +47,7 @@
     :effect (aed-requested) :observation (seeRequestAED 0))
   (:action attach_aed
     :precondition (and (breathing-checked) (not (aed-attached)) (not (finished)))
-    :effect (and (aed-attached) (aed-paused) (not (compressing))) :observation (seeAttachAED 0))
+    :effect (and (aed-attached) (aed-paused) (not (compressing)) (not (one-breath))) :observation (seeAttachAED 0))
   (:action clear_for_analysis
     :precondition (and (aed-paused) (aed-attached) (not (analysis-cleared)) (not (analyzed)) (not (finished)))
     :effect (analysis-cleared) :observation (seeClear 0))
@@ -61,17 +65,18 @@
     :effect (shock-cleared) :observation (seeClear 0))
   (:action shock
     :precondition (and (aed-paused) (shock-needed) (shock-cleared) (not (finished)))
-    :effect (and (not (aed-paused)) (not (compressing)) (not (analysis-cleared)) (not (analyzed)) (not (shock-needed)) (not (no-shock)) (not (shock-cleared))) :observation (seeShock 0))
+    :effect (and (not (aed-paused)) (not (compressing)) (not (analysis-cleared)) (not (analyzed)) (not (shock-needed)) (not (no-shock)) (not (shock-cleared)) (not (one-breath))) :observation (seeShock 0))
   (:action resume_cpr
     :precondition (and (aed-paused) (no-shock) (not (finished)))
-    :effect (and (not (aed-paused)) (not (compressing)) (not (analysis-cleared)) (not (analyzed)) (not (shock-needed)) (not (no-shock)) (not (shock-cleared))) :observation (seeResume 0))
+    :effect (and (not (aed-paused)) (not (compressing)) (not (analysis-cleared)) (not (analyzed)) (not (shock-needed)) (not (no-shock)) (not (shock-cleared)) (not (one-breath))) :observation (seeResume 0))
   (:action reassess
     :precondition (and (aed-attached) (not (aed-paused)) (not (finished)))
-    :effect (and (aed-paused) (not (compressing)) (not (analysis-cleared)) (not (analyzed)) (not (shock-needed)) (not (no-shock)) (not (shock-cleared))) :observation (seeReassess 0))
+    :effect (and (aed-paused) (not (compressing)) (not (analysis-cleared)) (not (analyzed)) (not (shock-needed)) (not (no-shock)) (not (shock-cleared)) (not (one-breath))) :observation (seeReassess 0))
   (:action patient_contact
     :precondition (and (aed-paused) (aed-attached) (or (analysis-cleared) (analyzed) (shock-needed) (no-shock) (shock-cleared)) (not (finished)))
     :effect (and (not (analysis-cleared)) (not (analyzed)) (not (shock-needed)) (not (no-shock)) (not (shock-cleared))) :observation (seeContact 0))
   (:action recovery
     :precondition (and (aed-paused) (no-shock) (not (finished)))
-    :effect (finished) :observation (seeRecovery 0))
+    :effect (and (finished) (not (compressing)) (not (compression-only)) (not (one-breath)) (not (aed-requested)) (not (aed-attached)) (not (aed-paused)) (not (analysis-cleared)) (not (analyzed)) (not (shock-needed)) (not (no-shock)) (not (shock-cleared)))
+    :observation (seeRecovery 0))
 )

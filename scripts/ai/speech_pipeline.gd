@@ -1,6 +1,6 @@
 extends Node
 ## The speech pipeline after the rules: one cloud classification per utterance, and the
-## pending yes/no confirmation. Meaning extraction only; CCBM and the scenario still decide
+## pending yes/no confirmation. Meaning extraction only; the scenario still decides
 ## progression. Merged on 11 Nov 2026 from observation_interpreter.gd (the classifier),
 ## speech_confirmation.gd (the Confirmation class below) and asr_correction_proposal.gd,
 ## whose second cloud call was dropped.

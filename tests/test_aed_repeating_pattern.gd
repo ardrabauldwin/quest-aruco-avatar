@@ -1,13 +1,9 @@
 extends "res://tests/suite.gd"
-const Bridge = preload("res://scripts/scenario/ccbm_bridge.gd")
 
 func run() -> Array[String]:
 	failures.clear()
 	for only_compressions in [false, true]:
 		var scenario := NaretScenario.new()
-		var bridge := Bridge.new()
-		bridge.configure(scenario)
-		scenario.event_recorded.connect(bridge.observe_accepted)
 		scenario.start()
 		for action in ["begin_check", "check_responsiveness", "call_emergency", "check_breathing"]:
 			check(scenario.submit_action(action), "CPR preparation " + action)
@@ -22,8 +18,6 @@ func run() -> Array[String]:
 			check(scenario.submit_action("analyze_rhythm"), "analysis for decision %d" % i)
 			results.append(scenario.shock_advised)
 			check(scenario.shock_advised == expected[i], "fixed shock/shock/no-shock decision %d" % i)
-			var code := "shock_advised" if expected[i] else "no_shock_advised"
-			check(bridge._history[-1] == code, "CCBM sees actual scripted decision %d" % i)
 			if i == 2:
 				# Contact after a no-shock result must not consume that pattern entry.
 				scenario.submit_action("patient_contact", {"source":"hand_tracking"})
@@ -53,6 +47,5 @@ func run() -> Array[String]:
 		check(scenario.state == NaretScenario.State.RECOVERY and scenario.outcome == "simulated_handover", "exercise ends explicitly")
 		scenario.start()
 		check(scenario.aed_decisions_completed == 0 and scenario.shock_count == 0 and scenario.shock_advised, "restart returns to first pattern entry")
-		bridge.free()
 		scenario.free()
 	return failures

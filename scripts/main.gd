@@ -8,7 +8,7 @@ extends Node3D
 @onready var xr_camera: XRCamera3D = $XROrigin3D/XRCamera3D
 @onready var desktop_camera: Camera3D = $DesktopCamera
 var scenario: NaretScenario
-var ccbm: Node
+var report_gate: Node
 var observation_interpreter: Node
 var ekg: NaretEKG
 var api: NaretUniAPIClient
@@ -94,13 +94,11 @@ func _ready() -> void:
 	scenario.cpr_witness_only = false
 	scenario.observation_driven = true
 	add_child(scenario)
-	ccbm = preload("res://scripts/scenario/ccbm_bridge.gd").new()
-	ccbm.configure(scenario)
-	add_child(ccbm)
-	ccbm.decision.connect(_on_action)
-	ccbm.status_changed.connect(_on_ccbm_status)
-	ccbm.tracking_updated.connect(func(posterior: Dictionary):
-		print("NARET_CCBM_TRACK action=", posterior.get("action", ""), " probability=", posterior.get("probability", 0), " observations=", posterior.get("observation_count", 0)))
+	report_gate = preload("res://scripts/scenario/report_gate.gd").new()
+	report_gate.configure(scenario)
+	add_child(report_gate)
+	report_gate.decision.connect(_on_action)
+	report_gate.status_changed.connect(_on_report_status)
 	ekg = NaretEKG.new()
 	add_child(ekg)
 	ekg.set_rhythm(NaretEKG.Rhythm.VF)
@@ -1658,7 +1656,7 @@ func _fresh_start() -> void:
 	_toast(NaretLanguage.ui("Neustart: Boden, Brust und Platzierung zurückgesetzt", "Od nowa: podłoga, klatka i ustawienie zresetowane", _language))
 
 func _on_spoken_action(action: String) -> void:
-	ccbm.observe_action(action)
+	report_gate.observe_action(action)
 
 func _try_pending_training_start() -> void:
 	if _pending_training_action.is_empty() or anchor == null or not anchor.locked: return
@@ -1822,11 +1820,10 @@ func _continue_sequence() -> void:
 		var next_action: String = _pending_sequence.pop_front()
 		if next_action in scenario.get_available_actions():
 			print("NARET_SEQUENCE next=", next_action)
-			ccbm.observe_action(next_action)
+			report_gate.observe_action(next_action)
 			return
 
 func _on_event(event: Dictionary) -> void:
-	if ccbm: ccbm.observe_accepted(event)
 	if event.get("accepted", false) and not _pending_sequence.is_empty():
 		_continue_sequence()
 	score.record(event)
@@ -2079,7 +2076,7 @@ func _on_transcript(text: String) -> void:
 		_record_speech_status("heard")
 		print("NARET_TRANSCRIPT ", text.left(160))
 		_speech_confirmation.clear()
-		ccbm.observe_breath_pair()
+		report_gate.observe_breath_pair()
 		return
 	# Both helpers in one sentence: Marek is sent at once (he answers first), and the rest
 	# of the sentence goes on as the call to Anna.
@@ -2095,7 +2092,7 @@ func _on_transcript(text: String) -> void:
 		# recognised as the double request).
 		if "call_emergency" in scenario.get_available_actions():
 			_speech_confirmation.clear()
-			ccbm.observe_action("call_emergency")
+			report_gate.observe_action("call_emergency")
 			return
 		text = Spoken.without_aed_clause(text)
 		if text.strip_edges().is_empty(): return
@@ -2131,7 +2128,7 @@ func _on_transcript(text: String) -> void:
 		if safety == "safe":
 			print("NARET_SAFETY safe")
 			_speech_confirmation.clear()
-			ccbm.observe_action("begin_check")
+			report_gate.observe_action("begin_check")
 			return
 		if safety == "unsafe":
 			# The instructor answers from the deviation guide: remove the danger, move him, or keep
@@ -2156,16 +2153,16 @@ func _on_transcript(text: String) -> void:
 			if audio_manager and not _smoke_mode:
 				audio_manager.speak(answer, _language, "", "instructor")
 			if _unsafe_reports >= 2:
-				ccbm.observe_action("begin_check")
+				report_gate.observe_action("begin_check")
 			return
 	if _language in ["en", "de", "pl"]:
 		var context := _confirmation_context()
 		var interpreted: Dictionary = _speech_confirmation.evaluate(text, context, scenario.get_available_actions(), Time.get_ticks_msec(), _language)
 		if interpreted.has("action"):
 			if interpreted.get("breaths", 1) == 2:
-				ccbm.observe_breath_pair()
+				report_gate.observe_breath_pair()
 			else:
-				ccbm.observe_action(str(interpreted.action))
+				report_gate.observe_action(str(interpreted.action))
 			return
 		if interpreted.has("proposal"):
 			var candidate := str(interpreted.proposal)
@@ -2179,8 +2176,8 @@ func _on_transcript(text: String) -> void:
 			_toast(str(interpreted.message))
 			audio_manager.speak(str(interpreted.message), _language, "", "instructor")
 			return
-	# Progression observations go to CCBM, never to Anna's generated action field.
-	if ccbm and ccbm.observe_speech(text): return
+	# Step reports go to the report gate, never to Anna's generated action field.
+	if report_gate and report_gate.observe_speech(text): return
 	observation_interpreter.interpret(text, bystander_language(), _confirmation_context())
 
 func _confirmation_context() -> String:
@@ -2304,21 +2301,16 @@ func _on_reply(reply: Dictionary) -> void:
 	_show_reply(str(reply.get("text", "")), str(reply.get("source", "")))
 	audio_manager.speak(str(reply.get("text", "")), str(reply.get("language", bystander_language())), str(reply.get("clip_key", "")), speaker)
 
-func _on_ccbm_status(status: String) -> void:
-	print("NARET_CCBM_STATUS ", status)
+func _on_report_status(status: String) -> void:
+	print("NARET_REPORT_STATUS ", status)
 	_record_speech_status(status)
 	var messages := {
-		"ccbm_tracking_unavailable": ["Aktivitätserkennung derzeit nicht verfügbar.", "Rozpoznawanie czynności jest chwilowo niedostępne.", "Activity tracking is currently unavailable."],
-		"ccbm_unavailable": ["CCBM nicht verbunden. Schritt nicht bestätigt.", "CCBM nie jest połączony. Krok niepotwierdzony.", "CCBM unavailable: step not confirmed."],
-		"ccbm_busy_repeat": ["Bitte warten, dann wiederholen.", "Poczekaj, potem powtórz.", "Please wait, then repeat."],
-		"ccbm_uncertain_repeat": ["Nicht eindeutig. Bitte wiederholen.", "Niepewne. Powtórz.", "Uncertain observation: please repeat."],
-		"ccbm_out_of_order": ["Dieser Schritt ist jetzt nicht verfügbar.", "Ten krok nie jest teraz dostępny.", "That step is not available yet."],
-		"ccbm_session_limit": ["Sitzungslimit erreicht.", "Osiągnięto limit sesji.", "Session observation limit reached."],
-		"ccbm_accepted": ["Gesprochene Meldung angenommen.", "Przyjęto zgłoszenie głosowe.", "Spoken report accepted."]
+		"report_out_of_order": ["Dieser Schritt ist jetzt nicht verfügbar.", "Ten krok nie jest teraz dostępny.", "That step is not available yet."],
+		"report_accepted": ["Gesprochene Meldung angenommen.", "Przyjęto zgłoszenie głosowe.", "Spoken report accepted."]
 	}
 	var index := 2 if _language == "en" else (1 if _language == "pl" else 0)
 	var message := str(messages.get(status, [status, status, status])[index])
-	if status in ["ccbm_out_of_order", "ccbm_uncertain_repeat"]:
+	if status == "report_out_of_order":
 		_pending_sequence.clear()
 		message = NaretTrainingCoach.feedback(scenario, _last_heard_report, status, _language)
 		if not _smoke_mode: audio_manager.speak(message, _language, "", "instructor")

@@ -10,7 +10,7 @@ func run() -> Array[String]:
 	check(Coach.step(scenario) == "safety", "Safety first")
 	scenario.submit_action("begin_check")
 	check(Coach.step(scenario) == "response", "Responsiveness next")
-	var explanation := Coach.feedback(scenario, "The scene is safe.", "ccbm_out_of_order", "en")
+	var explanation := Coach.feedback(scenario, "The scene is safe.", "report_out_of_order", "en")
 	check("already reported" in explanation and "responds" in explanation, "Repeated safety report explains current responsiveness task")
 	scenario.submit_action("check_responsiveness")
 	check(Coach.step(scenario) == "call", "Call before breathing")

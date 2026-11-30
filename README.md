@@ -9,8 +9,10 @@ This repository contains browseable source files, not just an APK or ZIP. It com
 - `scripts/main.gd`: app wiring, dialogue, progression and character placement.
 - `scripts/tracking/`: marker fusion, startup placement, viewer gate and spatial alignment.
 - `scripts/ai/`: microphone/audio handling, conversation and observation interpretation.
-- `scripts/scenario/ccbm_bridge.gd`: observation-to-CCBM integration.
-- `integrations/ccbm/`: PDDL model, observation callbacks and native engine wrapper.
+- `scripts/scenario/scenario_controller.gd`: scenario states, step rules and error codes.
+- `scripts/scenario/report_gate.gd`: spoken step reports, accepted when the scenario allows the step.
+- CCBM was removed on branch `ardra/no-ccbm-20261130` (30 Nov 2026); the model and native
+  engine remain on `ardra/combined-20261121`. Older docs in `docs/` still describe it.
 - `integrations/finetuning/`: interpreter training/serving scripts and synthetic development data.
 - `scenes/main.tscn`: patient, Anna and instructor scene composition.
 - `tools/local_dialogue_server.py`: PC-side dialogue and speech service.
@@ -27,4 +29,4 @@ The local export helper uses Godot 4.7.1. Some inherited documentation mentions 
 
 API credentials, device calibration, microphone/session recordings, machine-local build outputs and recovered real-transcript training experiments are excluded. Configure private settings separately. The excluded v5 experiment files mean those experiments are not fully reproducible from this snapshot alone.
 
-Live speech, generated conversation and CCBM currently require configured PC services; the APK is not a self-contained offline AI deployment. Character placement, speech interpretation and latency still have known limitations. The standalone experimental sensor/audio recorder discussed for the study has not yet been implemented.
+Live speech and generated conversation currently require configured services; the APK is not a self-contained offline AI deployment. Character placement, speech interpretation and latency still have known limitations. The standalone experimental sensor/audio recorder discussed for the study has not yet been implemented.

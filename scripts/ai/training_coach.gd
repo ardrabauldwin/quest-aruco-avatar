@@ -123,7 +123,7 @@ static func context(scenario: NaretScenario, language: String) -> Dictionary:
 
 static func feedback(scenario: NaretScenario, report: String, status: String, language: String) -> String:
 	var key := step(scenario)
-	var repeated_safety := status == "ccbm_out_of_order" and key == "response" and preload("res://scripts/scenario/spoken_observation.gd").action_for(report) == "begin_check"
+	var repeated_safety := status == "report_out_of_order" and key == "response" and preload("res://scripts/scenario/spoken_observation.gd").action_for(report) == "begin_check"
 	var introductions := {
 		"en": "You already reported that the scene is safe. We are now checking whether he responds. " if repeated_safety else "That report does not confirm the current check. ",
 		"de": "Sie haben bereits gemeldet, dass die Umgebung sicher ist. Jetzt prüfen wir seine Reaktion. " if repeated_safety else "Diese Meldung bestätigt die aktuelle Prüfung nicht. ",

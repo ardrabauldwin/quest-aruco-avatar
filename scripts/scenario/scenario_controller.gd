@@ -296,8 +296,6 @@ func _record(action: String, accepted: bool, details: Dictionary) -> void:
 			measurements[key] = details[key]
 	if details.get("source", "") in ["desktop", "controller", "hand_tracking", "mannequin_sensor", "speech", "test", "bystander"]:
 		measurements["source"] = details["source"]
-	if details.get("inference_engine", "") == "ccbm":
-		measurements["inference_engine"] = "ccbm"
 	if details.get("evidence_kind", "") == "spoken_report":
 		measurements["evidence_kind"] = "spoken_report"
 	event_recorded.emit({"sequence": _event_sequence, "elapsed_s": snappedf(elapsed, 0.001), "action": action, "accepted": accepted, "state": get_state_name(), "reason": last_error, "details": measurements})

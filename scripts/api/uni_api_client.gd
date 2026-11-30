@@ -30,6 +30,7 @@ var llm_timeout_s := 15.0
 ## fails too the trainee is told to say it again.
 const CLOUD_ASR_DEADLINE_S := 40.0
 var asr_timeout_s := CLOUD_ASR_DEADLINE_S
+var vad_silence_ms := 1200
 var offline := false
 # Optional PC recogniser reached through adb reverse. Never send cloud credentials.
 var local_asr_url := ""
@@ -79,6 +80,10 @@ func configure() -> void:
 	# Dialogue/voice fallback stays short; speech has its own deadline.
 	timeout_s = clampf(float(settings.get("timeout_s", 2.0)), 0.1, 2.0)
 	llm_timeout_s = clampf(float(settings.get("llm_timeout_s", 15.0)), 1.0, 30.0)
+	# Trailing silence that ends an utterance (30 Nov 2026): 1200 ms unless the device
+	# config says otherwise, so a shorter wait can be compared on the headset without
+	# a new build. Kept above the 500 ms early-recognition point.
+	vad_silence_ms = clampi(int(settings.get("vad_silence_ms", 1200)), 600, 2000)
 	asr_timeout_s = float(settings.get("asr_timeout_s", CLOUD_ASR_DEADLINE_S))
 	# A saved 0 meant "no limit" in older configuration files: that is the hang.
 	if not is_finite(asr_timeout_s) or asr_timeout_s <= 0.0: asr_timeout_s = CLOUD_ASR_DEADLINE_S

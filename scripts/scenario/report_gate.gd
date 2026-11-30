@@ -59,6 +59,7 @@ func observe_breath_pair() -> bool:
 	return true
 
 func _request(action: String) -> void:
+	print("NARET_T event=report_decided ms=%d action=%s" % [Time.get_ticks_msec(), action])
 	decision.emit(action, {"source": "speech", "measurement_verified": false,
 		"evidence_kind": "spoken_report"})
 	status_changed.emit("report_accepted")

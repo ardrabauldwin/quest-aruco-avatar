@@ -71,6 +71,10 @@ signal _spec_finished
 func configure(api_client: NaretUniAPIClient) -> void:
 	_api = api_client
 
+## The trailing silence that ends an utterance: the device setting, else VAD_SILENCE_MS.
+func _silence_limit_ms() -> int:
+	return _api.vad_silence_ms if is_instance_valid(_api) else VAD_SILENCE_MS
+
 
 func _ready() -> void:
 	# Configure with the shared client before speech. Standalone use is supported.
@@ -310,7 +314,10 @@ func update_voice_activity(level: float, now: int) -> void:
 		return
 	if _silence_start == 0:
 		_silence_start = now
-	elif now - _silence_start > VAD_SILENCE_MS:
+	elif now - _silence_start > _silence_limit_ms():
+		# Latency log (30 Nov 2026): the last voiced moment and the end of the wait.
+		print("NARET_T event=speech_end ms=%d" % _silence_start)
+		print("NARET_T event=recording_end ms=%d silence_ms=%d" % [now, _silence_limit_ms()])
 		end_recording()
 	elif now - _silence_start > SPECULATE_SILENCE_MS and _spec_for < 0 and not _spec_running:
 		_speculate()
@@ -426,6 +433,7 @@ func _finish_with_speculation(id: int, wav: PackedByteArray) -> void:
 		_transcribe_audio(wav)
 		return
 	print("NARET_ASR_EARLY used")
+	print("NARET_T event=asr_done ms=%d early=true" % Time.get_ticks_msec())
 	recognition_language = str(_spec_result.get("language", language))
 	_transcribing = false
 	_handle_transcription(result)
@@ -443,6 +451,7 @@ func _transcribe_audio(wav: PackedByteArray) -> void:
 	var result: Dictionary = await _api.transcribe(wav, recognition_language)
 	if generation != _capture_generation: return
 	_transcribing = false
+	print("NARET_T event=asr_done ms=%d early=false" % Time.get_ticks_msec())
 	_handle_transcription(result)
 
 func _handle_transcription(result: Dictionary) -> void:
@@ -643,6 +652,7 @@ func _play_next() -> void:
 	var player := _players[_player_index]
 	player.stream = item["stream"]
 	player.play()
+	print("NARET_T event=playback_start ms=%d speaker=%s text=%s" % [Time.get_ticks_msec(), str(item.get("speaker", "")), str(item["text"]).left(40)])
 	current_text = str(item["text"])
 	_current_urgent = bool(item.get("urgent", false))
 	if _current_urgent: _answer_asked_ms = 0

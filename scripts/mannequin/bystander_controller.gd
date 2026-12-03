@@ -144,7 +144,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if _walk_target != Vector3.INF:
+		_shuffle_target = Vector3.INF
 		_walk(delta)
+	elif _shuffle_target != Vector3.INF:
+		_shuffle(delta)
 	elif camera and patient and not facing_locked:
 		_face_scene(camera.global_position, delta)
 	if is_instance_valid(_rig) and _rig.has_gaze() and camera:
@@ -152,6 +155,21 @@ func _process(delta: float) -> void:
 
 	_keep_feet_on_floor()
 
+const SHUFFLE_SPEED: = 0.45
+var _shuffle_target: = Vector3.INF
+func shuffle_to(target: Vector3) -> void :
+	_shuffle_target = Vector3(target.x, global_position.y, target.z)
+func is_shuffling() -> bool:
+	return _shuffle_target != Vector3.INF
+func _shuffle(delta: float) -> void :
+	var offset: = _shuffle_target - global_position
+	offset.y = 0.0
+	if offset.length() < 0.02:
+		_shuffle_target = Vector3.INF
+		if is_instance_valid(_rig): _rig.set_posture(_task_posture)
+		return
+	if is_instance_valid(_rig): _rig.set_posture("walk", 0.35)
+	_step_solid(offset.normalized() * minf(SHUFFLE_SPEED * delta, offset.length()), delta)
 func _gaze_point(trainee: Vector3, delta: float) -> Vector3:
 	## Talking means eye contact. Otherwise glance between the trainee's face and
 	## the patient's chest, lingering on the trainee, like someone following the CPR.
@@ -329,6 +347,7 @@ func is_walking() -> bool:
 func halt(at: Vector3 = Vector3.INF) -> void:
 	## Ends a walk without `arrived`; with a point, stands there (floor height kept).
 	_route.clear()
+	_shuffle_target = Vector3.INF
 	_walk_target = Vector3.INF
 	_speed = 0.0
 	if at != Vector3.INF:
@@ -603,6 +622,7 @@ func set_mouth_bands(bands: Vector3) -> void:
 func place_on_floor(spot: Transform3D) -> void:
 	## The scan supplies floor height. Offset the model's feet, not its origin,
 	## onto that floor; this also accommodates different male/female mesh origins.
+	_shuffle_target = Vector3.INF
 	global_transform = spot
 	var lowest := INF
 	for child in $Model.find_children("*", "MeshInstance3D", true, false):

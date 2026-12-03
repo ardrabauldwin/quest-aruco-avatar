@@ -29,11 +29,17 @@ signal occlusion_requested(mode: String)
 signal marker_gizmos_toggled(visible: bool)
 ## Forget floor/chest measurements and placement and begin afresh, in the app.
 signal fresh_start_requested
+signal sensor_log_requested(on: bool)
+signal take_requested(start: bool)
 var _controls: Node3D
 var _reposition_key: Key3D
 var _large_align: Key3D
 var _floor_key: Key3D
 var _scan_key: Key3D
+var _sensor_key: Key3D
+var _take_key: Key3D
+var _sensor_on: = false
+var _take_on: = false
 var _scan_on := false
 var _hands_key: Key3D
 var _hands_on := false
@@ -523,9 +529,9 @@ func _build_cuff() -> void:
 	_place_on_cuff(_debug_menu, 38.0, CUFF_ROW_Y[0])
 	# Headset review 2026-10-29: a wrong floor touch put everything on the ceiling with
 	# no way back but reinstalling. One key resets measurements and placement.
-	_fresh_key = _key(NaretLanguage.ui("Neu-
-start", "Od
-nowa", language), Vector2(0.024, 0.026), "key", func(): fresh_start_requested.emit(), _cuff)
+	_fresh_key = _key(NaretLanguage.ui("""Neu-
+start""", "Od\r\nnowa"\
+	, language), Vector2(0.024, 0.026), "key", func(): fresh_start_requested.emit(), _cuff)
 	_fresh_key.label.font_size = 19
 	_fresh_key.set_accent(RED, Color.TRANSPARENT)
 	_place_on_cuff(_fresh_key, 0.0, CUFF_ROW_Y[1])
@@ -605,11 +611,15 @@ func _build_debug_controls() -> void:
 	# Real-world occlusion: off → room (patient excluded) → all.
 	_occlusion_key = _key("", DEBUG_KEY_SIZE, "key", func():
 		occlusion_requested.emit(OCCLUSION_CYCLE[(OCCLUSION_CYCLE.find(occlusion) + 1) % OCCLUSION_CYCLE.size()]), _debug_choices)
-	var keys: Array[Key3D] = [_gizmos_key, _hands_key, _scan_key, _occlusion_key]
+	_sensor_key = _key("", DEBUG_KEY_SIZE, "key", func(): sensor_log_requested.emit( not _sensor_on), _debug_choices)
+	_take_key = _key("", DEBUG_KEY_SIZE, "key", func(): take_requested.emit( not _take_on), _debug_choices)
+	var keys: Array[Key3D] = [_gizmos_key, _hands_key, _scan_key, _occlusion_key, _sensor_key, _take_key]
 	# The cuff's +X is the wearer's right; the grid faces out like the cuff's front
 	# and starts 1 cm past the Export key at 76°, so a poke cannot hit both.
 	for i in keys.size():
-		keys[i].position = Vector3(0.078 + (i % 2) * 0.042, CUFF_ROW_Y[0 if i < 2 else 1], CUFF_R_M * 0.3)
+		var column: = 2 if i >= 4 else i % 2
+		var row: = (i - 4) if i >= 4 else (0 if i < 2 else 1)
+		keys[i].position = Vector3(0.078 + column * 0.042, CUFF_ROW_Y[row], CUFF_R_M * 0.3)
 		keys[i].label.font_size = 18
 	_refresh_scan()
 
@@ -883,9 +893,9 @@ func set_language(value: String) -> void:
 	_large_align.set_text(NaretLanguage.ui("Kalibrierung speichern", "Zapisz kalibrację", language))
 	_floor_key.set_text(NaretLanguage.ui("Boden", "Podłoga", language))
 	if _fresh_key:
-		_fresh_key.set_text(NaretLanguage.ui("Neu-
-start", "Od
-nowa", language))
+		_fresh_key.set_text(NaretLanguage.ui("""Neu-
+start""", "Od\r\nnowa"\
+		, language))
 	_refresh_scan()
 	_refresh_mode()
 	_refresh_mic()
@@ -910,6 +920,10 @@ func _refresh_scan() -> void:
 	_refresh_toggle(_scan_key, NaretLanguage.ui("Scan", "Skan", language), _scan_on)
 	_refresh_toggle(_hands_key, NaretLanguage.ui("Hände", "Dłonie", language), _hands_on)
 	_refresh_toggle(_gizmos_key, NaretLanguage.ui("Gizmos", "Gizmo", language), _gizmos_on)
+	_refresh_toggle(_sensor_key, NaretLanguage.ui("Sensor-Log", "Log czujn.", language), _sensor_on)
+	if _take_key:
+		_take_key.set_text(("● REC" if _take_on else NaretLanguage.ui("Aufnahme", "Nagraj", language)))
+		_take_key.set_accent(RED if _take_on else GLOW, Color(RED, 0.55) if _take_on else Color.TRANSPARENT)
 	if _ring_key:
 		_ring_key.set_text(NaretLanguage.ui("Ring\nanwenden", "Pierścień\nzastosuj", language))
 	if _occlusion_key:
@@ -925,6 +939,14 @@ func _refresh_scan() -> void:
 func set_gizmos_on(on: bool) -> void:
 	## Reflects a gizmo state set by main (e.g. on by default while reviewing placement).
 	_gizmos_on = on
+	_refresh_scan()
+func set_sensor_log(url: String) -> void :
+	_sensor_on = not url.is_empty()
+	_refresh_scan()
+	if _sensor_on:
+		show_notice(url.trim_prefix("http://").replace("/?pin=", "  PIN "))
+func set_take(recording: bool) -> void :
+	_take_on = recording
 	_refresh_scan()
 
 func set_occlusion(value: String) -> void:

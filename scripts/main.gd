@@ -450,6 +450,7 @@ func _build_xr_ui() -> void:
 	hand_menu.sternum_landmark_apply_requested.connect(_apply_sternum_landmark)
 	hand_menu.occlusion_requested.connect(_set_occlusion)
 	hand_menu.fresh_start_requested.connect(_fresh_start)
+	_add_sensor_logger()
 	_set_occlusion(xr.occlusion)
 	hand_menu.menu_shown_changed.connect(func(shown: bool): interaction.set_menu_hand(0 if shown else -1))
 	_info_viewport = SubViewport.new()
@@ -1501,6 +1502,43 @@ func _process(delta: float) -> void:
 		_spot_timer = 0.0
 		_place_bystanders()
 
+	if xr.active: _keep_personal_space()
+var _personal_space: = {}
+func _keep_personal_space() -> void :
+	var head: = Vector2(xr_camera.global_position.x, xr_camera.global_position.z)
+	for person in _speaker_people():
+		var key: = str(person.name)
+		var state: Dictionary = _personal_space.get(key, {})
+		var marek_busy: bool = person == $Bystanders / Marek and director != null\
+		and (director.fetching or director.away or director.presenting or director.marek_compressing or director.phase != "")
+		if not person.visible or person.is_walking() or marek_busy or person._task_posture != "":
+			_personal_space.erase(key)
+			continue
+		if person.is_shuffling():
+			continue
+		if state.is_empty() or not state.stepped:
+			state = {"home": person.global_position, "stepped": false}
+		var home: Vector3 = state.home
+		var choice: = NaretPersonalSpace.decide(Vector2(home.x, home.z), head, state.stepped)
+		if choice.target != null:
+			var target: Vector2 = choice.target
+			if choice.stepped and not _personal_step_free(target, person):
+				target = Vector2(home.x, home.z).lerp(target, 0.5)
+				if not _personal_step_free(target, person): target = Vector2.INF
+			if target != Vector2.INF:
+				person.shuffle_to(Vector3(target.x, home.y, target.y))
+				state.stepped = choice.stepped
+		_personal_space[key] = state
+func _personal_step_free(point: Vector2, person: NaretBystander) -> bool:
+	if _off_the_patient(point) != point: return false
+	if _default_character_spots.has("AED") and point.distance_to(_stool_centre()) < 0.45: return false
+	for other in _speaker_people():
+		if other != person and other.visible and point.distance_to(Vector2(other.global_position.x, other.global_position.z)) < 0.5:
+			return false
+	if room != null and room.available:
+		for rect: Rect2 in room.obstacle_footprints():
+			if rect.grow(PERSON_RADIUS_M).has_point(point): return false
+	return true
 func _update_controller_alignment(delta: float) -> void:
 	if anchor.manual_reposition_only:
 		return
@@ -1844,6 +1882,61 @@ func _opening_line() -> String:
 	return NaretLanguage.text("bystander.default", bystander_language())
 
 
+var sensor_logger: NaretSensorLogger
+func _add_sensor_logger() -> void :
+	sensor_logger = NaretSensorLogger.new()
+	sensor_logger.name = "SensorLogger"
+	add_child(sensor_logger)
+	sensor_logger.configure(origin, mannequin.sternum, scenario)
+	sensor_logger.state_changed.connect( func(on: bool, url: String):
+		if hand_menu: hand_menu.set_sensor_log(url)
+		print("NARET_SENSOR_LOG ", "on port %d" % int(url.get_slice(":", 2).get_slice("/", 0)) if on else "off"))
+	sensor_logger.take_changed.connect( func(recording: bool):
+		if hand_menu: hand_menu.set_take(recording))
+	if hand_menu:
+		hand_menu.sensor_log_requested.connect( func(on: bool): sensor_logger.set_active(on))
+		hand_menu.take_requested.connect( func(start: bool):
+			if start:
+				sensor_logger.set_active(true)
+				sensor_logger.new_take({"source": "wrist_menu"})
+			else:
+				sensor_logger.stop_take())
+	sensor_logger.context = func() -> Dictionary:
+		return {"state": scenario.get_state_name(), "n": scenario.compressions, 
+			"cycle": scenario.cycle_compressions, "step": NaretTrainingCoach.step(scenario), 
+			"marker": tracker.status if tracker else "", "anchored": anchor.locked, 
+			"mode": interaction.counter_mode if interaction else "", 
+			"det_n": interaction.detector.count if interaction else 0, 
+			"det_p": snappedf(interaction.detector.probability, 0.01) if interaction else 0.0, 
+			"det_rate": snappedf(interaction.detector.rate_bpm, 1) if interaction else 0.0}
+	sensor_logger.status_extra = func() -> Dictionary:
+		return {"state": scenario.get_state_name(), "compressions": scenario.compressions, "language": _language, 
+			"marker": tracker.status if tracker else "", "anchored": anchor.locked, 
+			"metronome": interaction.metronome_bpm() if interaction else 0, "muted": AudioServer.is_bus_mute(0)}
+	sensor_logger.control_requested.connect(_on_sensor_log_control)
+	if interaction:
+		interaction.compression_measured.connect( func(depth: float, rate: float, correct: bool):
+			sensor_logger.log_line("detected", {"depth": snappedf(depth, 0.0001), "rate": snappedf(rate, 0.1), "correct": correct}))
+		interaction.placement_changed.connect( func(correct: bool): sensor_logger.log_line("placement", {"correct": correct}))
+		interaction.metronome_beat.connect( func(bpm: int): sensor_logger.log_line("beat", {"bpm": bpm}))
+	if qcpr:
+		qcpr.compression_measured.connect( func(depth_mm: float, rate: float, recoil: bool, _quality: Dictionary):
+			sensor_logger.log_line("qcpr", {"depth_mm": depth_mm, "rate": rate, "recoil": recoil}))
+func _on_sensor_log_control(command: String, args: Dictionary) -> void :
+	match command:
+		"cpr":
+			_on_action("start")
+			for action in ["begin_check", "check_responsiveness", "call_emergency", "check_breathing", "compression_only"]:
+				_on_action(action, {"source": "desktop"})
+		"scenario":
+			_on_action("start")
+		"language":
+			var lang: = str(args.get("lang", "en"))
+			if lang in NaretLanguage.SUPPORTED: _set_language(lang)
+		"mute":
+			AudioServer.set_bus_mute(0, args.get("on", "1") == "1")
+		"metronome":
+			if interaction: interaction.set_metronome_bpm(int(args.get("bpm", "0")))
 func _set_language(language: String) -> void:
 	_language = language
 	scenario.language = language
@@ -1953,6 +2046,7 @@ func _apply_language() -> void:
 		hand_menu.set_language(_language)
 		hand_menu.set_mode(_mode)
 	if xr_info: xr_info.set_language(_language)
+	if interaction: interaction.set_hud_language(_language)
 	_toast("")
 	_on_tracking_status(_last_tracking_status)
 	_on_service_status(_last_service_status)

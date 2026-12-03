@@ -239,6 +239,7 @@ func _ready() -> void:
 	if chest: breathing.configure(chest)
 	_collect_skin(model)
 	_apply_pallor(1.0)
+	_set_eyes_closed(1.0)
 	var skeletons := model.find_children("*", "Skeleton3D", true, false)
 	if not skeletons.is_empty():
 		_tilt_modifier = HeadTilt.new()
@@ -456,10 +457,20 @@ func set_recovered(recovered: bool) -> void:
 	_recovered = recovered
 	_breath_clock = 0.0
 	pupils.set_dilation(0.4 if recovered else 1.0)
+	create_tween().tween_method(_set_eyes_closed, eyes_closed, 0.0 if recovered else 1.0, 0.12 if recovered else 0.6)
 	create_tween().tween_method(_apply_pallor, _pallor, 0.0 if recovered else 1.0, 6.0 if recovered else 0.5)
 	if not recovered:
 		_rig.clear_gaze()
 
+var eyes_closed: = 0.0
+func _set_eyes_closed(amount: float) -> void :
+	eyes_closed = amount
+	for mesh: MeshInstance3D in $Model.find_children("*", "MeshInstance3D", true, false):
+		var key: = mesh.find_blend_shape_by_name("eyes_closed")
+		if key >= 0:
+			mesh.set_blend_shape_value(key, amount)
+	for pupil in _eyes:
+		pupil.visible = amount < 0.5
 func _process(delta: float) -> void:
 	_refresh_overlay()
 	_step_press(delta)

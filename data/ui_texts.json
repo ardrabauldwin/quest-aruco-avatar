@@ -313,7 +313,8 @@
     "Verifizierte Frequenzen: %d/%d im Zielbereich 100–120/min.": "Verified rates: %d/%d within the 100-120/min target range.",
     "Für den nächsten Durchlauf": "For your next attempt",
     "Bei fehlender Reaktion normale Atmung höchstens 10 s prüfen. 112 und AED organisieren. 30:2, 100–120/min, 5–6 cm und vollständige Entlastung. Nach AED-Schock oder Entscheidung gegen einen Schock sofort weiterdrücken.": "For an unresponsive person, check normal breathing for no more than 10 seconds. Arrange 112 and an AED. Use 30:2, 100-120/min, 5-6 cm and full recoil. Resume compressions immediately after an AED shock or a no-shock decision.",
-    "Nicht passender Schritt": "Inappropriate step"
+    "Nicht passender Schritt": "Inappropriate step",
+    "Sensor-Log": "Sensor log"
   },
   "status": {
     "desktop_preview": {

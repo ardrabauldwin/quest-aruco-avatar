@@ -226,10 +226,10 @@
   },
   "marek_take_aed": {
     "speaker": "marek",
-    "de": "Hier ist der AED!",
-    "pl": "Tu jest AED!",
+    "de": "Hier sind der Defibrillator und der Beatmungsbeutel!",
+    "pl": "Oto defibrylator i worek do oddychania!",
     "style": "[out of breath]",
-    "en": "Here is the defibrillator!"
+    "en": "Here are the defibrillator and the breathing bag!"
   },
   "aed_press_shock": {
     "speaker": "aed",

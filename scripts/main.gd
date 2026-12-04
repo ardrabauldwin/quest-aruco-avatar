@@ -1498,6 +1498,7 @@ func _process(delta: float) -> void:
 		_update_pad_coach()
 		_update_breaths_gate()
 		_update_breath_feedback()
+		_update_aed_line()
 		# An errand that ends without the delivery still leaves the mask on its place.
 		if bvm and bvm.is_carried() and director and not director.presenting: bvm.set_down_on_spot()
 	# Stall detector (2026-11-03): two Java out-of-memory crashes came from camera frames
@@ -1645,6 +1646,7 @@ func _clear_training_session() -> void:
 	_unclassified_spoken_step = ""
 	_last_heard_report = ""
 	_aed_announced = false
+	_aed_line_waiting = false
 	_breaths_held = false
 	_last_compression_ms = 0
 	if interaction: interaction.rearm_cpr_cycle()
@@ -2028,8 +2030,30 @@ func _aed_before_breaths() -> bool:
 	# as usual, nobody waits for him (4 Dec 2026).
 	return scenario.aed_available
 
+## 4 Dec 2026 ("the equipment should already be within reach when the first 30 finish
+## ... avoid a time gap"): Marek sets it down at about the 26th stroke and says so; the
+## dispatcher's "The AED is here. Switch it on now" waits for "30 compressions completed"
+## and follows it at once, so the trainee is not called off the chest at 26.
+var _aed_line_waiting := false
+const AED_LINE_IDLE_MS := 6000 # No stroke this long: the line is said anyway.
+
 func _announce_aed_arrival() -> void:
 	_aed_announced = true
+	if NaretTrainingCoach.step(scenario) == "compressions" and not scenario.compression_only 			and scenario.cycle_compressions < 30 and Time.get_ticks_msec() - _last_compression_ms < AED_LINE_IDLE_MS:
+		_aed_line_waiting = true
+		print("NARET_AED arrived at count=%d, line after the 30" % scenario.cycle_compressions)
+		return
+	_say_aed_line()
+
+func _update_aed_line() -> void:
+	if not _aed_line_waiting: return
+	var step := NaretTrainingCoach.step(scenario)
+	if step == "compressions" and Time.get_ticks_msec() - _last_compression_ms < AED_LINE_IDLE_MS: return
+	if step == "breaths": return # _announce_coach_step says it after "30 compressions completed".
+	_say_aed_line()
+
+func _say_aed_line() -> void:
+	_aed_line_waiting = false
 	# A breaths instruction still waiting would now be wrong: the AED comes first.
 	if audio_manager and NaretTrainingCoach.step(scenario) == "breaths":
 		audio_manager.drop_waiting_instructions()
@@ -2583,6 +2607,7 @@ func _announce_coach_step() -> void:
 	# ahead of the step instruction and never plays two at once.
 	if key == "breaths":
 		audio_manager.speak(NaretLanguage.text("coach.thirty_done", _language), _language, "", "instructor_request")
+		if _aed_line_waiting: _say_aed_line()
 		if _aed_before_breaths():
 			_last_coach_step = key
 			_unclassified_spoken_step = ""

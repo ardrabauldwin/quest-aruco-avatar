@@ -7,6 +7,12 @@ signal lifted
 signal pressed(depth_m: float)
 
 const MIN_PRESS_INTERVAL_S := 0.3
+## 4 Dec 2026 (headset log: the 30th stroke was not counted): the only tracked palm
+## dropped out for a moment, the counter said "hands lifted" at once and the stroke under
+## way was lost. A gap this short keeps the hands placed; when the same palm is seen again
+## back near its rest, the stroke it started is counted.
+const LOST_GRACE_S := 1.0
+var _gap_s := 0.0
 var calibration_locked := false
 var state := "waiting"
 var hand := ""
@@ -67,6 +73,10 @@ func update(delta: float, left: Dictionary, right: Dictionary) -> void:
 	for side in ["left", "right"]:
 		if _usable(side, hands): candidates.append(side)
 	if candidates.is_empty():
+		if state == "placed" and _gap_s + delta <= LOST_GRACE_S:
+			_gap_s += delta
+			return
+		_gap_s = 0.0
 		if state == "placed": lifted.emit()
 		state = "waiting"
 		hand = ""
@@ -75,6 +85,7 @@ func update(delta: float, left: Dictionary, right: Dictionary) -> void:
 		_source = ""
 		_recovering = calibration_locked
 		return
+	_gap_s = 0.0
 	var chosen := hand if hand in candidates else candidates[0]
 	# Choose the upper measured hand on acquisition, not a fixed left preference.
 	# During a stroke the established handoff rules preserve the shared phase.

@@ -55,7 +55,7 @@ func run() -> Array[String]:
 	helper.free()
 	scenario.free()
 	main.free()
-	check(load("res://scripts/scenario/aed_helper_director.gd").RETURN_BY_COMPRESSION < 30, "Marek turns back before the 30th compression")
+	check(load("res://scripts/scenario/aed_helper_director.gd").SET_DOWN_AT < 30, "Marek is back before the 30th compression")
 	# Marek fetches both, in every language.
 	var lines: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/bystander_lines.json"))
 	check(str(lines.marek_go_aed.en) == "I'll get both the defibrillator and the breathing equipment.", "Marek's line, word for word")

@@ -33,17 +33,27 @@ extends "res://scripts/scenario/single_witness_director.gd"
 ## 8 -> 5 s (4 Dec 2026, "Marek returns shortly before the first 30 are completed"):
 ## with 8 s he set the AED down at about compression 30, as the breaths began.
 const HELPER_FETCH_S := 5.0
-## He turns back at the latest at this compression of the first cycle, so that the AED
-## and the mask are down a few compressions before the 30 are complete.
-## 20 -> 15 (4 Dec 2026, "by 30 he puts everything down, so next can always be the
-## defibrillator"): back with a margin. Still on his way at 30, the breaths are given.
-const RETURN_BY_COMPRESSION := 15
 ## He is asked at the call for help now (13 Nov 2026), so 15 s would bring him back
 ## during the breathing check, before a single compression. He comes back when the
 ## first set is nearly done: he starts walking in at this stroke and the device is on
 ## the stool about when the 30th is given, in the pause where the breaths would be.
 ## The AED is used at once; the first breaths follow the next 30 compressions.
-var return_after_compressions := 10
+## -1 (default): he turns back by the count, at the stroke that puts the device and the
+## mask on the stool at SET_DOWN_AT (return_start_compression). 0 or more: a fixed stroke,
+## after HELPER_FETCH_S (tests).
+var return_after_compressions := -1
+## 4 Dec 2026 ("he places the AED and breathing equipment on the stool around compression
+## 25 or 26 ... start his return early enough"): the stroke at which both are down, so
+## they are within reach when the 30th is given.
+const SET_DOWN_AT := 25
+## The trainee's pace: the mean of the last strokes, 0.6 s (100/min) until there are three.
+const DEFAULT_STROKE_S := 0.6
+const STROKE_S_MIN := 0.4
+const STROKE_S_MAX := 1.0
+const PACE_STROKES := 5
+## Slack on top of his walk and bend, so a slightly faster trainee does not reach 30 first.
+const RETURN_MARGIN_S := 0.5
+var _stroke_times: Array[float] = []
 ## If nobody presses at all he still comes, this long after HELPER_FETCH_S.
 const RETURN_ANYWAY_S := 90.0
 const ANNOUNCE_S := 1.8
@@ -134,6 +144,12 @@ func _on_event(event: Dictionary) -> void:
 	if event.get("action") == "compression" and (event.get("details", {}) as Dictionary).get("source", "") != "bystander":
 		_hands_t = _t
 	if not event.get("accepted", false): return
+	if event.get("action") == "compression":
+		# A new set or a pause starts the pace afresh.
+		if scenario.cycle_compressions <= 1 or (not _stroke_times.is_empty() and _t - _stroke_times[-1] > 3.0):
+			_stroke_times.clear()
+		_stroke_times.append(_t)
+		if _stroke_times.size() > PACE_STROKES + 1: _stroke_times.pop_front()
 	if event.get("action") == "request_aed" and not fetching and not delivered:
 		fetching = true
 		_return_at = _t + HELPER_FETCH_S
@@ -143,6 +159,36 @@ func _on_event(event: Dictionary) -> void:
 			_has_spot_home = true
 			marek.attention = "trainee"
 		_enter("announce", ANNOUNCE_S)
+
+func stroke_interval() -> float:
+	## Seconds per compression over the last PACE_STROKES strokes of this set.
+	if _stroke_times.size() < 3: return DEFAULT_STROKE_S
+	var n := _stroke_times.size() - 1
+	return clampf((_stroke_times[-1] - _stroke_times[0]) / n, STROKE_S_MIN, STROKE_S_MAX)
+
+func return_seconds() -> float:
+	## From where he waits out of sight to the device on the stool: the walk at his
+	## speed, the bend, and a margin.
+	var stand := _set_down_stand()
+	var metres := Vector2(marek.global_position.x - stand.x, marek.global_position.z - stand.z).length()
+	return metres / NaretBystander.WALK_SPEED + BEND_S + RETURN_MARGIN_S
+
+func return_start_compression() -> int:
+	## The stroke at which he sets off: as many strokes before SET_DOWN_AT as the
+	## trainee gives while he walks in and bends (3 s at 0.6 s a stroke: 5 earlier).
+	return SET_DOWN_AT - ceili(return_seconds() / stroke_interval())
+
+func _time_to_return() -> bool:
+	if _t >= _return_at + RETURN_ANYWAY_S: return true # Nobody presses: he comes anyway.
+	if return_after_compressions >= 0:
+		if _t < _return_at: return false
+		return scenario.cycles > 0 or scenario.cycle_compressions >= return_after_compressions or scenario.compressions >= return_after_compressions
+	# The first set ended while he was away: he comes at once.
+	if scenario.cycles > 0: return true
+	var start := return_start_compression()
+	if scenario.cycle_compressions < start: return false
+	print("NARET_HELPER return at=%d start=%d stroke_s=%.2f walk_s=%.1f target=%d" % [scenario.cycle_compressions, start, stroke_interval(), return_seconds(), SET_DOWN_AT])
+	return true
 
 func _enter(next: String, seconds: float) -> void:
 	phase = next
@@ -304,10 +350,8 @@ func advance(delta: float) -> void:
 			marek.visible = false
 			_enter("away", 0.0)
 		"away":
-			if _t < _return_at and scenario.cycle_compressions < RETURN_BY_COMPRESSION: return
 			if scenario.state not in [NaretScenario.State.CALL_HELP, NaretScenario.State.CPR]: return
-			var pressed_enough: bool = scenario.cycles > 0 or scenario.cycle_compressions >= return_after_compressions or scenario.compressions >= return_after_compressions
-			if not pressed_enough and _t < _return_at + RETURN_ANYWAY_S: return
+			if not _time_to_return(): return
 			# Main allocates the device's fallback place against current geometry.
 			if not delivery_ready.is_valid() or not delivery_ready.call(): return
 			away = false

@@ -1083,16 +1083,6 @@
       "generator": "cloud tts-1 bm_george"
     },
     {
-      "key": "marek_take_aed",
-      "language": "en",
-      "speaker": "marek",
-      "text": "Here is the defibrillator!",
-      "file": "tts_en/marek_take_aed.wav",
-      "duration_s": 2.24,
-      "sha256": "fe1d247be10996cdd4ac183daa5e4ea438c48f4a2a5ec1fa64dcd4034a782f6f",
-      "generator": "cloud tts-1 bm_george"
-    },
-    {
       "key": "aed_pads",
       "language": "de",
       "speaker": "aed",
@@ -1243,16 +1233,6 @@
       "generator": "piper de_DE-thorsten-medium, pitch -9 %"
     },
     {
-      "key": "marek_take_aed",
-      "language": "de",
-      "speaker": "marek",
-      "text": "Hier ist der AED!",
-      "file": "tts_de/marek_take_aed.wav",
-      "duration_s": 1.278,
-      "sha256": "a6bd21e0cec081459a3f955808ada59d4e1c124c5eb10f65df3870ca3d82eca9",
-      "generator": "piper de_DE-thorsten-medium, pitch -9 %"
-    },
-    {
       "key": "marek_go_aed",
       "language": "pl",
       "speaker": "marek",
@@ -1260,16 +1240,6 @@
       "file": "tts_pl/marek_go_aed.wav",
       "duration_s": 3.429,
       "sha256": "6c6ec5e9f4cfa5f54f6358793eb8af72d4068bdc6f0ce50d07574a3e32e31160",
-      "generator": "piper pl_PL-darkman-medium, pitch -9 %"
-    },
-    {
-      "key": "marek_take_aed",
-      "language": "pl",
-      "speaker": "marek",
-      "text": "Tu jest AED!",
-      "file": "tts_pl/marek_take_aed.wav",
-      "duration_s": 1.417,
-      "sha256": "a4add9dff70a270504c54ce29d40b6af9c520783adb87aa648339a56179c0a3a",
       "generator": "piper pl_PL-darkman-medium, pitch -9 %"
     },
     {
@@ -1281,6 +1251,36 @@
       "duration_s": 3.757,
       "sha256": "c9e2eab59b523025228647725ef2d8293f7b27656249d790a85f1485d022ce05",
       "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_take_aed",
+      "language": "en",
+      "speaker": "marek",
+      "text": "Here are the defibrillator and the breathing bag!",
+      "file": "tts_en/marek_take_aed.wav",
+      "duration_s": 3.41,
+      "sha256": "75fa5b31d4458bdfb5322cc9b210609544ef7a7ac08bdd46c0c51fa361c23ce2",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_take_aed",
+      "language": "de",
+      "speaker": "marek",
+      "text": "Hier sind der Defibrillator und der Beatmungsbeutel!",
+      "file": "tts_de/marek_take_aed.wav",
+      "duration_s": 3.05,
+      "sha256": "5abbf4337539808185ff83ddac2290bd7268a16f3f10204723685e80cda70c17",
+      "generator": "piper de_DE-thorsten-medium, pitch -9 %"
+    },
+    {
+      "key": "marek_take_aed",
+      "language": "pl",
+      "speaker": "marek",
+      "text": "Oto defibrylator i worek do oddychania!",
+      "file": "tts_pl/marek_take_aed.wav",
+      "duration_s": 3.075,
+      "sha256": "6da3dca53b661efda3b641c4f6566e1b058180ed67de78c7ee14468137f12359",
+      "generator": "piper pl_PL-darkman-medium, pitch -9 %"
     }
   ]
 }

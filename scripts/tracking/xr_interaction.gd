@@ -110,7 +110,8 @@ func configure(mannequin: NaretMannequin, xr_origin: XROrigin3D) -> void:
 		var motion: RefCounted = _zone.get("motion_session")
 		# The scenario owns breathing pauses; disable the standalone demo scheduler.
 		motion.set("automatic_breathing_pause", false)
-		motion.set("metronome_enabled", true)
+		# 4 Dec 2026 ("only play metronome during CPR"): off until the compression step.
+		motion.set("metronome_enabled", false)
 		motion.connect("beat_requested", func(): metronome_beat.emit(int(motion.get("target_bpm"))))
 		_zone.get_node("CollisionShape3D").position = Vector3.ZERO
 		# Keep the user's original hand-zone dimensions and acceptance logic.
@@ -191,6 +192,20 @@ func set_cpr_enabled(value: bool) -> void:
 	_last_frame_ms = 0
 
 var _metronome_off := false
+## 4 Dec 2026: the beat (110/min) plays only while compressions are due; main.gd sets this.
+var _metronome_step := false
+
+func _metronome_should_play() -> bool:
+	return _metronome_step and not _audio_busy and not _metronome_off
+
+## True only in the compression steps: anywhere else the beat is silent.
+func set_metronome_step(value: bool) -> void:
+	if value == _metronome_step: return
+	_metronome_step = value
+	if _zone == null: return
+	_zone.get("motion_session").set("metronome_enabled", _metronome_should_play())
+	if not value:
+		_zone.get("_metronome").stop()
 
 ## The beep's pace, or 0 when it is switched off (sensor log web page).
 func metronome_bpm() -> int:
@@ -204,7 +219,7 @@ func set_metronome_bpm(bpm: int) -> void:
 	_metronome_off = bpm <= 0
 	if not _metronome_off:
 		motion.set("target_bpm", clampf(float(bpm), 100.0, 120.0))
-	motion.set("metronome_enabled", not _audio_busy and not _metronome_off)
+	motion.set("metronome_enabled", _metronome_should_play())
 
 func set_aed_active(value: bool) -> void:
 	aed_active = value
@@ -213,7 +228,7 @@ func set_aed_active(value: bool) -> void:
 func set_audio_busy(value: bool) -> void:
 	_audio_busy = value
 	if _zone == null: return
-	_zone.get("motion_session").set("metronome_enabled", not value and not _metronome_off)
+	_zone.get("motion_session").set("metronome_enabled", _metronome_should_play())
 	if value:
 		_zone.get("_metronome").stop()
 

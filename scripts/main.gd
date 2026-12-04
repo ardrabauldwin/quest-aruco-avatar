@@ -1477,6 +1477,7 @@ func _process(delta: float) -> void:
 	if interaction and scenario:
 		var compressing := NaretTrainingCoach.step(scenario) in ["compressions", "compression_only"]
 		interaction.set_cpr_feedback_visible(compressing)
+		interaction.set_metronome_step(compressing)
 		mannequin.heart_on_press = compressing
 	if not scenario: return
 	_try_pending_training_start()

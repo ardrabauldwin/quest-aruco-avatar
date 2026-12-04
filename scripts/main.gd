@@ -1983,7 +1983,11 @@ func _update_breaths_gate() -> void:
 ## The AED is there and not yet on the patient: pads and the AED's sequence come before
 ## any breaths (4 Dec 2026).
 func _aed_before_breaths() -> bool:
-	return scenario != null and scenario.aed_available and not scenario.aed_attached and not scenario.compression_only
+	if scenario == null or scenario.compression_only or scenario.aed_attached: return false
+	if scenario.aed_available: return true
+	# Marek is still on his way with the AED and the mask (4 Dec 2026: "next can always be
+	# the defibrillator"): the first breaths wait for him, they are never given in between.
+	return director != null and bool(director.get("fetching")) and not bool(director.get("delivered"))
 
 func _announce_aed_arrival() -> void:
 	_aed_announced = true

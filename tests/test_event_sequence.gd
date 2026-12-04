@@ -41,6 +41,18 @@ func run() -> Array[String]:
 	check(main_source.contains('if action == "ventilation" and _aed_before_breaths():'), "a breath during pad placement is not counted")
 	scenario.aed_attached = true
 	check(not main._aed_before_breaths(), "once the pads are on, the next breaths are allowed again")
+	scenario.aed_attached = false
+	scenario.aed_available = false
+	var helper: Node = load("res://scripts/scenario/aed_helper_director.gd").new()
+	main.director = helper
+	helper.fetching = true
+	check(main._aed_before_breaths(), "Marek still on his way at 30: the breaths wait for the AED")
+	helper.fetching = false
+	helper.delivered = true
+	scenario.aed_available = true
+	check(main._aed_before_breaths(), "he has put it down: the AED is next")
+	main.director = null
+	helper.free()
 	scenario.free()
 	main.free()
 	check(load("res://scripts/scenario/aed_helper_director.gd").RETURN_BY_COMPRESSION < 30, "Marek turns back before the 30th compression")

@@ -102,7 +102,18 @@
       "coach.breaths_none": "You haven't given any breaths yet. Squeeze the bag to give two breaths.",
       "coach.ems_coming": "Keep pushing. The ambulance is almost there. Do not stop until the paramedics take over.",
       "coach.ems_takeover": "The paramedics are taking over now. You can stop and step back. Well done.",
-      "coach.debrief_intro": "Let's look back at your training together. Your debrief is in front of you."
+      "coach.debrief_intro": "Let's look back at your training together. Your debrief is in front of you.",
+      "debrief.counts": "You gave %d chest compressions and %d breaths.",
+      "debrief.shocks": "The AED delivered %d shock.",
+      "debrief.shocks_n": "The AED delivered %d shocks.",
+      "debrief.rate": "Your typical rate was %d per minute; %d percent of your compressions were between 100 and 120.",
+      "debrief.depth": "By hand tracking, about %d percent of your compressions were at least 5 centimetres deep.",
+      "debrief.pause": "Your longest pause in compressions was %d seconds.",
+      "debrief.tip_pause": "Next time, keep pauses in compressions shorter than 10 seconds.",
+      "debrief.tip_slow": "Next time, push a little faster: 100 to 120 per minute.",
+      "debrief.tip_fast": "Next time, push a little slower: 100 to 120 per minute.",
+      "debrief.tip_depth": "Next time, push harder: at least 5 centimetres.",
+      "debrief.tip_good": "Well done. Keep it up."
     },
     "de": {
       "state.idle": "Bereit",
@@ -200,7 +211,18 @@
       "coach.breaths_none": "Sie haben noch keine Beatmung gegeben. Drücken Sie den Beutel, um zwei Beatmungen zu geben.",
       "coach.ems_coming": "Drücken Sie weiter. Der Rettungswagen ist gleich da. Hören Sie erst auf, wenn der Rettungsdienst übernimmt.",
       "coach.ems_takeover": "Der Rettungsdienst übernimmt jetzt. Sie können aufhören und zurücktreten. Gut gemacht.",
-      "coach.debrief_intro": "Schauen wir uns Ihr Training gemeinsam an. Ihre Auswertung sehen Sie vor sich."
+      "coach.debrief_intro": "Schauen wir uns Ihr Training gemeinsam an. Ihre Auswertung sehen Sie vor sich.",
+      "debrief.counts": "Sie haben %d Herzdruckmassagen und %d Beatmungen gegeben.",
+      "debrief.shocks": "Der AED hat %d Schock abgegeben.",
+      "debrief.shocks_n": "Der AED hat %d Schocks abgegeben.",
+      "debrief.rate": "Ihr Tempo lag meist bei %d pro Minute; %d Prozent Ihrer Kompressionen lagen zwischen 100 und 120.",
+      "debrief.depth": "Laut Handtracking waren etwa %d Prozent Ihrer Kompressionen mindestens 5 Zentimeter tief.",
+      "debrief.pause": "Ihre längste Pause bei den Kompressionen dauerte %d Sekunden.",
+      "debrief.tip_pause": "Halten Sie Pausen bei den Kompressionen beim nächsten Mal unter 10 Sekunden.",
+      "debrief.tip_slow": "Drücken Sie beim nächsten Mal etwas schneller: 100 bis 120 pro Minute.",
+      "debrief.tip_fast": "Drücken Sie beim nächsten Mal etwas langsamer: 100 bis 120 pro Minute.",
+      "debrief.tip_depth": "Drücken Sie beim nächsten Mal kräftiger: mindestens 5 Zentimeter.",
+      "debrief.tip_good": "Gut gemacht. Weiter so."
     },
     "pl": {
       "state.idle": "Gotowość",
@@ -298,7 +320,18 @@
       "coach.breaths_none": "Nie wykonano jeszcze żadnego oddechu. Ściśnij worek, aby wykonać dwa oddechy.",
       "coach.ems_coming": "Uciskaj dalej. Karetka zaraz będzie. Nie przerywaj, dopóki ratownicy nie przejmą.",
       "coach.ems_takeover": "Ratownicy przejmują teraz pomoc. Możesz przerwać i się odsunąć. Dobra robota.",
-      "coach.debrief_intro": "Przyjrzyjmy się razem twojemu treningowi. Podsumowanie masz przed sobą."
+      "coach.debrief_intro": "Przyjrzyjmy się razem twojemu treningowi. Podsumowanie masz przed sobą.",
+      "debrief.counts": "Liczba uciśnięć: %d, liczba oddechów: %d.",
+      "debrief.shocks": "Liczba wyładowań AED: %d.",
+      "debrief.shocks_n": "Liczba wyładowań AED: %d.",
+      "debrief.rate": "Typowe tempo: %d na minutę; %d procent uciśnięć mieściło się między 100 a 120.",
+      "debrief.depth": "Według śledzenia dłoni około %d procent uciśnięć miało co najmniej 5 centymetrów głębokości.",
+      "debrief.pause": "Najdłuższa przerwa w uciśnięciach trwała %d sekund.",
+      "debrief.tip_pause": "Następnym razem rób przerwy w uciśnięciach krótsze niż 10 sekund.",
+      "debrief.tip_slow": "Następnym razem uciskaj trochę szybciej: 100 do 120 na minutę.",
+      "debrief.tip_fast": "Następnym razem uciskaj trochę wolniej: 100 do 120 na minutę.",
+      "debrief.tip_depth": "Następnym razem uciskaj mocniej: co najmniej 5 centymetrów.",
+      "debrief.tip_good": "Dobra robota. Tak trzymaj."
     }
   },
   "ui_en": {

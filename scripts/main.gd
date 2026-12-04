@@ -2060,6 +2060,8 @@ const AMBULANCE_ARRIVE_S := 8.0
 var _sets_of_30 := 0
 var _ambulance_phase := 0 # 1 due, 2 coming, 3 here (lines playing), 4 handed over
 var _siren: AudioStreamPlayer
+## What the instructor says in the debrief (4 Dec 2026): measured counts, rate, depth, pauses.
+var debrief_speech := NaretDebriefSpeech.new()
 
 func _start_ambulance() -> void:
 	_ambulance_phase = 2
@@ -2094,6 +2096,10 @@ func _start_debrief() -> void:
 	if _siren: _siren.stop()
 	var line := NaretLanguage.text("coach.debrief_intro", _language)
 	audio_manager.speak(line, _language, "", "instructor_request")
+	var summary := debrief_speech.text(_language)
+	print("NARET_DEBRIEF ", summary)
+	_toast(summary)
+	audio_manager.speak(summary, _language, "", "instructor_request")
 	_open_briefing()
 
 func _update_aed_line() -> void:
@@ -2196,6 +2202,7 @@ func _on_event(event: Dictionary) -> void:
 		_continue_sequence()
 	score.record(event)
 	logger.record(event)
+	debrief_speech.record(event)
 	if event.get("accepted", false) and event.get("action", "") == "call_emergency" and not _smoke_mode:
 		# Headset review 2026-11-03: with cloud TTS on a 2 s deadline this line often failed
 		# to synthesise and Anna stayed silent. The baked "help" clip ("I am calling the
@@ -2218,6 +2225,8 @@ func _on_event(event: Dictionary) -> void:
 		_toast(NaretLanguage.text(str(event.get("reason", "")), _language))
 
 func _on_state_changed(state: int) -> void:
+	# A stroke after the AED or a new start is no CPR pause (debrief).
+	if state != NaretScenario.State.CPR: debrief_speech.break_pause()
 	if observation_interpreter: observation_interpreter.cancel_pending()
 	if interaction: interaction.set_cpr_enabled(state == NaretScenario.State.CPR)
 	if interaction: interaction.set_aed_active(state == NaretScenario.State.AED)

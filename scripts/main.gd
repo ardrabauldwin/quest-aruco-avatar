@@ -1705,6 +1705,13 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 		_marek_send_state = 0
 		if bvm: bvm.reset()
 	if str(details.get("source", "")) == "speech" and action in ["attach_aed", "analyze_rhythm", "shock", "reassess", "resume_cpr"]: return
+	# Strict order (4 Dec 2026): from the accepted call until the dispatcher has heard what
+	# happened and where, no step counts, from any source (speech, hand menu, hands). The
+	# breathing check comes after the call, never during it.
+	if _call_in_progress() and action in CALL_LOCKED_ACTIONS:
+		print("NARET_CALL step refused during the call action=", action, " source=", details.get("source", ""))
+		_toast(NaretLanguage.text("coach.answer_dispatcher_first", _language))
+		return
 	if action == "attach_aed" and aed and aed.manual_pad_placement_required and not aed.pads_ready():
 		_toast(NaretTrainingCoach.instruction("aed_apply", _language))
 		return
@@ -1872,6 +1879,14 @@ func _play_phone_ring() -> void:
 	_phone_ring.play()
 
 const NaretTrainingCoach = preload("res://scripts/ai/training_coach.gd")
+
+## The steps that wait for the end of the call.
+const CALL_LOCKED_ACTIONS := ["check_breathing", "compression", "ventilation", "compression_only", "handover",
+	"attach_aed", "clear_patient", "analyze_rhythm", "shock", "resume_cpr", "reassess"]
+
+## Ringing, or the dispatcher still asking what happened and where.
+func _call_in_progress() -> bool:
+	return _call_state == 1 or _call_dialog == 1
 
 ## From the connected call until the end of the exercise (not in the results).
 func _dispatcher_guides() -> bool:
@@ -2197,6 +2212,10 @@ func _on_transcript(text: String) -> void:
 	if _call_dialog == 1:
 		_last_heard_report = text.left(100)
 		_on_call_report(text)
+		return
+	if _call_state == 1:
+		# Nobody has answered the phone yet: what is said now is not a report.
+		print("NARET_CALL ringing, not a report: ", text.left(120))
 		return
 	if preload("res://scripts/scenario/spoken_observation.gd").reports_breath_pair(text):
 		_last_heard_report = text.left(100)

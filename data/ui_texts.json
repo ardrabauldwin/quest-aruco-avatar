@@ -86,7 +86,8 @@
       "dispatcher.what": "What has happened to the person?",
       "dispatcher.where": "Where exactly are you?",
       "dispatcher.again": "I did not catch that. What has happened, and where are you?",
-      "dispatcher.ack": "Thank you. An ambulance is on its way."
+      "dispatcher.ack": "Thank you. An ambulance is on its way.",
+      "coach.answer_dispatcher_first": "First answer the dispatcher: what has happened, and where are you?"
     },
     "de": {
       "state.idle": "Bereit",
@@ -168,7 +169,8 @@
       "dispatcher.what": "Was ist mit der Person passiert?",
       "dispatcher.where": "Wo genau bist du?",
       "dispatcher.again": "Ich habe dich nicht verstanden. Was ist passiert, und wo bist du?",
-      "dispatcher.ack": "Danke. Ein Rettungswagen ist unterwegs."
+      "dispatcher.ack": "Danke. Ein Rettungswagen ist unterwegs.",
+      "coach.answer_dispatcher_first": "Beantworte zuerst die Fragen der Leitstelle: Was ist passiert, und wo bist du?"
     },
     "pl": {
       "state.idle": "Gotowość",
@@ -250,7 +252,8 @@
       "dispatcher.what": "Co się stało tej osobie?",
       "dispatcher.where": "Gdzie dokładnie jesteś?",
       "dispatcher.again": "Nie zrozumiałam. Co się stało i gdzie jesteś?",
-      "dispatcher.ack": "Dziękuję. Karetka jest już w drodze."
+      "dispatcher.ack": "Dziękuję. Karetka jest już w drodze.",
+      "coach.answer_dispatcher_first": "Najpierw odpowiedz dyspozytorce: co się stało i gdzie jesteś?"
     }
   },
   "ui_en": {

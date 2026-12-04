@@ -123,6 +123,24 @@ func _ready() -> void:
 		for file in instructor_by_file:
 			if dispatcher_by_file.has(file):
 				_dispatcher_texts[file.get_slice("/", 0) + ":" + instructor_by_file[file]] = dispatcher_by_file[file]
+		# And of the line as the app says it now, by its step or text key (4 Dec 2026: in
+		# German and Polish several instructor recordings carry an older wording, so the
+		# recording's text alone did not find the dispatcher's version).
+		const Coach = preload("res://scripts/ai/training_coach.gd")
+		for file: String in dispatcher_by_file:
+			var lang := file.get_slice("/", 0)
+			var name := file.get_slice("/", 1)
+			var spoken: Array[String] = []
+			var step_text := Coach.instruction(name, lang)
+			if not step_text.is_empty() and step_text != name: spoken.append(step_text)
+			for prefix in ["coach_", "error_", "aed_"]:
+				if name.begins_with(prefix):
+					var ui_key := name.replace(prefix, prefix.trim_suffix("_") + ".")
+					var ui_text := NaretLanguage.text(ui_key, lang)
+					if ui_text != ui_key: spoken.append(ui_text)
+			for text in spoken:
+				if not _dispatcher_texts.has(lang + ":" + text) and text != dispatcher_by_file[file]:
+					_dispatcher_texts[lang + ":" + text] = dispatcher_by_file[file]
 	# Exact one/two-breath and multilingual confirmation clips must work even
 	# when the reply TTS endpoint is unavailable.
 	var confirmation_path := "res://assets/audio/confirmation/manifest.json"

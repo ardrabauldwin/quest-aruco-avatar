@@ -916,6 +916,204 @@
       "text": "30 compressions completed.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/coach_thirty_done.wav"
+    },
+    {
+      "text": "Nimm die Herzdruckmassage wieder auf.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_aed_resume.wav"
+    },
+    {
+      "text": "Nimm die Herzdruckmassage wieder auf und hör nicht auf.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_aed_resume_only.wav"
+    },
+    {
+      "text": "Wenn Sie geschult und dazu in der Lage sind: Atemwege öffnen, Nase zuhalten, Mund dicht umschließen und etwa eine Sekunde beatmen, bis sich der Brustkorb hebt. Erst danach berichten. Wenn Beatmung nicht möglich ist, kontinuierlich komprimieren.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_breath_one.wav"
+    },
+    {
+      "text": "Geben Sie die zweite Atemspende: Drücken Sie den Beutel noch einmal langsam zusammen und achten Sie auf den Brustkorb.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_breath_two.wav"
+    },
+    {
+      "text": "CPR fortsetzen, bis professionelle Hilfe übernimmt, Lebenszeichen auftreten oder Sie nicht mehr können. In der Simulation die Übergabe anfordern, wenn die Lehrperson das Eintreffen der Hilfe bestätigt.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_handover.wav"
+    },
+    {
+      "text": "Prüfen Sie nicht länger als 10 Sekunden.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_check_time.wav"
+    },
+    {
+      "text": "Legen Sie die Hände richtig: den Handballen in die Mitte des Brustkorbs, auf das grüne Feld.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_hands_on_box.wav"
+    },
+    {
+      "text": "Halten Sie beim Drücken die Maske mit der anderen Hand.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_bvm_hold_mask.wav"
+    },
+    {
+      "text": "Haben Sie festgestellt, dass er nicht normal atmet? Antworten Sie mit ja oder nein.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_conf_check_breathing.wav"
+    },
+    {
+      "text": "Haben Sie eine Beatmung durchgeführt? Antworten Sie mit ja oder nein.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_conf_ventilation.wav"
+    },
+    {
+      "text": "Haben Sie zwei Beatmungen durchgeführt? Antworten Sie mit ja oder nein.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_conf_pair.wav"
+    },
+    {
+      "text": "Wznów uciskanie klatki piersiowej.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_aed_resume.wav"
+    },
+    {
+      "text": "Wznów uciskanie klatki piersiowej i nie przerywaj.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_aed_resume_only.wav"
+    },
+    {
+      "text": "Jeśli masz przeszkolenie i możesz: udrożnij drogi oddechowe, zatkaj nos, obejmij szczelnie usta i wykonaj oddech przez około sekundę, obserwując uniesienie klatki. Zgłoś go dopiero po wykonaniu. Jeśli nie możesz wentylować, kontynuuj same uciśnięcia.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_breath_one.wav"
+    },
+    {
+      "text": "Podaj drugi oddech: jeszcze raz powoli ściśnij worek, patrząc na klatkę piersiową.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_breath_two.wav"
+    },
+    {
+      "text": "Kontynuuj RKO do przejęcia przez ratowników, pojawienia się oznak życia lub wyczerpania. W symulacji poproś o przekazanie, gdy instruktor potwierdzi przybycie pomocy.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_handover.wav"
+    },
+    {
+      "text": "Nie sprawdzaj dłużej niż 10 sekund.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_check_time.wav"
+    },
+    {
+      "text": "Ułóż ręce prawidłowo: nasadę dłoni na środku klatki piersiowej, na zielonym polu.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_hands_on_box.wav"
+    },
+    {
+      "text": "Podczas ściskania trzymaj maskę drugą ręką.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_bvm_hold_mask.wav"
+    },
+    {
+      "text": "Czy stwierdzono, że pacjent nie oddycha prawidłowo? Odpowiedz tak lub nie.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_conf_check_breathing.wav"
+    },
+    {
+      "text": "Czy wykonano jeden oddech ratowniczy? Odpowiedz tak lub nie.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_conf_ventilation.wav"
+    },
+    {
+      "text": "Czy wykonano dwa oddechy ratownicze? Odpowiedz tak lub nie.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_conf_pair.wav"
+    },
+    {
+      "text": "Resume chest compressions.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_aed_resume.wav"
+    },
+    {
+      "text": "Resume chest compressions and do not stop.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_aed_resume_only.wav"
+    },
+    {
+      "text": "If trained and able, open the airway, pinch the nose and seal your mouth over his. Give one breath over about one second, enough to make the chest rise. Report it only after you have done it. If unable to give breaths, continue compression-only CPR.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_breath_one.wav"
+    },
+    {
+      "text": "Give the second breath: squeeze the bag again slowly, watching the chest rise.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_breath_two.wav"
+    },
+    {
+      "text": "Continue CPR until professional help takes over, the person shows signs of life, or you cannot continue. In this simulation, request handover when the trainer confirms help has arrived.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_handover.wav"
+    },
+    {
+      "text": "Do not check longer than 10 seconds.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_check_time.wav"
+    },
+    {
+      "text": "Place your hands correctly: the heel of your hand in the centre of the chest, on the yellow box.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_hands_on_box.wav"
+    },
+    {
+      "text": "Hold the mask with your other hand while you squeeze.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_bvm_hold_mask.wav"
+    },
+    {
+      "text": "Did you report that he is not breathing normally? Say yes or no.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_conf_check_breathing.wav"
+    },
+    {
+      "text": "Did you complete one rescue breath? Say yes or no.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_conf_ventilation.wav"
+    },
+    {
+      "text": "Did you complete two rescue breaths? Say yes or no.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_conf_pair.wav"
     }
   ]
 }

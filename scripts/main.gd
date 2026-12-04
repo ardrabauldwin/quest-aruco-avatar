@@ -101,6 +101,8 @@ var _safe_report_waiting := false
 ## After the look, the report is asked for if none comes within this time.
 const SAFETY_PROMPT_AFTER_MS := 4000
 var _safety_prompt_due_ms := 0
+## The trainee said the scene is safe; the next instruction answers it.
+var _scene_safe_said := false
 ## The pad coach (4 Dec 2026): it waits while the trainee works on the pads, says only
 ## what is still missing, and nothing once both pads are on.
 const PAD_HINT_WAIT_MS := 8000
@@ -1629,6 +1631,7 @@ func _clear_training_session() -> void:
 	head_scan.reset()
 	_safe_report_waiting = false
 	_safety_prompt_due_ms = 0
+	_scene_safe_said = false
 	_pad_missed = ""
 	_pad_hint_ms = 0
 	_call_state = 0
@@ -1780,7 +1783,7 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 		print("NARET_SAFETY report before the look left=%s right=%s" % [head_scan.left, head_scan.right])
 		if Time.get_ticks_msec() - _look_around_said_ms > 6000:
 			_look_around_said_ms = Time.get_ticks_msec()
-			var line := NaretLanguage.text("coach.look_left_right", _language)
+			var line := NaretLanguage.text("coach.look_both_sides_first", _language)
 			_toast(line)
 			_show_reply(line)
 			if audio_manager and not _smoke_mode:
@@ -2318,6 +2321,7 @@ func _on_transcript(text: String) -> void:
 		var safety := preload("res://scripts/scenario/spoken_observation.gd").classify_safety(text, _language)
 		if safety == "safe":
 			print("NARET_SAFETY safe")
+			_scene_safe_said = true
 			_speech_confirmation.clear()
 			report_gate.observe_action("begin_check")
 			return
@@ -2475,6 +2479,12 @@ func _announce_coach_step() -> void:
 		return
 	# Critical instructions use approved text. The LLM handles follow-up questions.
 	var instruction := NaretTrainingCoach.current_instruction(scenario, _language)
+	# 4 Dec 2026: the spoken "the scene is safe" (after the look) is answered, and the
+	# answer leads on to the next step: "Good, the scene is safe. Now check whether the
+	# person responds." It stands for the response step's own line this once.
+	if key == "response" and _scene_safe_said:
+		_scene_safe_said = false
+		instruction = NaretLanguage.text("coach.scene_safe_ack", _language)
 	_toast(instruction)
 	audio_manager.speak(instruction, _language, "", "instructor")
 	if key == "breaths" and bvm:

@@ -15,6 +15,8 @@ func run() -> Array[String]:
 		for key in ["dispatcher.on_line", "dispatcher.ask", "dispatcher.what", "dispatcher.where", "dispatcher.again", "dispatcher.ack"]:
 			check(audio._coach_clips.has(lang + ":dispatcher:" + NaretLanguage.text(key, lang)), "%s is recorded in the dispatcher's voice in %s" % [key, lang])
 		check(audio._coach_clips.has(lang + ":instructor:" + NaretLanguage.text("coach.look_left_right", lang)), "look left and right is recorded in " + lang)
+		for key in ["coach.look_both_sides_first", "coach.scene_safe_ack", "coach.report_safety"]:
+			check(audio._coach_clips.has(lang + ":instructor:" + NaretLanguage.text(key, lang)), key + " is recorded in " + lang)
 		var request := NaretLanguage.text("coach.send_marek_aed", lang)
 		check(request != "coach.send_marek_aed" and request.to_lower().contains("mask"), "Marek is asked for the defibrillator and the mask in " + lang)
 		check(audio._coach_clips.has(lang + ":instructor:" + request), "the request is recorded in the instructor's voice in " + lang)

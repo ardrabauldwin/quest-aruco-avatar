@@ -20,7 +20,7 @@ func run() -> Array[String]:
 	check(device.missing_pads().is_empty() and device.pads_ready(), "both on")
 	check(not device._voice_still_due("aed_pads"), "a queued 'attach the pads' is dropped once both are on")
 	for lang in ["en", "de", "pl"]:
-		for key in ["aed.pad_padleft", "aed.pad_padright", "aed.pad_missed", "coach.report_safety"]:
+		for key in ["aed.pad_padleft", "aed.pad_padright", "aed.pad_missed", "coach.report_safety", "coach.look_both_sides_first", "coach.scene_safe_ack"]:
 			check(NaretLanguage.text(key, lang) != key, "%s in %s" % [key, lang])
 	for node in [device, model, patient]: node.free()
 	# Marek is not sent before the compressions.

@@ -561,6 +561,12 @@ static func _queue_slot(queue: Array, speaker: String) -> int:
 ## The sentence being spoken now ("" when nobody speaks).
 var current_text := ""
 
+## Waiting step instructions are dropped (a line already playing is finished). For an
+## event that makes them wrong, such as the AED arriving while "give two breaths" waits.
+func drop_waiting_instructions() -> void:
+	_pending.assign(_pending.filter(func(item): return item.get("speaker") != "instructor"))
+	_ready_audio.assign(_ready_audio.filter(func(item): return item.get("speaker") != "instructor"))
+
 func stop_speech() -> void:
 	current_text = ""
 	_pending.clear()

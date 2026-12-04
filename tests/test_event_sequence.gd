@@ -26,6 +26,24 @@ func run() -> Array[String]:
 	check(not main_source.contains("_aed_arrival_pending"), "the AED announcement is not held back for the breaths")
 	check(main_source.contains('if action == "ventilation" and _breaths_held:'), "breaths count only after the breathing instruction")
 	check(not main_source.contains('coach.report_safety", _language)\n\t\t_toast(line)'), "the safety question is not asked again after the look")
+	# The device knows of its shock before the scenario announces "resume compressions".
+	check(main_source.find("aed.shock()") < main_source.find("if scenario.submit_action(action, details):"), "the AED marks the shock before the next step is announced")
+	# With the AED there and its pads not on, no breaths: not spoken, not counted.
+	var main: Node = load("res://scripts/main.gd").new()
+	var scenario := NaretScenario.new()
+	main.scenario = scenario
+	for action in ["start", "begin_check", "check_responsiveness", "call_emergency", "check_breathing"]: scenario.submit_action(action)
+	for i in 30: scenario.submit_action("compression", {"source": "hand_tracking"})
+	scenario.aed_available = false
+	check(not main._aed_before_breaths(), "without the AED the breaths follow the 30")
+	scenario.aed_available = true
+	check(main._aed_before_breaths(), "the AED is there: pads before breaths")
+	check(main_source.contains('if action == "ventilation" and _aed_before_breaths():'), "a breath during pad placement is not counted")
+	scenario.aed_attached = true
+	check(not main._aed_before_breaths(), "once the pads are on, the next breaths are allowed again")
+	scenario.free()
+	main.free()
+	check(load("res://scripts/scenario/aed_helper_director.gd").RETURN_BY_COMPRESSION < 30, "Marek turns back before the 30th compression")
 	# Marek fetches both, in every language.
 	var lines: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/bystander_lines.json"))
 	check(str(lines.marek_go_aed.en) == "I'll get both the defibrillator and the breathing equipment.", "Marek's line, word for word")

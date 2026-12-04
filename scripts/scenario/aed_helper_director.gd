@@ -30,7 +30,12 @@ extends "res://scripts/scenario/single_witness_director.gd"
 ## the exercise, so the errand is shortened further.
 ## 4 Dec 2026 ("make the defibrillator and breathing equipment arrive earlier"): 8 s and
 ## back from the 10th stroke, so both are on the stool before the 30th.
-const HELPER_FETCH_S := 8.0
+## 8 -> 5 s (4 Dec 2026, "Marek returns shortly before the first 30 are completed"):
+## with 8 s he set the AED down at about compression 30, as the breaths began.
+const HELPER_FETCH_S := 5.0
+## He turns back at the latest at this compression of the first cycle, so that the AED
+## and the mask are down a few compressions before the 30 are complete.
+const RETURN_BY_COMPRESSION := 20
 ## He is asked at the call for help now (13 Nov 2026), so 15 s would bring him back
 ## during the breathing check, before a single compression. He comes back when the
 ## first set is nearly done: he starts walking in at this stroke and the device is on
@@ -297,7 +302,7 @@ func advance(delta: float) -> void:
 			marek.visible = false
 			_enter("away", 0.0)
 		"away":
-			if _t < _return_at: return
+			if _t < _return_at and scenario.cycle_compressions < RETURN_BY_COMPRESSION: return
 			if scenario.state not in [NaretScenario.State.CALL_HELP, NaretScenario.State.CPR]: return
 			var pressed_enough: bool = scenario.cycles > 0 or scenario.cycle_compressions >= return_after_compressions or scenario.compressions >= return_after_compressions
 			if not pressed_enough and _t < _return_at + RETURN_ANYWAY_S: return

@@ -1811,6 +1811,9 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 			get_tree().create_timer(RESPONSE_HOLD_S).timeout.connect(_release_response_report)
 			return
 		print("NARET_SHOULDERS gate seen=", details["shoulders_seen"], " shaken=", interaction.shoulder_check.shaken())
+	if action == "ventilation" and _aed_before_breaths():
+		print("NARET_BVM breath while the AED waits for its pads source=", details.get("source", ""))
+		return
 	if action == "ventilation" and _breaths_held:
 		print("NARET_BVM breath before the breathing instruction ended source=", details.get("source", ""))
 		return
@@ -1834,6 +1837,11 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 		# refused with "I did not see you check his breathing ... look at his chest".
 		details["face_seen"] = interaction.head_tilt_played
 		print("NARET_FACE gate seen=", details["face_seen"], " head_tilt_played=", interaction.head_tilt_played)
+	# The device marks its shock before the scenario moves on (4 Dec 2026): accepting the
+	# shock announces "resume compressions" at once, and that announcement waits for the
+	# device's "Shock delivered" only if the device already knows it has shocked.
+	if action == "shock" and aed and "shock" in scenario.get_available_actions():
+		aed.shock()
 	if scenario.submit_action(action, details):
 		match action:
 			"call_emergency":
@@ -1864,7 +1872,6 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 				$Bystanders/Anna.set_emotion("calm")
 				_scripted_speech("calm")
 			"shock":
-				aed.shock()
 				_toast(NaretLanguage.ui("Schock simuliert · Sofort CPR fortsetzen", "Symulowane wyładowanie · Wznów RKO", _language))
 	else:
 		_toast(NaretLanguage.text(scenario.last_error, _language))
@@ -1901,8 +1908,8 @@ func _head_scan_gate_active() -> bool:
 ## In the scene-safety step, follows the head; a report that waited for the look counts now.
 func _update_head_scan() -> void:
 	if scenario.state != NaretScenario.State.INTRO or not _head_scan_gate_active(): return
-	if head_scan.update(-xr_camera.global_basis.z):
-		print("NARET_SAFETY looked around")
+	if head_scan.update(-xr_camera.global_basis.z, get_process_delta_time()):
+		print("NARET_SAFETY looked around left_deg=%d right_deg=%d" % [head_scan.widest_left, head_scan.widest_right])
 	# 4 Dec 2026 ("do not repeat the safety question"): after the look the instructor
 	# waits for the trainee's own "the scene is safe"; he no longer asks again.
 
@@ -1973,8 +1980,17 @@ func _update_breaths_gate() -> void:
 		_breaths_held = false
 		print("NARET_BVM breaths open")
 
+## The AED is there and not yet on the patient: pads and the AED's sequence come before
+## any breaths (4 Dec 2026).
+func _aed_before_breaths() -> bool:
+	return scenario != null and scenario.aed_available and not scenario.aed_attached and not scenario.compression_only
+
 func _announce_aed_arrival() -> void:
 	_aed_announced = true
+	# A breaths instruction still waiting would now be wrong: the AED comes first.
+	if audio_manager and NaretTrainingCoach.step(scenario) == "breaths":
+		audio_manager.drop_waiting_instructions()
+		_breaths_held = false
 	var guidance := NaretTrainingCoach.instruction("aed_arrived", _language)
 	print("NARET_AED arrived, announced")
 	_toast(guidance)
@@ -2510,6 +2526,10 @@ func _announce_coach_step() -> void:
 		return
 	# 4 Dec 2026 ("keep each announcement tied to its event"): the CPR prompts are no
 	# longer held back while the AED is there; the queue says them one after the other.
+	# Except the breaths (4 Dec 2026, headset: "give breaths" played while the pads were
+	# being placed): with the AED there and its pads not on, the AED comes first. The count
+	# is still closed with "30 compressions completed"; the breaths come after the shock
+	# and the next 30 compressions.
 	# Replies requested during the previous step must not follow its replacement.
 	llm.cancel_pending()
 	observation_interpreter.cancel_pending()
@@ -2520,6 +2540,11 @@ func _announce_coach_step() -> void:
 	# ahead of the step instruction and never plays two at once.
 	if key == "breaths":
 		audio_manager.speak(NaretLanguage.text("coach.thirty_done", _language), _language, "", "instructor_request")
+		if _aed_before_breaths():
+			_last_coach_step = key
+			_unclassified_spoken_step = ""
+			print("NARET_COACH_STEP breaths held: the AED first")
+			return
 		# The breaths count once the dispatcher has given the breathing instruction:
 		# _update_breaths_gate opens them when the queue has said it (at most 15 s).
 		_breaths_held = true

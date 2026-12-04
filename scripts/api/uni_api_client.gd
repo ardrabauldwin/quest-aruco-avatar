@@ -47,7 +47,7 @@ var _local_tts_requests: Array[HTTPRequest] = []
 
 func _ready() -> void:
 	configure()
-	for service in ["models", "asr", "tts", "llm"]:
+	for service in ["models", "asr", "asr_hedge", "tts", "llm"]:
 		_requests[service] = _new_request(service)
 		_busy[service] = false
 	probe_models.call_deferred()
@@ -103,7 +103,7 @@ static func recognition_routes(asr: String, ai: String, on_quest: bool) -> Dicti
 	return {"asr": "" if on_quest else asr, "ai": "" if on_quest else ai}
 
 func service_timeout(service: String) -> float:
-	if service == "asr":
+	if service in ["asr", "asr_hedge"]:
 		return asr_timeout_s
 	return llm_timeout_s if service == "llm" else timeout_s
 
@@ -314,28 +314,72 @@ func transcribe(wav: PackedByteArray, language: String) -> Dictionary:
 	return await _transcribe_cloud(body, "multipart/form-data; boundary=" + boundary)
 
 
+## A second upload of the same sentence on a fresh connection when the first has not
+## answered within this time (4 Dec 2026). Headset log of that day: the server answered in
+## 1.4 s (median of 46), but two requests hung until the 40 s deadline, and the trainee
+## waited 51 s and 82 s after "the scene is safe" and "he is not responding". The first
+## request is not cut off (a slow hotspot may still answer it); whichever answers first
+## counts and the other is dropped.
+const ASR_HEDGE_AFTER_S := 5.0
+
+## One sentence's uploads: woken whenever an upload ends or the hedge time is over.
+class AsrRace extends RefCounted:
+	signal wake
+	var done := false
+	var result := {}
+	var pending := 0
+	var all_started := false
+	var winner := ""
+
 func _transcribe_cloud(body: PackedByteArray, content_type: String) -> Dictionary:
 	# A Quest connection drop must not discard the only recording of the report.
-	# Retry transport failures once using the identical audio, never HTTP errors
-	# such as 401 or 429. Restart cancels this attempt and any pending retry.
+	# HTTP errors such as 401 or 429 are not repeated. Restart cancels both uploads.
 	var generation := _speech_request_generation
-	var result := {}
-	for attempt in 2:
-		result = await request_bytes("asr", "/audio/transcriptions", body, content_type)
+	var race := AsrRace.new()
+	_asr_attempt("asr", body, content_type, race)
+	if not race.done and race.pending > 0 and is_inside_tree():
+		get_tree().create_timer(ASR_HEDGE_AFTER_S).timeout.connect(func(): race.wake.emit())
+		await race.wake
+	if generation != _speech_request_generation:
+		return {"ok": false, "error": "cancelled"}
+	# No answer yet, or a broken connection: the same sentence once more on a fresh one.
+	# A server's own refusal (401, 429) is not repeated.
+	if not race.done and (race.pending > 0 or int(race.result.get("http_status", 0)) == 0):
+		print("NARET_ASR_RETRY route=cloud hedge")
+		_asr_attempt("asr_hedge", body, content_type, race)
+	race.all_started = true
+	if race.pending == 0 and not race.done:
+		race.done = true
+	while not race.done:
+		await race.wake
 		if generation != _speech_request_generation:
 			return {"ok": false, "error": "cancelled"}
-		if result.get("ok", false): return result
-		var transport := int(result.get("transport", -1))
-		var http_status := int(result.get("http_status", result.get("status", 0)))
-		print("NARET_CLOUD_ASR_FAILURE attempt=", attempt + 1, " transport=", transport, " http=", http_status, " latency_ms=", result.get("latency_ms", 0))
-		var retryable: bool = http_status == 0 and (result.get("error") == "connection_failed" or transport in [HTTPRequest.RESULT_CANT_RESOLVE, HTTPRequest.RESULT_CANT_CONNECT, HTTPRequest.RESULT_CONNECTION_ERROR, HTTPRequest.RESULT_TLS_HANDSHAKE_ERROR, HTTPRequest.RESULT_TIMEOUT])
-		if attempt == 1 or not retryable: break
-		if is_inside_tree(): await get_tree().create_timer(0.5).timeout
-		if generation != _speech_request_generation:
-			return {"ok": false, "error": "cancelled"}
-		print("NARET_ASR_RETRY route=cloud attempt=2")
-	result["error"] = "cloud_asr_timeout" if result.get("error") == "timeout" else "cloud_asr_failed"
+	if generation != _speech_request_generation:
+		return {"ok": false, "error": "cancelled"}
+	# The slower upload is not waited for: its answer would come too late to matter.
+	for service in ["asr", "asr_hedge"]:
+		if service != race.winner and _busy.get(service, false) and _requests.has(service):
+			var loser: HTTPRequest = _requests[service]
+			loser.cancel_request()
+			loser.request_completed.emit(HTTPRequest.RESULT_REQUEST_FAILED, 0, PackedStringArray(), PackedByteArray())
+	var result: Dictionary = race.result
+	if not result.get("ok", false):
+		result["error"] = "cloud_asr_timeout" if result.get("error") == "timeout" else "cloud_asr_failed"
 	return result
+
+func _asr_attempt(service: String, body: PackedByteArray, content_type: String, race: AsrRace) -> void:
+	race.pending += 1
+	var result: Dictionary = await request_bytes(service, "/audio/transcriptions", body, content_type)
+	race.pending -= 1
+	if not race.done:
+		if not result.get("ok", false):
+			print("NARET_CLOUD_ASR_FAILURE service=", service, " transport=", result.get("transport", -1), " http=", result.get("http_status", 0), " latency_ms=", result.get("latency_ms", 0))
+		race.result = result
+		if result.get("ok", false) or (race.all_started and race.pending == 0):
+			race.done = true
+			race.winner = service
+			if result.get("ok", false): print("NARET_ASR_ANSWER service=", service, " latency_ms=", result.get("latency_ms", 0))
+	race.wake.emit()
 
 
 func _transcribe_local(body: PackedByteArray, content_type: String) -> Dictionary:
@@ -491,7 +535,7 @@ func cancel_speech_requests() -> void:
 	# cancelled awaiters so old work cannot keep the next exercise waiting.
 	var requests: Array[HTTPRequest] = _local_tts_requests.duplicate()
 	if is_instance_valid(_local_asr_request): requests.append(_local_asr_request)
-	for service in ["asr", "tts"]:
+	for service in ["asr", "asr_hedge", "tts"]:
 		if _busy.get(service, false) and _requests.has(service): requests.append(_requests[service])
 	for request in requests:
 		if not is_instance_valid(request): continue

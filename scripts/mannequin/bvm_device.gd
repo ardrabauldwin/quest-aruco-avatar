@@ -63,11 +63,31 @@ const PLACED_TILT_RAD := 0.611
 ## stool), valve and bag straight up above it. The mask still lies flat, which was the
 ## point of the bend, and the device no longer leans over the head. The bend code is
 ## kept; BAG_BEND_RAD 0 leaves the model as it is.
+## 4 Dec 2026 (headset: "point the tube downward at a 90 degree angle to the mask,
+## rather than upward"): bent at the valve by 90 degrees toward the model's +X, which on
+## the face is toward the chin and chest. The bag lies across the chin, level with the
+## face, instead of standing up from it. A negative angle bends toward +X.
 const BAG_PIVOT_Y_M := 0.075
-const BAG_BEND_RAD := 0.0
-## Middle of the bag in the device's frame: straight up over the mask's middle. (With
-## the 55 degree bend it was (-0.135, 0.170, 0).)
-const BAG_OFFSET := Vector3(0.0, 0.24, 0.0)
+const BAG_BEND_RAD := -PI / 2.0
+## Middle of the bag in the device's frame: 16.5 cm past the valve, along +X. (Straight
+## up it was (0, 0.24, 0); with the 55 degree bend toward -X, (-0.135, 0.170, 0).)
+const BAG_OFFSET := Vector3(0.165, BAG_PIVOT_Y_M, 0.0)
+## 4 Dec 2026 ("once placed on the patient's face, keep it attached there. Currently, it
+## comes back into my hand"): a hand that closed on the bag and moved away took the mask
+## off the face; while squeezing, a tracked hand drifts that far. Now the placed mask
+## stays on the face, held by a strap round the head, until the exercise is reset.
+const MASK_STAYS_ON := true
+## The strap: from the mask's sides, below the ears, round the back of the head. Head
+## measured in the patient's frame (skinned mesh, 4 Dec 2026): ears at x +-0.084 and
+## y -0.085, back of the head at y -0.16, face up to y 0.037.
+const STRAP_CENTRE := Vector3(0.0, -0.065, -0.25)
+const STRAP_RADIUS_M := 0.098
+const STRAP_WIDTH_M := 0.018
+const STRAP_HOOK_Y := 0.012
+const STRAP_HOOK_Z := -0.232
+const STRAP_BACK_Z := -0.272
+const STRAP_COLOR := Color(0.16, 0.22, 0.34)
+const STRAP_IN_S := 0.6
 ## Where the mask's middle goes, from the patient's "Mouth" landmark. That landmark lies
 ## at the nose, 3 cm toward the crown from the drawn lips and 2 cm above them (side
 ## render build/tmp/bvm_side.png), so the mask goes toward the chin and down from it:
@@ -127,6 +147,9 @@ var _return_move: Tween
 var _taken_from := ""
 var _left_origin := false
 var _grab_from: Dictionary = {}  # pointer_id -> palm (mannequin-local) where it closed on the bag
+var _strap: MeshInstance3D
+var _strap_material: StandardMaterial3D
+var _strap_tween: Tween
 
 func configure(mannequin: Node3D) -> void:
 	_mannequin = mannequin
@@ -144,7 +167,67 @@ func configure(mannequin: Node3D) -> void:
 	_mouth_frame = _ghost_mask("MouthFrame")
 	_mouth_material = (_mouth_frame.get_child(0) as MeshInstance3D).material_override as ShaderMaterial
 	mannequin.add_child(_mouth_frame)
+	_strap = _make_strap()
+	mannequin.add_child(_strap)
 	reset()
+
+## A band from one side of the mask, under the ear, round the back of the head and up
+## to the other side. Built as a ribbon in the patient's frame, centred on STRAP_CENTRE so
+## that scaling it about its origin draws it tight round the head.
+func _make_strap() -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var hook_cos := clampf((STRAP_HOOK_Y - STRAP_CENTRE.y) / STRAP_RADIUS_M, -1.0, 1.0)
+	var from := acos(hook_cos) # angle from straight up (over the face) to the hook
+	var steps := 48
+	var rows: Array = []
+	for i in steps + 1:
+		var a := lerpf(from, TAU - from, float(i) / steps)
+		var out := Vector3(sin(a), cos(a), 0.0)
+		var p := out * STRAP_RADIUS_M
+		var y := STRAP_CENTRE.y + p.y
+		var t := clampf((STRAP_HOOK_Y - y) / (STRAP_HOOK_Y - (STRAP_CENTRE.y - STRAP_RADIUS_M)), 0.0, 1.0)
+		p.z = lerpf(STRAP_HOOK_Z, STRAP_BACK_Z, t) - STRAP_CENTRE.z
+		var tangent := Vector3(cos(a), -sin(a), 0.0)
+		var across := tangent.cross(out).normalized() * (STRAP_WIDTH_M * 0.5)
+		rows.append([p - across, p + across, out])
+	for i in steps:
+		var r0: Array = rows[i]
+		var r1: Array = rows[i + 1]
+		for v in [[r0[0], r0[2]], [r1[0], r1[2]], [r1[1], r1[2]], [r0[0], r0[2]], [r1[1], r1[2]], [r0[1], r0[2]]]:
+			st.set_normal(v[1])
+			st.add_vertex(v[0])
+	var strap := MeshInstance3D.new()
+	strap.name = "MaskStrap"
+	strap.mesh = st.commit()
+	_strap_material = StandardMaterial3D.new()
+	_strap_material.albedo_color = STRAP_COLOR
+	_strap_material.roughness = 0.85
+	_strap_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_strap_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	strap.material_override = _strap_material
+	strap.position = STRAP_CENTRE
+	strap.visible = false
+	return strap
+
+## Seated: the strap appears loose and wide, fades in and pulls tight round the head.
+func _show_strap(shown: bool) -> void:
+	if _strap == null: return
+	if _strap_tween and _strap_tween.is_valid(): _strap_tween.kill()
+	_strap.visible = shown
+	if not shown: return
+	if is_inside_tree() and DisplayServer.get_name() != "headless":
+		_strap.scale = Vector3(1.45, 1.45, 1.0)
+		_strap_material.albedo_color.a = 0.0
+		_strap_tween = create_tween().set_parallel(true)
+		_strap_tween.tween_property(_strap, "scale", Vector3.ONE, STRAP_IN_S).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_strap_tween.tween_property(_strap_material, "albedo_color:a", 1.0, STRAP_IN_S * 0.5)
+	else:
+		_strap.scale = Vector3.ONE
+		_strap_material.albedo_color.a = 1.0
+
+func strap_shown() -> bool:
+	return _strap != null and _strap.visible
 
 ## The breathing target is a ghost of the mask (14 Nov 2026, after the headset test:
 ## "I feel a ghost mask is better" than the dashed outline, which replaced a square that
@@ -322,6 +405,7 @@ func reset() -> void:
 	_set_squeeze(0.0)
 	if _spot_frame: _spot_frame.visible = false
 	if _mouth_frame: _mouth_frame.visible = false
+	_show_strap(false)
 
 func offer() -> void:
 	## The breaths are due: show the device on its spot and the target over the mouth.
@@ -406,6 +490,7 @@ func touch(pointer_id: String, palm_world: Transform3D, grabbing: bool, was_grab
 				_placed_at_ms = Time.get_ticks_msec()
 				_mouth_material.set_shader_parameter("tint", GREEN)
 				print("NARET_BVM placed rim_offset=", rim_offset)
+				_show_strap(true)
 				placed.emit()
 			return true
 		State.PLACED:
@@ -418,7 +503,7 @@ func touch(pointer_id: String, palm_world: Transform3D, grabbing: bool, was_grab
 				_grab_from[pointer_id] = palm_local
 			# A hand that closed on the bag and carries on away from it takes the device
 			# off the face; one that stays is squeezing.
-			if _grab_from.has(pointer_id) and palm_local.distance_to(_grab_from[pointer_id]) > LIFT_OFF_M:
+			if not MASK_STAYS_ON and _grab_from.has(pointer_id) and palm_local.distance_to(_grab_from[pointer_id]) > LIFT_OFF_M:
 				_grab_from.clear()
 				state = State.HELD
 				holder = pointer_id
@@ -450,6 +535,8 @@ func tick(delta: float) -> void:
 		_spot_frame.visible = spot_frame_shown
 	if state == State.PLACED and _clock >= _return_at_s:
 		_back_to_spot()
+	if state != State.PLACED and strap_shown():
+		_show_strap(false)
 	if state != State.PLACED:
 		_set_squeeze(0.0)
 		return

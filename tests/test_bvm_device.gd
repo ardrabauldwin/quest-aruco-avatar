@@ -35,7 +35,9 @@ func run() -> Array[String]:
 	check(placed_pose.origin.distance_to(device.mouth_local()) < 0.04, "placed pose puts the mask over mouth and nose")
 	check(placed_pose.basis.y.is_equal_approx(Vector3.UP), "the mask's rim lies flat on the face")
 	var bag_at: Vector3 = placed_pose * BVM.BAG_OFFSET
-	check(Vector2(bag_at.x - placed_pose.origin.x, bag_at.z - placed_pose.origin.z).length() < 0.01 and bag_at.y > placed_pose.origin.y + 0.20, "the bag stands straight up over the mask")
+	check(bag_at.z > placed_pose.origin.z + 0.15 and absf(bag_at.y - placed_pose.origin.y - BVM.BAG_PIVOT_Y_M) < 0.01, "the bag is bent 90 degrees at the valve, toward the chin and chest (4 Dec 2026)")
+	var bend := device.find_child("BagBend", true, false) as Node3D
+	check(bend != null and bend.get_child_count() > 0, "the bag's parts hang from the bend")
 	check(is_equal_approx(placed_pose.basis.determinant(), 1.0), "placed pose is a proper rotation")
 	# Grab from the spot, carry, release over the mouth.
 	var to_world: Transform3D = patient.global_transform
@@ -95,27 +97,23 @@ func run() -> Array[String]:
 	# Two breaths given: it stays where the trainee put it until the trainee takes it off.
 	for i in 60: device.feed(null, null, false, 0.02)            # 1.2 s
 	check(device.state == BVM.State.PLACED, "after two breaths the mask stays on the face; nothing moves by itself")
-	# Taking it off: a hand closes on the bag and moves away with it.
+	check(device.strap_shown(), "seated, the strap holds the mask round the head")
+	# 4 Dec 2026: it stays on the face. A hand that closes on the bag and moves away does not
+	# take it off ("currently it comes back into my hand").
 	var at_bag := Transform3D(Basis(), to_world * bag_palm)
-	check(device.touch("right", at_bag, true, false) and device.state == BVM.State.PLACED, "a hand closing on the bag does not take it off by that alone")
-	var lifted := Transform3D(Basis(), to_world * (bag_palm + Vector3(0.0, 0.20, 0.0)))
+	check(device.touch("right", at_bag, true, false) and device.state == BVM.State.PLACED, "a hand closing on the bag squeezes it")
+	var lifted := Transform3D(Basis(), to_world * (bag_palm + Vector3(0.0, 0.30, 0.0)))
 	device.touch("right", lifted, true, true)
-	check(device.state == BVM.State.HELD and device.holder == "right", "moving away with the bag takes the device off the face")
-	check(breaths[0] == 2, "taking it off is not a breath")
-	# Putting it back: the mask brought to its place on the stool.
-	var at_stool := Transform3D(Basis(), to_world * (device.spot_transform().origin + Vector3(0.03, 0.04, 0.0) - device._hold_offset.origin))
-	device.touch("right", at_stool, false, true)
-	check(device.state == BVM.State.OFFERED and device.transform.origin.distance_to(device.spot_transform().origin) < 0.001, "brought to the stool, it is put down on its place")
-	# The next cycle: taken and seated again, and a squeeze alone counts.
-	device.touch("left", near_palm, true, false)
-	check(device.state == BVM.State.HELD, "it is taken from the stool again and does not drop straight back")
-	device.touch("left", over_mouth, false, false)
-	check(device.state == BVM.State.PLACED, "it is seated again for the next breaths")
+	device.tick(0.02)
+	check(device.state == BVM.State.PLACED and device.holder == "" and device.strap_shown(), "moving away with a closed hand leaves the mask on the face")
+	check(breaths[0] == 2, "that is not a breath")
+	device.offer()
+	check(device.state == BVM.State.PLACED, "the next breaths find the mask still on the face")
 	for i in 50: device.feed(null, bag_palm, true, 0.02)        # squeeze with no hand at the mask
 	for i in 30: device.feed(null, bag_palm, false, 0.02)
 	check(breaths[0] == 3 and no_seal[0] == 0, "with the mask seated, a squeeze alone is a breath too")
 	device.reset()
-	check(device.state == BVM.State.HIDDEN and device.breaths_recent() == 0, "reset hides the device and clears the evidence")
+	check(device.state == BVM.State.HIDDEN and device.breaths_recent() == 0 and not device.strap_shown(), "reset hides the device and the strap and clears the evidence")
 	root.get_parent().remove_child(root)
 	root.free()
 

@@ -79,6 +79,10 @@ var _last_heard_report := ""
 ## responding."): the next one is handed to the planner when the previous was accepted.
 var _pending_sequence: Array[String] = []
 var _smoke_mode := false
+## 4 Dec 2026: "the scene is safe" counts only after the head turned left and right.
+var head_scan := NaretHeadScan.new()
+var _safe_report_waiting := false
+var _look_around_said_ms := -100000
 
 
 func _ready() -> void:
@@ -1464,6 +1468,7 @@ func _process(delta: float) -> void:
 			tracker.restart_camera_after_stall()
 	if scenario:
 		_watchdog_step = NaretTrainingCoach.step(scenario)
+		_update_head_scan()
 	# Stall detector (2026-11-03): two Java out-of-memory crashes came from camera frames
 	# piling up while this thread was stalled for ~30 s. Log every long frame with the
 	# current step, so the next trace shows what the app was doing when it froze.
@@ -1593,6 +1598,8 @@ func _save_alignment() -> void:
 
 func _clear_training_session() -> void:
 	llm.cancel_pending()
+	head_scan.reset()
+	_safe_report_waiting = false
 	audio_manager.reset_training()
 	_last_coach_step = ""
 	_unclassified_spoken_step = ""
@@ -1716,6 +1723,19 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 			details = {"source": "desktop", "measurement_verified": false,
 				"rate_bpm": 60000.0 / (now - _last_compression_ms) if _last_compression_ms > 0 and now > _last_compression_ms else 0.0}
 		_last_compression_ms = now
+	if action == "begin_check" and _head_scan_gate_active() and not head_scan.done():
+		# Looked left and right first (4 Dec 2026). The report is kept: it counts as soon
+		# as the head has turned to both sides, so the learner need not say it again.
+		_safe_report_waiting = true
+		print("NARET_SAFETY waiting for look left=%s right=%s" % [head_scan.left, head_scan.right])
+		if Time.get_ticks_msec() - _look_around_said_ms > 6000:
+			_look_around_said_ms = Time.get_ticks_msec()
+			var line := NaretLanguage.text("coach.look_left_right", _language)
+			_toast(line)
+			_show_reply(line)
+			if audio_manager and not _smoke_mode:
+				audio_manager.speak(line, _language, "", "instructor")
+		return
 	if action == "check_responsiveness" and _shoulder_gate_active():
 		# Hand tracking is on: the report counts only with a palm at the shoulders (12 Nov 2026).
 		details = details.duplicate()
@@ -1784,6 +1804,19 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 ## recently. Controllers or desktop keep the plain report, as before.
 ## The gate stays on (13 Nov 2026: only the yellow frames were to go, not the check).
 const SHOULDER_GATE := true
+
+## The look-around gate needs only the headset pose, which XR always has.
+func _head_scan_gate_active() -> bool:
+	return xr != null and xr.active and not _smoke_mode and xr_camera != null
+
+## In the scene-safety step, follows the head; a report that waited for the look counts now.
+func _update_head_scan() -> void:
+	if scenario.state != NaretScenario.State.INTRO or not _head_scan_gate_active(): return
+	if head_scan.update(-xr_camera.global_basis.z):
+		print("NARET_SAFETY looked around")
+		if _safe_report_waiting:
+			_safe_report_waiting = false
+			_on_action("begin_check")
 
 func _shoulder_gate_active() -> bool:
 	return SHOULDER_GATE and xr != null and xr.active and interaction != null and interaction.shoulder_check.active and interaction.hands_seen_recently()

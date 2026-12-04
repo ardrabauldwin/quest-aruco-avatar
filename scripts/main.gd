@@ -327,12 +327,8 @@ func _ready() -> void:
 		interaction.bvm = bvm
 		bvm.breath_given.connect(func(): _on_action("ventilation", {"source": "hand_tracking", "measurement_verified": false}))
 		bvm.squeeze_without_seal.connect(func(): _toast(NaretLanguage.text("coach.bvm_hold_mask", _language)))
-		# No mask within 10 s of the offer, or no squeeze within 10 s of placing it: say what to do.
+		# Reminders come from the squeeze count (_update_breath_feedback, 4 Dec 2026).
 		bvm.grabbed.connect(func(): print("NARET_BVM grabbed"))
-		bvm.placed.connect(func():
-			get_tree().create_timer(10.0).timeout.connect(func():
-				if bvm.is_placed() and bvm.breaths_recent() == 0 and NaretTrainingCoach.step(scenario) == "breaths" and not audio_manager.is_speaking():
-					audio_manager.speak(NaretLanguage.text("coach.bvm_squeeze", _language), _language, "", "instructor")))
 	interaction.action_requested.connect(_on_xr_action)
 	interaction.compression_measured.connect(_on_hand_compression)
 	interaction.head_tilt_gesture_detected.connect(func():
@@ -1501,6 +1497,7 @@ func _process(delta: float) -> void:
 		_update_call_dialog()
 		_update_pad_coach()
 		_update_breaths_gate()
+		_update_breath_feedback()
 		# An errand that ends without the delivery still leaves the mask on its place.
 		if bvm and bvm.is_carried() and director and not director.presenting: bvm.set_down_on_spot()
 	# Stall detector (2026-11-03): two Java out-of-memory crashes came from camera frames
@@ -1788,9 +1785,14 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 		# Both, in this order (4 Dec 2026): look left and right, then say it. A report made
 		# before the look is not kept, so looking alone never completes the step.
 		print("NARET_SAFETY report before the look left=%s right=%s" % [head_scan.left, head_scan.right])
-		if Time.get_ticks_msec() - _look_around_said_ms > 6000:
+		# Only the side that is missing is asked for (4 Dec 2026).
+		var look_key := "coach.look_both_sides_first"
+		if head_scan.left and not head_scan.right: look_key = "coach.look_right_first"
+		elif head_scan.right and not head_scan.left: look_key = "coach.look_left_first"
+		if Time.get_ticks_msec() - _look_around_said_ms > 6000 or look_key != _look_around_key:
 			_look_around_said_ms = Time.get_ticks_msec()
-			var line := NaretLanguage.text("coach.look_both_sides_first", _language)
+			_look_around_key = look_key
+			var line := NaretLanguage.text(look_key, _language)
 			_toast(line)
 			_show_reply(line)
 			if audio_manager and not _smoke_mode:
@@ -1817,6 +1819,14 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 	if action == "ventilation" and _breaths_held:
 		print("NARET_BVM breath before the breathing instruction ended source=", details.get("source", ""))
 		return
+	if action == "ventilation" and str(details.get("source", "")) == "hand_tracking" and "ventilation" in scenario.get_available_actions():
+		# Feedback from the squeezes themselves (4 Dec 2026). The second valid breath is
+		# confirmed by the instructor before the scenario moves on, so his "You have given
+		# two breaths." comes ahead of the dispatcher's "resume compressions".
+		_last_breath_ms = Time.get_ticks_msec()
+		if scenario.cycle_ventilations == 1 and audio_manager and not _smoke_mode:
+			print("NARET_BVM two breaths given")
+			audio_manager.speak(NaretLanguage.text("coach.breaths_two_done", _language), _language, "", "instructor_request")
 	if action == "ventilation" and str(details.get("source", "")) == "speech" and _bvm_gate_active():
 		# The breaths are proven by the bag: a counted squeeze already went in, so a sentence
 		# after it would double-count, and a sentence without it is refused (once per pair).
@@ -1901,6 +1911,8 @@ func _release_response_report() -> void:
 ## The gate stays on (13 Nov 2026: only the yellow frames were to go, not the check).
 const SHOULDER_GATE := true
 
+var _look_around_key := ""
+
 ## The look-around gate needs only the headset pose, which XR always has.
 func _head_scan_gate_active() -> bool:
 	return xr != null and xr.active and not _smoke_mode and xr_camera != null
@@ -1978,10 +1990,38 @@ func _update_breaths_gate() -> void:
 	if NaretTrainingCoach.step(scenario) != "breaths" or not audio_manager.is_speaking() \
 			or Time.get_ticks_msec() - _breaths_held_since_ms > BREATHS_HOLD_MAX_MS:
 		_breaths_held = false
+		_breaths_open_ms = Time.get_ticks_msec()
+		_breath_reminders = 0
 		print("NARET_BVM breaths open")
 
 ## The AED is there and not yet on the patient: pads and the AED's sequence come before
 ## any breaths (4 Dec 2026).
+## What the squeezes so far call for (4 Dec 2026). Time to act first: no breath this
+## long after the instruction ended, or only one this long after it.
+const NO_BREATH_WAIT_MS := 12000
+const ONE_BREATH_WAIT_MS := 6000
+var _breaths_open_ms := 0
+var _last_breath_ms := 0
+var _breath_reminders := 0 # 1: "none yet" said, 2: "one more" said
+
+func _update_breath_feedback() -> void:
+	if bvm == null or _smoke_mode or _breaths_held or _breaths_open_ms == 0: return
+	if NaretTrainingCoach.step(scenario) != "breaths" or _aed_before_breaths(): return
+	if audio_manager.is_speaking() or audio_manager.recording: return
+	var now := Time.get_ticks_msec()
+	var key := ""
+	if scenario.cycle_ventilations == 0 and _breath_reminders < 1 and now - _breaths_open_ms > NO_BREATH_WAIT_MS:
+		key = "coach.breaths_none"
+		_breath_reminders = 1
+	elif scenario.cycle_ventilations == 1 and _breath_reminders < 2 and now - maxi(_last_breath_ms, _breaths_open_ms) > ONE_BREATH_WAIT_MS:
+		key = "coach.breaths_one_more"
+		_breath_reminders = 2
+	if key.is_empty(): return
+	print("NARET_BVM reminder ", key)
+	var line := NaretLanguage.text(key, _language)
+	_toast(line)
+	audio_manager.speak(line, _language, "", "instructor_request")
+
 func _aed_before_breaths() -> bool:
 	if scenario == null or scenario.compression_only or scenario.aed_attached: return false
 	# Only once Marek has put the AED down. Still on his way at 30: the breaths are given
@@ -2572,10 +2612,6 @@ func _announce_coach_step() -> void:
 	audio_manager.speak(instruction, _language, "", "instructor")
 	if key == "breaths" and bvm:
 		bvm.offer()
-		if not bvm.is_placed():
-			get_tree().create_timer(10.0).timeout.connect(func():
-				if not bvm.is_placed() and NaretTrainingCoach.step(scenario) == "breaths" and not audio_manager.is_speaking():
-					audio_manager.speak(NaretLanguage.text("coach.bvm_place_mask", _language), _language, "", "instructor"))
 	# Repeat guidance only when requested; timed repeats interrupt conversation.
 
 func _on_reply(reply: Dictionary) -> void:

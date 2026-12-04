@@ -12,7 +12,7 @@
     "finish": "Training has ended. Review your sequence, timing and communication in the results.",
     "aed": "Use an AED as soon as it is available and follow its prompts. AED interaction is outside this selected exercise.",
     "handover": "Continue CPR until professional help takes over, the person shows signs of life, or you cannot continue. In this simulation, request handover when the trainer confirms help has arrived.",
-    "breaths": "Now two breaths. Take the bag and mask from the stool, seal the mask over his mouth and nose, and squeeze the bag slowly, twice.",
+    "breaths": "Place the breathing mask over the person's mouth and nose, then give two breaths by squeezing the bag twice.",
     "resume_compressions": "Resume chest compressions now. Give the next set of 30 compressions."
   },
   "de": {
@@ -28,7 +28,7 @@
     "finish": "Das Training ist beendet. Prüfen Sie Ablauf, Zeit und Kommunikation in den Ergebnissen.",
     "aed": "Einen AED sobald verfügbar benutzen und seinen Anweisungen folgen. Die AED-Bedienung liegt außerhalb dieser Übung.",
     "handover": "CPR fortsetzen, bis professionelle Hilfe übernimmt, Lebenszeichen auftreten oder Sie nicht mehr können. In der Simulation die Übergabe anfordern, wenn die Lehrperson das Eintreffen der Hilfe bestätigt.",
-    "breaths": "Jetzt zwei Beatmungen. Nehmen Sie Beutel und Maske vom Hocker, drücken Sie die Maske dicht über Mund und Nase und drücken Sie den Beutel zweimal langsam zusammen.",
+    "breaths": "Legen Sie die Beatmungsmaske über Mund und Nase der Person und geben Sie dann zwei Beatmungen, indem Sie den Beutel zweimal drücken.",
     "resume_compressions": "Setzen Sie jetzt die Herzdruckmassage fort. Geben Sie die nächsten 30 Kompressionen."
   },
   "pl": {
@@ -44,7 +44,7 @@
     "finish": "Ćwiczenie zakończone. Sprawdź kolejność, czas i komunikację w wynikach.",
     "aed": "Użyj AED, gdy jest dostępny, i wykonuj jego polecenia. Obsługa AED jest poza zakresem tego ćwiczenia.",
     "handover": "Kontynuuj RKO do przejęcia przez ratowników, pojawienia się oznak życia lub wyczerpania. W symulacji poproś o przekazanie, gdy instruktor potwierdzi przybycie pomocy.",
-    "breaths": "Teraz dwa oddechy. Weź worek z maską ze stołka, przyłóż maskę szczelnie do ust i nosa i dwa razy powoli ściśnij worek.",
+    "breaths": "Załóż maskę na usta i nos tej osoby, a potem wykonaj dwa oddechy, ściskając worek dwa razy.",
     "resume_compressions": "Teraz wznów uciskanie klatki piersiowej. Wykonaj kolejne 30 uciśnięć."
   }
 }

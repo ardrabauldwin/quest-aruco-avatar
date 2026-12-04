@@ -181,21 +181,6 @@
       "path": "res://assets/audio/coaching/pl/handover.wav"
     },
     {
-      "text": "Now two breaths. Take the bag and mask from the stool, seal the mask over his mouth and nose, and squeeze the bag slowly, twice.",
-      "language": "en",
-      "path": "res://assets/audio/coaching/en/breaths.wav"
-    },
-    {
-      "text": "Jetzt zwei Beatmungen. Nehmen Sie Beutel und Maske vom Hocker, drücken Sie die Maske dicht über Mund und Nase und drücken Sie den Beutel zweimal langsam zusammen.",
-      "language": "de",
-      "path": "res://assets/audio/coaching/de/breaths.wav"
-    },
-    {
-      "text": "Teraz dwa oddechy. Weź worek z maską ze stołka, przyłóż maskę szczelnie do ust i nosa i dwa razy powoli ściśnij worek.",
-      "language": "pl",
-      "path": "res://assets/audio/coaching/pl/breaths.wav"
-    },
-    {
       "text": "Resume chest compressions now. Give the next set of 30 compressions.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/resume_compressions.wav"
@@ -375,24 +360,6 @@
       "text": "Start chest compressions now and do not stop: the heel of your hand in the middle of the chest, push hard and fast, about twice a second, 5 to 6 centimetres deep.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/dispatcher_compression_only.wav",
-      "speaker": "dispatcher"
-    },
-    {
-      "text": "Jetzt zweimal beatmen, dann sofort weiterdrücken.",
-      "language": "de",
-      "path": "res://assets/audio/coaching/de/dispatcher_breaths.wav",
-      "speaker": "dispatcher"
-    },
-    {
-      "text": "Teraz wykonaj dwa oddechy, potem od razu uciskaj dalej.",
-      "language": "pl",
-      "path": "res://assets/audio/coaching/pl/dispatcher_breaths.wav",
-      "speaker": "dispatcher"
-    },
-    {
-      "text": "Now give two breaths, then keep pushing straight away.",
-      "language": "en",
-      "path": "res://assets/audio/coaching/en/dispatcher_breaths.wav",
       "speaker": "dispatcher"
     },
     {
@@ -1319,6 +1286,114 @@
       "text": "Drogi oddechowe nie są jeszcze udrożnione. Odchyl głowę do tyłu, unieś brodę, potem sprawdź oddech i powiedz mi, co stwierdzasz.",
       "language": "pl",
       "path": "res://assets/audio/coaching/pl/error_breathing_not_seen.wav"
+    },
+    {
+      "text": "I didn't see you look to the left. Please look left, then report whether the scene is safe.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_look_left_first.wav"
+    },
+    {
+      "text": "I didn't see you look to the right. Please look right, then report whether the scene is safe.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_look_right_first.wav"
+    },
+    {
+      "text": "You have given two breaths.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_breaths_two_done.wav"
+    },
+    {
+      "text": "You have given one breath. Give one more.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_breaths_one_more.wav"
+    },
+    {
+      "text": "You haven't given any breaths yet. Squeeze the bag to give two breaths.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_breaths_none.wav"
+    },
+    {
+      "text": "Place the breathing mask over the person's mouth and nose, then give two breaths by squeezing the bag twice.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/breaths.wav"
+    },
+    {
+      "text": "Place the breathing mask over the person's mouth and nose, then give two breaths by squeezing the bag twice.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_breaths.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Ich habe nicht gesehen, dass Sie nach links geschaut haben. Bitte schauen Sie nach links und sagen Sie dann, ob die Umgebung sicher ist.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_look_left_first.wav"
+    },
+    {
+      "text": "Ich habe nicht gesehen, dass Sie nach rechts geschaut haben. Bitte schauen Sie nach rechts und sagen Sie dann, ob die Umgebung sicher ist.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_look_right_first.wav"
+    },
+    {
+      "text": "Sie haben zwei Beatmungen gegeben.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_breaths_two_done.wav"
+    },
+    {
+      "text": "Sie haben eine Beatmung gegeben. Geben Sie noch eine.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_breaths_one_more.wav"
+    },
+    {
+      "text": "Sie haben noch keine Beatmung gegeben. Drücken Sie den Beutel, um zwei Beatmungen zu geben.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_breaths_none.wav"
+    },
+    {
+      "text": "Legen Sie die Beatmungsmaske über Mund und Nase der Person und geben Sie dann zwei Beatmungen, indem Sie den Beutel zweimal drücken.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/breaths.wav"
+    },
+    {
+      "text": "Leg die Beatmungsmaske über Mund und Nase der Person und gib dann zwei Beatmungen, indem du den Beutel zweimal drückst.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_breaths.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Nie widziałem, jak patrzysz w lewo. Spójrz w lewo, a potem powiedz, czy miejsce jest bezpieczne.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_look_left_first.wav"
+    },
+    {
+      "text": "Nie widziałem, jak patrzysz w prawo. Spójrz w prawo, a potem powiedz, czy miejsce jest bezpieczne.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_look_right_first.wav"
+    },
+    {
+      "text": "Wykonano dwa oddechy.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_breaths_two_done.wav"
+    },
+    {
+      "text": "Wykonano jeden oddech. Wykonaj jeszcze jeden.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_breaths_one_more.wav"
+    },
+    {
+      "text": "Nie wykonano jeszcze żadnego oddechu. Ściśnij worek, aby wykonać dwa oddechy.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_breaths_none.wav"
+    },
+    {
+      "text": "Załóż maskę na usta i nos tej osoby, a potem wykonaj dwa oddechy, ściskając worek dwa razy.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/breaths.wav"
+    },
+    {
+      "text": "Załóż maskę na usta i nos tej osoby, a potem wykonaj dwa oddechy, ściskając worek dwa razy.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_breaths.wav",
+      "speaker": "dispatcher"
     }
   ]
 }

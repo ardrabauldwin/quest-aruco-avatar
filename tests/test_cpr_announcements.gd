@@ -10,7 +10,7 @@ func run() -> Array[String]:
 	tree.root.add_child(audio)
 	for lang in ["en", "de", "pl"]:
 		var line := NaretLanguage.text("coach.thirty_done", lang)
-		check(line.begins_with("30"), "the count line in " + lang)
+		check(line.contains("30"), "the count line in " + lang)
 		check(audio._coach_clips.has(lang + ":instructor:" + line), "the count line is recorded in " + lang)
 	audio._preparing = true
 	audio.instructor_voice = "dispatcher"

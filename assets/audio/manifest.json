@@ -25,7 +25,7 @@
       "key": "help",
       "language": "de",
       "speaker": "anna",
-      "text": "Ich rufe den Rettungsdienst unter hundertzwÃ¶lf an.",
+      "text": "Ich rufe den Rettungsdienst unter hundertzwölf an.",
       "file": "tts_de/help.wav",
       "duration_s": 2.74,
       "sha256": "d00a3165acde7613f7ca50e0e10bf0960068414cca7366f0bab29b51a22506f6"
@@ -52,7 +52,7 @@
       "key": "start",
       "language": "de",
       "speaker": "instructor",
-      "text": "Wir beginnen die Ãœbung. PrÃ¼fen Sie zuerst, ob die Person reagiert.",
+      "text": "Wir beginnen die Übung. Prüfen Sie zuerst, ob die Person reagiert.",
       "file": "tts_de/start.wav",
       "duration_s": 4.505,
       "sha256": "188ff03ce563a09f1f57d9e3991fc0e765a67819894d8a53b1c69bba213d7f9f"
@@ -61,7 +61,7 @@
       "key": "cpr",
       "language": "de",
       "speaker": "instructor",
-      "text": "Beginnen Sie die Herzdruckmassage: dreiÃŸig Kompressionen und zwei Beatmungen.",
+      "text": "Beginnen Sie die Herzdruckmassage: dreißig Kompressionen und zwei Beatmungen.",
       "file": "tts_de/cpr.wav",
       "duration_s": 5.201,
       "sha256": "9edaf589394e1f5bbdda961138ce4cb6a08eb28a02933f7b0df5a6e83c410e65"
@@ -79,7 +79,7 @@
       "key": "recovery",
       "language": "de",
       "speaker": "instructor",
-      "text": "Die Ãœbung ist beendet. Besprechen Sie jetzt Ihr Vorgehen.",
+      "text": "Die Übung ist beendet. Besprechen Sie jetzt Ihr Vorgehen.",
       "file": "tts_de/recovery.wav",
       "duration_s": 3.669,
       "sha256": "e6e6662fef2aa1386d3fcdd6e8cec09e37b188a37a6ff83e02c8a861eefb6a02"
@@ -106,7 +106,7 @@
       "key": "anna_name",
       "language": "de",
       "speaker": "anna",
-      "text": "Jan! Jan, hÃ¶rst du mich?",
+      "text": "Jan! Jan, hörst du mich?",
       "file": "tts_de/anna_name.wav",
       "duration_s": 2.136,
       "sha256": "48ea7182e4e6ec49394cece0a5759b8ed303b671f9288ebf2105c5495795e011"
@@ -124,7 +124,7 @@
       "key": "anna_good",
       "language": "de",
       "speaker": "anna",
-      "text": "Ja â€¦ Sie machen das gut. Bitte hÃ¶ren Sie nicht auf.",
+      "text": "Ja … Sie machen das gut. Bitte hören Sie nicht auf.",
       "file": "tts_de/anna_good.wav",
       "duration_s": 3.437,
       "sha256": "20a33a32cd0df4d49002693a1aea99e29e36dc426d64048f684d11fa049bd769"
@@ -133,7 +133,7 @@
       "key": "anna_pause",
       "language": "de",
       "speaker": "anna",
-      "text": "Bitte nicht aufhÃ¶ren! Machen Sie weiter!",
+      "text": "Bitte nicht aufhören! Machen Sie weiter!",
       "file": "tts_de/anna_pause.wav",
       "duration_s": 2.554,
       "sha256": "5571ea0c83031e7c7a87c270b617c885386b82e4d4765aba00dd6716b8c8a8ee"
@@ -151,7 +151,7 @@
       "key": "anna_sorry",
       "language": "de",
       "speaker": "anna",
-      "text": "Entschuldigung! Ich gehe zurÃ¼ck.",
+      "text": "Entschuldigung! Ich gehe zurück.",
       "file": "tts_de/anna_sorry.wav",
       "duration_s": 1.95,
       "sha256": "a50e1b780bf57402033b9c7ac39ba6e5d4fcd3898c7d98426e2bd2b80c34f90b"
@@ -178,7 +178,7 @@
       "key": "anna_no_shock",
       "language": "de",
       "speaker": "anna",
-      "text": "Warum macht das GerÃ¤t nichts?",
+      "text": "Warum macht das Gerät nichts?",
       "file": "tts_de/anna_no_shock.wav",
       "duration_s": 1.765,
       "sha256": "e7b33a50bce6578664ff2addcdddf19d27a7418c62d93c6775f5498c61f3b54c"
@@ -196,7 +196,7 @@
       "key": "calm",
       "language": "pl",
       "speaker": "anna",
-      "text": "Zachowam spokÃ³j. ProszÄ™ powiedzieÄ‡, jak mogÄ™ pomÃ³c.",
+      "text": "Zachowam spokój. Proszę powiedzieć, jak mogę pomóc.",
       "file": "tts_pl/calm.wav",
       "duration_s": 3.947,
       "sha256": "9bb9140a785029090b6324507e420ce436a5f80c65a72e26f0e3bd55252856ec"
@@ -205,7 +205,7 @@
       "key": "help",
       "language": "pl",
       "speaker": "anna",
-      "text": "DzwoniÄ™ pod numer sto dwanaÅ›cie i wzywam pomoc.",
+      "text": "Dzwonię pod numer sto dwanaście i wzywam pomoc.",
       "file": "tts_pl/help.wav",
       "duration_s": 3.065,
       "sha256": "800803766017b3d33d60b884f1a17a57aba6ffb7d4cc8672a796df70db6a5c50"
@@ -214,7 +214,7 @@
       "key": "aed",
       "language": "pl",
       "speaker": "anna",
-      "text": "PrzyniosÄ™ automatyczny defibrylator.",
+      "text": "Przyniosę automatyczny defibrylator.",
       "file": "tts_pl/aed.wav",
       "duration_s": 2.647,
       "sha256": "f484588851d3b9040daa8042acb1d811a35ac5caeae29c67f8e826a467ea5ca5"
@@ -223,7 +223,7 @@
       "key": "thanks",
       "language": "pl",
       "speaker": "anna",
-      "text": "DziÄ™kujÄ™ za pomoc. ZostanÄ™ tutaj.",
+      "text": "Dziękuję za pomoc. Zostanę tutaj.",
       "file": "tts_pl/thanks.wav",
       "duration_s": 2.647,
       "sha256": "b0d79421ef02bf2143fa554adb45172b02d230cb5556200443a4211a57fc9d61"
@@ -232,7 +232,7 @@
       "key": "start",
       "language": "pl",
       "speaker": "instructor",
-      "text": "Zaczynamy Ä‡wiczenie. Najpierw sprawdÅº, czy osoba reaguje.",
+      "text": "Zaczynamy ćwiczenie. Najpierw sprawdź, czy osoba reaguje.",
       "file": "tts_pl/start.wav",
       "duration_s": 5.108,
       "sha256": "f6dbbf926c197edbf0c22ec829c5a41692a9fe9ddca170c326672a75ede9d490"
@@ -241,7 +241,7 @@
       "key": "cpr",
       "language": "pl",
       "speaker": "instructor",
-      "text": "Rozpocznij resuscytacjÄ™: trzydzieÅ›ci uciÅ›niÄ™Ä‡ i dwa oddechy ratownicze.",
+      "text": "Rozpocznij resuscytację: trzydzieści uciśnięć i dwa oddechy ratownicze.",
       "file": "tts_pl/cpr.wav",
       "duration_s": 5.526,
       "sha256": "943be2b8a8acde620aa26bbc3093ab6c38d101ea45c79322a5c2d8077363b783"
@@ -250,7 +250,7 @@
       "key": "aed_instruction",
       "language": "pl",
       "speaker": "instructor",
-      "text": "WÅ‚Ä…cz defibrylator i wykonuj jego polecenia.",
+      "text": "Włącz defibrylator i wykonuj jego polecenia.",
       "file": "tts_pl/aed_instruction.wav",
       "duration_s": 3.344,
       "sha256": "dbb992ea3f15566e37471ee2cca9a8456caf7692fa3d6be99dd1f61d6398a599"
@@ -259,7 +259,7 @@
       "key": "recovery",
       "language": "pl",
       "speaker": "instructor",
-      "text": "Ä†wiczenie zakoÅ„czone. OmÃ³wcie teraz swoje dziaÅ‚ania.",
+      "text": "Ćwiczenie zakończone. Omówcie teraz swoje działania.",
       "file": "tts_pl/recovery.wav",
       "duration_s": 4.365,
       "sha256": "d9e02c7e5e3a63eb08c405b9156ee34db970b528592c86a9812515f5269fe54e"
@@ -268,7 +268,7 @@
       "key": "anna_arrive",
       "language": "pl",
       "speaker": "anna",
-      "text": "Pomocy! MÃ³j mÄ…Å¼ nagle upadÅ‚! ProszÄ™ mu pomÃ³c!",
+      "text": "Pomocy! Mój mąż nagle upadł! Proszę mu pomóc!",
       "file": "tts_pl/anna_arrive.wav",
       "duration_s": 3.762,
       "sha256": "0ddd2c89985b9f60bd92a38ba9aa26a316dce87375246bfed9ff873ad23e6268"
@@ -277,7 +277,7 @@
       "key": "anna_urge",
       "language": "pl",
       "speaker": "anna",
-      "text": "ProszÄ™, niech ktoÅ› coÅ› zrobi!",
+      "text": "Proszę, niech ktoś coś zrobi!",
       "file": "tts_pl/anna_urge.wav",
       "duration_s": 1.95,
       "sha256": "654475bfb7c4b6c6615ccc89859e054b3528a7bf7d3aef0c245e37aab48aca52"
@@ -286,7 +286,7 @@
       "key": "anna_name",
       "language": "pl",
       "speaker": "anna",
-      "text": "Janek! Janek, sÅ‚yszysz mnie?",
+      "text": "Janek! Janek, słyszysz mnie?",
       "file": "tts_pl/anna_name.wav",
       "duration_s": 2.276,
       "sha256": "ae081c7bf546f4e7cb9dfa2b584e0a6b153efceb263dbd1191ec453cbee349bb"
@@ -295,7 +295,7 @@
       "key": "anna_breathing",
       "language": "pl",
       "speaker": "anna",
-      "text": "Czy on oddycha? ProszÄ™ coÅ› powiedzieÄ‡!",
+      "text": "Czy on oddycha? Proszę coś powiedzieć!",
       "file": "tts_pl/anna_breathing.wav",
       "duration_s": 2.786,
       "sha256": "17c780b20d30a7df17c1471e0c2e71ba9562362325a94fa510f092c23dbf67d2"
@@ -304,7 +304,7 @@
       "key": "anna_good",
       "language": "pl",
       "speaker": "anna",
-      "text": "Takâ€¦ dobrze to idzie. ProszÄ™ nie przestawaÄ‡.",
+      "text": "Tak… dobrze to idzie. Proszę nie przestawać.",
       "file": "tts_pl/anna_good.wav",
       "duration_s": 3.251,
       "sha256": "e505b479b5b5af8c0eddade9bfe7fad444a282357832631f275a38836529a27c"
@@ -313,7 +313,7 @@
       "key": "anna_pause",
       "language": "pl",
       "speaker": "anna",
-      "text": "ProszÄ™ nie przerywaÄ‡! ProszÄ™ uciskaÄ‡ dalej!",
+      "text": "Proszę nie przerywać! Proszę uciskać dalej!",
       "file": "tts_pl/anna_pause.wav",
       "duration_s": 3.204,
       "sha256": "39575d0d2481b4cdc6d65c7dbb60e7d09a857984e3f27f2e038791642ebb4b53"
@@ -331,7 +331,7 @@
       "key": "anna_sorry",
       "language": "pl",
       "speaker": "anna",
-      "text": "Przepraszam! JuÅ¼ siÄ™ odsuwam.",
+      "text": "Przepraszam! Już się odsuwam.",
       "file": "tts_pl/anna_sorry.wav",
       "duration_s": 2.322,
       "sha256": "5830e5ecdc034cb3450161a688d6ea60065a323537f35b80111164d5490d80d2"
@@ -340,7 +340,7 @@
       "key": "anna_shock",
       "language": "pl",
       "speaker": "anna",
-      "text": "O BoÅ¼e! Co to byÅ‚o?",
+      "text": "O Boże! Co to było?",
       "file": "tts_pl/anna_shock.wav",
       "duration_s": 2.043,
       "sha256": "257925aa338878682e2218cf90aee34051e830d758945952991f21868b262b4c"
@@ -349,7 +349,7 @@
       "key": "anna_relief",
       "language": "pl",
       "speaker": "anna",
-      "text": "On oddycha! DziÄ™kujÄ™! Bardzo dziÄ™kujÄ™ za pomoc!",
+      "text": "On oddycha! Dziękuję! Bardzo dziękuję za pomoc!",
       "file": "tts_pl/anna_relief.wav",
       "duration_s": 3.855,
       "sha256": "37e6449328548a9d41967f28a80e0d061d18036229919780b5810bd4b11fe10e"
@@ -358,7 +358,7 @@
       "key": "anna_no_shock",
       "language": "pl",
       "speaker": "anna",
-      "text": "Dlaczego to urzÄ…dzenie nic nie robi?",
+      "text": "Dlaczego to urządzenie nic nie robi?",
       "file": "tts_pl/anna_no_shock.wav",
       "duration_s": 2.415,
       "sha256": "805aece6ff358a64b494451f380e1ad2cab65f7c865cacca21db3e0a450732d2"
@@ -367,7 +367,7 @@
       "key": "anna_agonal",
       "language": "pl",
       "speaker": "anna",
-      "text": "PrzecieÅ¼ on jeszcze oddycha! ProszÄ™ spojrzeÄ‡!",
+      "text": "Przecież on jeszcze oddycha! Proszę spojrzeć!",
       "file": "tts_pl/anna_agonal.wav",
       "duration_s": 3.39,
       "sha256": "00f5f0177099da812576483120097851e2c0507b390d03e10a24106d2a01664b"
@@ -403,7 +403,7 @@
       "key": "marek_prompt_call",
       "language": "de",
       "speaker": "marek",
-      "text": "Soll ich den Notruf wÃ¤hlen?",
+      "text": "Soll ich den Notruf wählen?",
       "file": "tts_de/marek_prompt_call.wav",
       "duration_s": 1.672,
       "sha256": "d7ec3d4b3d90f25423f767d910b64108ed1cea482c066b32ad4f8f8244000c97"
@@ -439,7 +439,7 @@
       "key": "marek_faster",
       "language": "de",
       "speaker": "marek",
-      "text": "Die Leitstelle sagt: schneller drÃ¼cken!",
+      "text": "Die Leitstelle sagt: schneller drücken!",
       "file": "tts_de/marek_faster.wav",
       "duration_s": 2.461,
       "sha256": "2ed72903355090675cdbbbd13064b18b05fc2488395b5f214bde7b58d3d0f7b0"
@@ -457,7 +457,7 @@
       "key": "marek_position",
       "language": "de",
       "speaker": "marek",
-      "text": "Die HÃ¤nde in die Mitte der Brust, sagt die Leitstelle.",
+      "text": "Die Hände in die Mitte der Brust, sagt die Leitstelle.",
       "file": "tts_de/marek_position.wav",
       "duration_s": 2.972,
       "sha256": "9ded6ec3bdfa5accecd657b015a8a79699edaeb554d27b4c8be1312434f2f64d"
@@ -466,7 +466,7 @@
       "key": "marek_resume",
       "language": "de",
       "speaker": "marek",
-      "text": "Das GerÃ¤t sagt: sofort weiterdrÃ¼cken!",
+      "text": "Das Gerät sagt: sofort weiterdrücken!",
       "file": "tts_de/marek_resume.wav",
       "duration_s": 2.601,
       "sha256": "59a83d9f2077f0933ee93695a5d35412b993eefd1a75dd27560bc9b99c7c5d66"
@@ -475,7 +475,7 @@
       "key": "marek_swap",
       "language": "de",
       "speaker": "marek",
-      "text": "Ich kann beim DrÃ¼cken Ã¼bernehmen, wenn Sie nicht mehr kÃ¶nnen.",
+      "text": "Ich kann beim Drücken übernehmen, wenn Sie nicht mehr können.",
       "file": "tts_de/marek_swap.wav",
       "duration_s": 3.111,
       "sha256": "3636afdac1236dce7348273ec78e845eeaa8df7f32615941ba4abc10ae374e99"
@@ -493,7 +493,7 @@
       "key": "marek_offer",
       "language": "pl",
       "speaker": "marek",
-      "text": "Jestem tutaj. Co mam robiÄ‡?",
+      "text": "Jestem tutaj. Co mam robić?",
       "file": "tts_pl/marek_offer.wav",
       "duration_s": 2.926,
       "sha256": "ff6dabc3c98e88c63c6e9555ca22531d63286a7bf8f55e6dd5b5aadab858da4f"
@@ -502,7 +502,7 @@
       "key": "marek_call",
       "language": "pl",
       "speaker": "marek",
-      "text": "DzwoniÄ™ pod 112 i wÅ‚Ä…czam gÅ‚oÅ›nik.",
+      "text": "Dzwonię pod 112 i włączam głośnik.",
       "file": "tts_pl/marek_call.wav",
       "duration_s": 2.972,
       "sha256": "59a8eab47d4d896c56f51283fd9daa8e7895a809c8efa44409a894815a0f2bde"
@@ -520,7 +520,7 @@
       "key": "marek_prompt_call",
       "language": "pl",
       "speaker": "marek",
-      "text": "Mam zadzwoniÄ‡ na numer alarmowy?",
+      "text": "Mam zadzwonić na numer alarmowy?",
       "file": "tts_pl/marek_prompt_call.wav",
       "duration_s": 2.461,
       "sha256": "59eb8c618370ef80fc6112ef3a9d20f03db614513c0e6fd327eae1a8327275e1"
@@ -529,7 +529,7 @@
       "key": "marek_go_aed",
       "language": "pl",
       "speaker": "marek",
-      "text": "IdÄ™ po defibrylator!",
+      "text": "Idę po defibrylator!",
       "file": "tts_pl/marek_go_aed.wav",
       "duration_s": 1.625,
       "sha256": "e3c773ab0978914efeb935bf162881ac2e30511263386f8da08a4bace0c8fb22"
@@ -538,7 +538,7 @@
       "key": "marek_prompt_aed",
       "language": "pl",
       "speaker": "marek",
-      "text": "Mam poszukaÄ‡ defibrylatora?",
+      "text": "Mam poszukać defibrylatora?",
       "file": "tts_pl/marek_prompt_aed.wav",
       "duration_s": 2.183,
       "sha256": "bd3c1544025a0e87c2686dae9f30ca4f867980bfa833fee44d85bbc9f4dbee10"
@@ -547,7 +547,7 @@
       "key": "marek_back_aed",
       "language": "pl",
       "speaker": "marek",
-      "text": "Tu jest AED! ProszÄ™ go wÅ‚Ä…czyÄ‡.",
+      "text": "Tu jest AED! Proszę go włączyć.",
       "file": "tts_pl/marek_back_aed.wav",
       "duration_s": 2.926,
       "sha256": "85d892598cedb57ba885f6b49201e882a4dc22710f5c34a04e41ef3958472d3a"
@@ -556,7 +556,7 @@
       "key": "marek_faster",
       "language": "pl",
       "speaker": "marek",
-      "text": "Dyspozytor mÃ³wi: szybciej uciskaÄ‡!",
+      "text": "Dyspozytor mówi: szybciej uciskać!",
       "file": "tts_pl/marek_faster.wav",
       "duration_s": 2.972,
       "sha256": "82c91e723c2c48285ddf373b1eaf95f2121eaddf12255ac2071f85637873c25e"
@@ -565,7 +565,7 @@
       "key": "marek_slower",
       "language": "pl",
       "speaker": "marek",
-      "text": "TrochÄ™ wolniej, mÃ³wi dyspozytor.",
+      "text": "Trochę wolniej, mówi dyspozytor.",
       "file": "tts_pl/marek_slower.wav",
       "duration_s": 2.136,
       "sha256": "d2712263b2f0d8c17837959ea48a8e18a9bb37edc4829cc3a2b65f1ef55af9d0"
@@ -574,7 +574,7 @@
       "key": "marek_position",
       "language": "pl",
       "speaker": "marek",
-      "text": "RÄ™ce na Å›rodek klatki piersiowej, mÃ³wi dyspozytor.",
+      "text": "Ręce na środek klatki piersiowej, mówi dyspozytor.",
       "file": "tts_pl/marek_position.wav",
       "duration_s": 3.715,
       "sha256": "99f19f38714101123f5159b430ee220e6682953d02fc8630a780bce3fb01f807"
@@ -583,7 +583,7 @@
       "key": "marek_resume",
       "language": "pl",
       "speaker": "marek",
-      "text": "UrzÄ…dzenie mÃ³wi: natychmiast uciskaÄ‡ dalej!",
+      "text": "Urządzenie mówi: natychmiast uciskać dalej!",
       "file": "tts_pl/marek_resume.wav",
       "duration_s": 3.344,
       "sha256": "a375d3a48c1a147fbd559d9e88e7368ca292a95ca16d417f12418272cff08960"
@@ -592,7 +592,7 @@
       "key": "marek_swap",
       "language": "pl",
       "speaker": "marek",
-      "text": "MogÄ™ zmieniÄ‡ przy uciskaniu, jeÅ›li trzeba.",
+      "text": "Mogę zmienić przy uciskaniu, jeśli trzeba.",
       "file": "tts_pl/marek_swap.wav",
       "duration_s": 3.111,
       "sha256": "daf1c62989333e2665c83c4b2eef4b415bdb853740b11de83875b7a375f53b73"
@@ -601,124 +601,16 @@
       "key": "marek_ems",
       "language": "pl",
       "speaker": "marek",
-      "text": "Karetka juÅ¼ jest.",
+      "text": "Karetka już jest.",
       "file": "tts_pl/marek_ems.wav",
       "duration_s": 1.486,
       "sha256": "a2bec35de92d39758ea9d580e151633996d5b050a764a7a0a1e0a1560ecaf9b2"
     },
     {
-      "key": "aed_pads",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Kleben Sie die Elektroden auf die nackte Brust des Patienten.",
-      "file": "tts_de/aed_pads.wav",
-      "duration_s": 3.576,
-      "sha256": "fa4f50912d251705510ab2dbf212d1bf5e1e8f42d1f0703e02e9c668e00d5bbf"
-    },
-    {
-      "key": "aed_analyse",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Patienten nicht berÃ¼hren. Herzrhythmus wird analysiert.",
-      "file": "tts_de/aed_analyse.wav",
-      "duration_s": 4.133,
-      "sha256": "eb7ff4527293ce721611e18f5b26f28eae08464f1745520f25b6064c94bac0e6"
-    },
-    {
-      "key": "aed_shock_advised",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Schock empfohlen. ZurÃ¼cktreten, niemand berÃ¼hrt den Patienten.",
-      "file": "tts_de/aed_shock_advised.wav",
-      "duration_s": 4.551,
-      "sha256": "33cac07db773c96fb374bb0eb88978c748e9cab6bce672daa9adf11cdcca7df7"
-    },
-    {
-      "key": "aed_shocked",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Schock abgegeben. Beginnen Sie sofort mit der Herzdruckmassage.",
-      "file": "tts_de/aed_shocked.wav",
-      "duration_s": 4.319,
-      "sha256": "7623765e1bc6a0d29296b8e94d9d0721f4ab11a1ac694dee93a3064bb3df0280"
-    },
-    {
-      "key": "aed_no_shock",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Kein Schock empfohlen.",
-      "file": "tts_de/aed_no_shock.wav",
-      "duration_s": 1.533,
-      "sha256": "2df83ac1c918a35d5f5fbe90b64bc8dda1457fc40b65cbb821401fe31c9f9041"
-    },
-    {
-      "key": "aed_stop_cpr",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Herzdruckmassage unterbrechen. Patienten nicht berÃ¼hren.",
-      "file": "tts_de/aed_stop_cpr.wav",
-      "duration_s": 4.226,
-      "sha256": "f28cf00efd62a4b654969218bcb28616070866cf5ed6fba93dc578d420a7a7b7"
-    },
-    {
-      "key": "aed_pads",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Naklej elektrody na odsÅ‚oniÄ™tÄ… klatkÄ™ piersiowÄ… pacjenta.",
-      "file": "tts_pl/aed_pads.wav",
-      "duration_s": 4.412,
-      "sha256": "dec0fd8cec22856fb60e168186301508f88eef3508cb1887212c58f742891890"
-    },
-    {
-      "key": "aed_analyse",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Nie dotykaj pacjenta. Trwa analiza rytmu serca.",
-      "file": "tts_pl/aed_analyse.wav",
-      "duration_s": 4.458,
-      "sha256": "0b2c06d3e5c0ad5ca7c1dda2dcfc24515b1b7a54fb888de7b0abe35708bed20d"
-    },
-    {
-      "key": "aed_shock_advised",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Zalecane wyÅ‚adowanie. OdsuÅ„ siÄ™, nikt nie dotyka pacjenta.",
-      "file": "tts_pl/aed_shock_advised.wav",
-      "duration_s": 4.783,
-      "sha256": "55420c748adbc64701429a7c2287bf596c7e851a2f15d6c6a46c535779e7756c"
-    },
-    {
-      "key": "aed_shocked",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "WyÅ‚adowanie wykonane. Natychmiast rozpocznij uciskanie klatki piersiowej.",
-      "file": "tts_pl/aed_shocked.wav",
-      "duration_s": 5.759,
-      "sha256": "e7c6cea20e9158e54cafc28d6cbf21323374785442e0081f2851eca0893cd9a7"
-    },
-    {
-      "key": "aed_no_shock",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "WyÅ‚adowanie niezalecane.",
-      "file": "tts_pl/aed_no_shock.wav",
-      "duration_s": 1.95,
-      "sha256": "de9f183e447afcf46ebe77b0c6b7d81e193e3351077b6a16483acbffd7e4dbdf"
-    },
-    {
-      "key": "aed_stop_cpr",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Przerwij uciskanie. Nie dotykaj pacjenta.",
-      "file": "tts_pl/aed_stop_cpr.wav",
-      "duration_s": 3.622,
-      "sha256": "152f789a28b8c4043ef2251c9b426a6c0cebcf22a4ec982b598490d581c83c81"
-    },
-    {
       "key": "check_patient",
       "language": "de",
       "speaker": "instructor",
-      "text": "Sprechen Sie die Person laut an und rÃ¼tteln Sie sie vorsichtig an den Schultern.",
+      "text": "Sprechen Sie die Person laut an und rütteln Sie sie vorsichtig an den Schultern.",
       "file": "tts_de/check_patient.wav",
       "duration_s": 4.69,
       "sha256": "1d416bba560b2d8f80989ab238cdc18a497a6a2810af2dd09d2e23db3cb41c08"
@@ -727,7 +619,7 @@
       "key": "call_help",
       "language": "de",
       "speaker": "instructor",
-      "text": "Keine Reaktion? Rufen Sie sofort hundertzwÃ¶lf an, mit Lautsprecher. Dann Atemwege Ã¶ffnen und die Atmung hÃ¶chstens zehn Sekunden prÃ¼fen.",
+      "text": "Keine Reaktion? Rufen Sie sofort hundertzwölf an, mit Lautsprecher. Dann Atemwege öffnen und die Atmung höchstens zehn Sekunden prüfen.",
       "file": "tts_de/call_help.wav",
       "duration_s": 9.845,
       "sha256": "44ddf4616a2825becc3894e72f40ebb94bf66f2c6f6bab3a0d745a640ccb396f"
@@ -736,7 +628,7 @@
       "key": "check_patient",
       "language": "pl",
       "speaker": "instructor",
-      "text": "GÅ‚oÅ›no zwrÃ³Ä‡ siÄ™ do osoby i delikatnie potrzÄ…Å›nij jÄ… za ramiona.",
+      "text": "Głośno zwróć się do osoby i delikatnie potrząśnij ją za ramiona.",
       "file": "tts_pl/check_patient.wav",
       "duration_s": 5.016,
       "sha256": "c3b2ed61e99e9232d45f6d63bf07630cc3b8c3677e8dd6d12cf1a7bdea02f431"
@@ -745,7 +637,7 @@
       "key": "call_help",
       "language": "pl",
       "speaker": "instructor",
-      "text": "Brak reakcji? Natychmiast zadzwoÅ„ pod sto dwanaÅ›cie, na gÅ‚oÅ›niku. Potem udroÅ¼nij drogi oddechowe i oceniaj oddech najwyÅ¼ej dziesiÄ™Ä‡ sekund.",
+      "text": "Brak reakcji? Natychmiast zadzwoń pod sto dwanaście, na głośniku. Potem udrożnij drogi oddechowe i oceniaj oddech najwyżej dziesięć sekund.",
       "file": "tts_pl/call_help.wav",
       "duration_s": 11.146,
       "sha256": "b8071c81b62824a48521c28f1bff65909656ff10f7c0aeaa65a8cdbc71ad0341"
@@ -754,7 +646,7 @@
       "key": "marek_take_over",
       "language": "de",
       "speaker": "marek",
-      "text": "Ich drÃ¼cke weiter â€“ kleben Sie die Elektroden!",
+      "text": "Ich drücke weiter – kleben Sie die Elektroden!",
       "file": "tts_de/marek_take_over.wav",
       "duration_s": 2.879,
       "sha256": "0f6cfcea4b40681f7d1d0c5f84349aa99bf7ee3f25f92c97b29bf2516f43cd2f"
@@ -763,7 +655,7 @@
       "key": "marek_take_over",
       "language": "pl",
       "speaker": "marek",
-      "text": "Ja uciskam dalej â€“ proszÄ™ naklejaÄ‡ elektrody!",
+      "text": "Ja uciskam dalej – proszę naklejać elektrody!",
       "file": "tts_pl/marek_take_over.wav",
       "duration_s": 3.576,
       "sha256": "6aab0de71c57a854d7f48b84137be564c5161ad59102277dcc50f75ea93dbfd1"
@@ -999,36 +891,6 @@
       "generator": "cloud tts-1 af_bella + robot effect"
     },
     {
-      "key": "aed_stop_cpr",
-      "language": "en",
-      "speaker": "aed",
-      "text": "Do not touch the patient.",
-      "file": "tts_en/aed_stop_cpr.wav",
-      "duration_s": 1.496,
-      "sha256": "8c9f981e35580d7ce4f8d22ad095e84c14c958879f0a5ee2f95987bc417239c2",
-      "generator": "cloud tts-1 af_bella + robot effect"
-    },
-    {
-      "key": "marek_take_aed",
-      "language": "en",
-      "speaker": "marek",
-      "text": "I have brought the defibrillator.",
-      "file": "tts_en/marek_take_aed.wav",
-      "duration_s": 2.346,
-      "sha256": "a35f94fdd187eb208f158dbb7bc5d6028df3a0092fd1a74408e3566d9b53c96d",
-      "generator": "cloud tts-1 bm_george"
-    },
-    {
-      "key": "aed_shock_advised",
-      "language": "en",
-      "speaker": "aed",
-      "text": "Shock advised. Press the flashing orange button now.",
-      "file": "tts_en/aed_shock_advised.wav",
-      "duration_s": 3.417,
-      "sha256": "c4275d1d67493f98b110563c7fa27707032ac0d2566421e907f4a0ee4582f081",
-      "generator": "joined from the recorded \"Shock advised.\" and \"Press the flashing orange button now.\" (cloud tts-1 af_bella + robot effect)"
-    },
-    {
       "key": "aed_press_shock",
       "language": "en",
       "speaker": "aed",
@@ -1037,6 +899,386 @@
       "duration_s": 2.137,
       "sha256": "ed44c9cbbaf20a9b7e620ab5263a72701c3273795f6300bb2b8796c3965e1a85",
       "generator": "cloud tts-1 af_bella + robot effect"
+    },
+    {
+      "key": "aed_pads",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Kleben Sie die Elektroden auf die nackte Brust des Patienten.",
+      "file": "tts_de/aed_pads.wav",
+      "duration_s": 3.456,
+      "sha256": "576fdfb1c4219a46fdadc4af6e2a791fd7687c77ec44752ea5aefdc79f606cc4",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_analyse",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Patienten nicht berühren. Herzrhythmus wird analysiert.",
+      "file": "tts_de/aed_analyse.wav",
+      "duration_s": 3.216,
+      "sha256": "069771b7b80be62ad7ecc53b81a5ac8de21f75c508333e2fd28315e19cd5824b",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_shock_advised",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Schock empfohlen. Zurücktreten, niemand berührt den Patienten. Drücken Sie jetzt die blinkende orange Taste.",
+      "file": "tts_de/aed_shock_advised.wav",
+      "duration_s": 6.864,
+      "sha256": "d85a6d93c2ae4ae2bec358f441c053b19c33479aed16d0129dbc10d5ecd24546",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_shocked",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Schock wurde abgegeben.",
+      "file": "tts_de/aed_shocked.wav",
+      "duration_s": 1.648,
+      "sha256": "85e06115bcec45d99653050308ed2611604a05e3262aebd9c2f3c4ee049d70d2",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_no_shock",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Kein Schock empfohlen.",
+      "file": "tts_de/aed_no_shock.wav",
+      "duration_s": 1.376,
+      "sha256": "7af43e92dfaf3e31e204e8714497038ea7422eda023e784d9b56acfba586a2b6",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_stop_cpr",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Herzdruckmassage unterbrechen. Patienten nicht berühren.",
+      "file": "tts_de/aed_stop_cpr.wav",
+      "duration_s": 3.632,
+      "sha256": "936672cdce73ebfa3f2887fa39095802b57d92663784431960a734881f90acf8",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_press_shock",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Drücken Sie jetzt die blinkende orange Taste.",
+      "file": "tts_de/aed_press_shock.wav",
+      "duration_s": 2.752,
+      "sha256": "da52c830226ebbe7ad5395870dcb0f298b30e943559381f8211c06662a3badb3",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_pads",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Naklej elektrody na odsłoniętą klatkę piersiową pacjenta.",
+      "file": "tts_pl/aed_pads.wav",
+      "duration_s": 4.052,
+      "sha256": "04399475e73b3f1dc2bc76e74f87f2dfbd195236c7ce0971a75c8b0b7e4b100f",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_analyse",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Nie dotykaj pacjenta. Trwa analiza rytmu serca.",
+      "file": "tts_pl/aed_analyse.wav",
+      "duration_s": 3.413,
+      "sha256": "7882a4b86fe7b56d568dc834359bbe01126063c02063d1a9bdabdcbe9d69c866",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_shock_advised",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Zalecane wyładowanie. Odsuń się, nikt nie dotyka pacjenta. Naciśnij teraz migający pomarańczowy przycisk.",
+      "file": "tts_pl/aed_shock_advised.wav",
+      "duration_s": 7.372,
+      "sha256": "c9a308cd5179f9773e552b03bab7de2408aca7321538e58a8bd369afa53b00cb",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_shocked",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Wyładowanie wykonane.",
+      "file": "tts_pl/aed_shocked.wav",
+      "duration_s": 1.509,
+      "sha256": "90e25408a5c7730f702acd58595f0a100ed64d923d3f3d8052cbf2b51a3872e9",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_no_shock",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Wyładowanie niezalecane.",
+      "file": "tts_pl/aed_no_shock.wav",
+      "duration_s": 1.753,
+      "sha256": "fd274f3590a047ebd456d6f39fda554f9e08521760834a69ba76a7393723bd50",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_stop_cpr",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Przerwij uciskanie. Nie dotykaj pacjenta.",
+      "file": "tts_pl/aed_stop_cpr.wav",
+      "duration_s": 2.902,
+      "sha256": "70d4c4fb63836dd3196828a84c088eb1c81b988b15d5f57aac7d2428d4df20bf",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_press_shock",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Naciśnij teraz migający pomarańczowy przycisk.",
+      "file": "tts_pl/aed_press_shock.wav",
+      "duration_s": 2.972,
+      "sha256": "bc161e59f0779bab155a8fd06f594945e32a2fc6c6467e12c27fae4af833ce07",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "anna_breathing",
+      "language": "en",
+      "speaker": "anna",
+      "text": "Is he breathing? Please say something!",
+      "file": "tts_en/anna_breathing.wav",
+      "duration_s": 2.252,
+      "sha256": "026705f16fc1138b0c001e20512e668e1cebe6ecc362ac5d9a9cb2a5e0ca3159",
+      "generator": "cloud tts-1 af_sky"
+    },
+    {
+      "key": "anna_good",
+      "language": "en",
+      "speaker": "anna",
+      "text": "Yes... you're doing well. Please don't stop.",
+      "file": "tts_en/anna_good.wav",
+      "duration_s": 2.485,
+      "sha256": "2f55b8c236881345e1deeb41d95f171f0ce344b228c19466825daa2a0f8a21a6",
+      "generator": "cloud tts-1 af_sky"
+    },
+    {
+      "key": "anna_pause",
+      "language": "en",
+      "speaker": "anna",
+      "text": "Please don't stop! Keep going!",
+      "file": "tts_en/anna_pause.wav",
+      "duration_s": 2.06,
+      "sha256": "b80c0df65237d144f73b9d25aad6277997d4e30f2df82784cacca813f0970dcf",
+      "generator": "cloud tts-1 af_sky"
+    },
+    {
+      "key": "anna_touch",
+      "language": "en",
+      "speaker": "anna",
+      "text": "Jan, I'm here...",
+      "file": "tts_en/anna_touch.wav",
+      "duration_s": 1.536,
+      "sha256": "c7d49bd2eca4e237425eafe2993798124dd137495d00608ee97e7f0df6b5156b",
+      "generator": "cloud tts-1 af_sky"
+    },
+    {
+      "key": "anna_sorry",
+      "language": "en",
+      "speaker": "anna",
+      "text": "Sorry! I'm stepping back.",
+      "file": "tts_en/anna_sorry.wav",
+      "duration_s": 1.881,
+      "sha256": "f9a24c1284f4cc42ca981c9b0d007d1c1f00b0bb89347766dbed651d0c4db84e",
+      "generator": "cloud tts-1 af_sky"
+    },
+    {
+      "key": "anna_shock",
+      "language": "en",
+      "speaker": "anna",
+      "text": "Oh God! What was that?",
+      "file": "tts_en/anna_shock.wav",
+      "duration_s": 1.781,
+      "sha256": "206bd7f13e2ca3cd71046d2400f13efcdd471e39b6d530da96a38e96adbe3c4e",
+      "generator": "cloud tts-1 af_sky"
+    },
+    {
+      "key": "anna_relief",
+      "language": "en",
+      "speaker": "anna",
+      "text": "He's breathing! Thank you! Thank you for helping him!",
+      "file": "tts_en/anna_relief.wav",
+      "duration_s": 2.892,
+      "sha256": "fc8d4e3cb1b518629cc7cbb3c6bc6a893693bd7de607afd4e2079c7c4ee00367",
+      "generator": "cloud tts-1 af_sky"
+    },
+    {
+      "key": "anna_no_shock",
+      "language": "en",
+      "speaker": "anna",
+      "text": "Why isn't the device doing anything?",
+      "file": "tts_en/anna_no_shock.wav",
+      "duration_s": 2.538,
+      "sha256": "e32fc1ea3181b8a879e9672dd1dd9da22b0ef86e617f2914ee784fb2f4f6e0c5",
+      "generator": "cloud tts-1 af_sky"
+    },
+    {
+      "key": "anna_agonal",
+      "language": "en",
+      "speaker": "anna",
+      "text": "But he's still breathing! Look, he's breathing!",
+      "file": "tts_en/anna_agonal.wav",
+      "duration_s": 2.345,
+      "sha256": "faeaa730bbe78efc111a8a1b770563b885a85e121c5ecc4e1b1357e2df1ea147",
+      "generator": "cloud tts-1 af_sky"
+    },
+    {
+      "key": "marek_offer",
+      "language": "en",
+      "speaker": "marek",
+      "text": "I'm here. What should I do?",
+      "file": "tts_en/marek_offer.wav",
+      "duration_s": 1.968,
+      "sha256": "56992d4656a2e02141d70325bdb195cf19ddb9faa283425d602e3a34f00f5685",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_call",
+      "language": "en",
+      "speaker": "marek",
+      "text": "I'm calling 112 and putting it on speaker.",
+      "file": "tts_en/marek_call.wav",
+      "duration_s": 4.061,
+      "sha256": "babb9cba491955e240ca70513e38d9226c2b62ead6ed46deb93502607f13381e",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_dispatch",
+      "language": "en",
+      "speaker": "marek",
+      "text": "The dispatcher is on the line. They're asking whether he's breathing normally.",
+      "file": "tts_en/marek_dispatch.wav",
+      "duration_s": 4.592,
+      "sha256": "2a3332935b8151f1c917d0b1076ae05c66ed53f290824dd9e20cbad0a9d115a5",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_prompt_call",
+      "language": "en",
+      "speaker": "marek",
+      "text": "Should I call the emergency number?",
+      "file": "tts_en/marek_prompt_call.wav",
+      "duration_s": 2.618,
+      "sha256": "73ac4c225ef7679fe87c24fb8adea2127210d3f76bb28a34735b5fd3f8c4c721",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_prompt_aed",
+      "language": "en",
+      "speaker": "marek",
+      "text": "Should I look for a defibrillator?",
+      "file": "tts_en/marek_prompt_aed.wav",
+      "duration_s": 2.464,
+      "sha256": "e32864affd53ff41989ae3f12165d2720a23a67d3f51196ec7e5e02c8ae48d93",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_faster",
+      "language": "en",
+      "speaker": "marek",
+      "text": "The dispatcher says: press faster!",
+      "file": "tts_en/marek_faster.wav",
+      "duration_s": 2.567,
+      "sha256": "86c97270b98827dcec5009fbdcb3db99e2d1f3ebb89772f25062ff99dafbf882",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_slower",
+      "language": "en",
+      "speaker": "marek",
+      "text": "A bit slower, says the dispatcher.",
+      "file": "tts_en/marek_slower.wav",
+      "duration_s": 2.581,
+      "sha256": "42ad5672c3deafbf0acb35638c1a47e0a4e0f628956a841692371917eafe934c",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_position",
+      "language": "en",
+      "speaker": "marek",
+      "text": "Hands in the middle of the chest, says the dispatcher.",
+      "file": "tts_en/marek_position.wav",
+      "duration_s": 3.517,
+      "sha256": "8a3ab85b711f7091bd8f908773dfb4821017ae19681ab4851f93a11a2b0a660d",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_resume",
+      "language": "en",
+      "speaker": "marek",
+      "text": "The device says: keep pressing, right away!",
+      "file": "tts_en/marek_resume.wav",
+      "duration_s": 3.059,
+      "sha256": "5b92ea41b4a3754cd9d582dd8c13947afdefaf2bf365ca89a351ea68833352c6",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_swap",
+      "language": "en",
+      "speaker": "marek",
+      "text": "I can take over the compressions if you need me to.",
+      "file": "tts_en/marek_swap.wav",
+      "duration_s": 3.52,
+      "sha256": "153925a1ad5bbb417528f2dd8db48fbaf409364b66d635e9a2807a4ce9b434f4",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_ems",
+      "language": "en",
+      "speaker": "marek",
+      "text": "The ambulance is here.",
+      "file": "tts_en/marek_ems.wav",
+      "duration_s": 2.202,
+      "sha256": "c2b25c1c7786a98d52974b62ebb0b8a1127b170b313f5e7ff81e3381959976db",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "aed_shock_advised",
+      "language": "en",
+      "speaker": "aed",
+      "text": "Shock advised. Stand back, nobody touch the patient. Press the flashing orange button now.",
+      "file": "tts_en/aed_shock_advised.wav",
+      "duration_s": 6.005,
+      "sha256": "06ab7af6d51e9e217c8ec517a5fa9e198644784e6a8a2f192dc57e7977cf772c",
+      "generator": "cloud tts-1 af_bella + robot effect"
+    },
+    {
+      "key": "aed_stop_cpr",
+      "language": "en",
+      "speaker": "aed",
+      "text": "Stop chest compressions. Do not touch the patient.",
+      "file": "tts_en/aed_stop_cpr.wav",
+      "duration_s": 3.151,
+      "sha256": "a895b60c78e92b71e1ac8b60fb70a89b663d0e446808738de61fdf1e21a9ff66",
+      "generator": "cloud tts-1 af_bella + robot effect"
+    },
+    {
+      "key": "marek_take_over",
+      "language": "en",
+      "speaker": "marek",
+      "text": "I'll keep pressing. You put on the pads!",
+      "file": "tts_en/marek_take_over.wav",
+      "duration_s": 2.783,
+      "sha256": "7ae4f4a1bf5faa143709904b661b2740191aba40e9e0f2456fedf3b116341021",
+      "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "marek_take_aed",
+      "language": "en",
+      "speaker": "marek",
+      "text": "Here is the defibrillator!",
+      "file": "tts_en/marek_take_aed.wav",
+      "duration_s": 2.24,
+      "sha256": "fe1d247be10996cdd4ac183daa5e4ea438c48f4a2a5ec1fa64dcd4034a782f6f",
+      "generator": "cloud tts-1 bm_george"
     }
   ]
 }

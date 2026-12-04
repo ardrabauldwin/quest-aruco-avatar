@@ -1933,7 +1933,9 @@ func _update_pad_coach() -> void:
 	_pad_missed = ""
 	_pad_hint_ms = now
 	_toast(line)
-	audio_manager.speak(line, _language, "", "instructor")
+	# The instructor gives the pad hints in his own voice, also while the dispatcher guides
+	# (4 Dec 2026): he is in the room and sees the pads; the dispatcher on the phone cannot.
+	audio_manager.speak(line, _language, "", "instructor_request")
 
 var _aed_arrival_pending := false
 

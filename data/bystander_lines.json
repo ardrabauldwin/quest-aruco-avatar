@@ -25,79 +25,92 @@
     "speaker": "anna",
     "de": "Atmet er? Sagen Sie doch etwas!",
     "pl": "Czy on oddycha? Proszę coś powiedzieć!",
-    "style": "[anxious]"
+    "style": "[anxious]",
+    "en": "Is he breathing? Please say something!"
   },
   "anna_good": {
     "speaker": "anna",
     "de": "Ja … Sie machen das gut. Bitte hören Sie nicht auf.",
     "pl": "Tak… dobrze to idzie. Proszę nie przestawać.",
-    "style": "[shaky, a little relieved]"
+    "style": "[shaky, a little relieved]",
+    "en": "Yes... you're doing well. Please don't stop."
   },
   "anna_pause": {
     "speaker": "anna",
     "de": "Bitte nicht aufhören! Machen Sie weiter!",
     "pl": "Proszę nie przerywać! Proszę uciskać dalej!",
-    "style": "[pleading, urgent]"
+    "style": "[pleading, urgent]",
+    "en": "Please don't stop! Keep going!"
   },
   "anna_touch": {
     "speaker": "anna",
     "de": "Jan, ich bin da …",
     "pl": "Janek, jestem tutaj…",
-    "style": "[tearful, soft]"
+    "style": "[tearful, soft]",
+    "en": "Jan, I'm here..."
   },
   "anna_sorry": {
     "speaker": "anna",
     "de": "Entschuldigung! Ich gehe zurück.",
     "pl": "Przepraszam! Już się odsuwam.",
-    "style": "[embarrassed, quick]"
+    "style": "[embarrassed, quick]",
+    "en": "Sorry! I'm stepping back."
   },
   "anna_shock": {
     "speaker": "anna",
     "de": "Oh Gott! Was war das?",
     "pl": "O Boże! Co to było?",
-    "style": "[shocked, gasping]"
+    "style": "[shocked, gasping]",
+    "en": "Oh God! What was that?"
   },
   "anna_relief": {
     "speaker": "anna",
     "de": "Er atmet! Danke! Danke, dass Sie ihm geholfen haben!",
     "pl": "On oddycha! Dziękuję! Bardzo dziękuję za pomoc!",
-    "style": "[crying with relief]"
+    "style": "[crying with relief]",
+    "en": "He's breathing! Thank you! Thank you for helping him!"
   },
   "anna_no_shock": {
     "speaker": "anna",
     "de": "Warum macht das Gerät nichts?",
     "pl": "Dlaczego to urządzenie nic nie robi?",
-    "style": "[desperate]"
+    "style": "[desperate]",
+    "en": "Why isn't the device doing anything?"
   },
   "anna_agonal": {
     "speaker": "anna",
     "de": "Er atmet doch noch! Sehen Sie, er atmet!",
     "pl": "Przecież on jeszcze oddycha! Proszę spojrzeć!",
-    "style": "[insistent, hopeful]"
+    "style": "[insistent, hopeful]",
+    "en": "But he's still breathing! Look, he's breathing!"
   },
   "marek_offer": {
     "speaker": "marek",
     "de": "Ich bin hier. Was soll ich tun?",
     "pl": "Jestem tutaj. Co mam robić?",
-    "style": "[calm, determined]"
+    "style": "[calm, determined]",
+    "en": "I'm here. What should I do?"
   },
   "marek_call": {
     "speaker": "marek",
     "de": "Ich rufe die 112 an und stelle auf Lautsprecher.",
     "pl": "Dzwonię pod 112 i włączam głośnik.",
-    "style": "[calm]"
+    "style": "[calm]",
+    "en": "I'm calling 112 and putting it on speaker."
   },
   "marek_dispatch": {
     "speaker": "marek",
     "de": "Die Leitstelle ist dran. Sie fragen, ob er normal atmet.",
     "pl": "Dyspozytor jest na linii. Pyta, czy on normalnie oddycha.",
-    "style": "[calm, focused]"
+    "style": "[calm, focused]",
+    "en": "The dispatcher is on the line. They're asking whether he's breathing normally."
   },
   "marek_prompt_call": {
     "speaker": "marek",
     "de": "Soll ich den Notruf wählen?",
     "pl": "Mam zadzwonić na numer alarmowy?",
-    "style": "[helpful]"
+    "style": "[helpful]",
+    "en": "Should I call the emergency number?"
   },
   "marek_go_aed": {
     "speaker": "marek",
@@ -110,7 +123,8 @@
     "speaker": "marek",
     "de": "Soll ich einen Defibrillator suchen?",
     "pl": "Mam poszukać defibrylatora?",
-    "style": "[helpful]"
+    "style": "[helpful]",
+    "en": "Should I look for a defibrillator?"
   },
   "marek_back_aed": {
     "speaker": "marek",
@@ -123,37 +137,43 @@
     "speaker": "marek",
     "de": "Die Leitstelle sagt: schneller drücken!",
     "pl": "Dyspozytor mówi: szybciej uciskać!",
-    "style": "[urgent]"
+    "style": "[urgent]",
+    "en": "The dispatcher says: press faster!"
   },
   "marek_slower": {
     "speaker": "marek",
     "de": "Etwas langsamer, sagt die Leitstelle.",
     "pl": "Trochę wolniej, mówi dyspozytor.",
-    "style": "[calm]"
+    "style": "[calm]",
+    "en": "A bit slower, says the dispatcher."
   },
   "marek_position": {
     "speaker": "marek",
     "de": "Die Hände in die Mitte der Brust, sagt die Leitstelle.",
     "pl": "Ręce na środek klatki piersiowej, mówi dyspozytor.",
-    "style": "[calm, clear]"
+    "style": "[calm, clear]",
+    "en": "Hands in the middle of the chest, says the dispatcher."
   },
   "marek_resume": {
     "speaker": "marek",
     "de": "Das Gerät sagt: sofort weiterdrücken!",
     "pl": "Urządzenie mówi: natychmiast uciskać dalej!",
-    "style": "[urgent, firm]"
+    "style": "[urgent, firm]",
+    "en": "The device says: keep pressing, right away!"
   },
   "marek_swap": {
     "speaker": "marek",
     "de": "Ich kann beim Drücken übernehmen, wenn Sie nicht mehr können.",
     "pl": "Mogę zmienić przy uciskaniu, jeśli trzeba.",
-    "style": "[calm, supportive]"
+    "style": "[calm, supportive]",
+    "en": "I can take over the compressions if you need me to."
   },
   "marek_ems": {
     "speaker": "marek",
     "de": "Der Rettungsdienst ist da.",
     "pl": "Karetka już jest.",
-    "style": "[relieved]"
+    "style": "[relieved]",
+    "en": "The ambulance is here."
   },
   "aed_pads": {
     "speaker": "aed",
@@ -171,15 +191,15 @@
   },
   "aed_shock_advised": {
     "speaker": "aed",
-    "de": "Schock empfohlen. Zurücktreten, niemand berührt den Patienten.",
-    "pl": "Zalecane wyładowanie. Odsuń się, nikt nie dotyka pacjenta.",
+    "de": "Schock empfohlen. Zurücktreten, niemand berührt den Patienten. Drücken Sie jetzt die blinkende orange Taste.",
+    "pl": "Zalecane wyładowanie. Odsuń się, nikt nie dotyka pacjenta. Naciśnij teraz migający pomarańczowy przycisk.",
     "style": "[calm, clear, steady]",
-    "en": "Shock advised. Press the flashing orange button now."
+    "en": "Shock advised. Stand back, nobody touch the patient. Press the flashing orange button now."
   },
   "aed_shocked": {
     "speaker": "aed",
-    "de": "Schock abgegeben. Beginnen Sie sofort mit der Herzdruckmassage.",
-    "pl": "Wyładowanie wykonane. Natychmiast rozpocznij uciskanie klatki piersiowej.",
+    "de": "Schock wurde abgegeben.",
+    "pl": "Wyładowanie wykonane.",
     "style": "[calm, clear, steady]",
     "en": "Shock delivered."
   },
@@ -195,25 +215,26 @@
     "de": "Herzdruckmassage unterbrechen. Patienten nicht berühren.",
     "pl": "Przerwij uciskanie. Nie dotykaj pacjenta.",
     "style": "[calm, clear, steady]",
-    "en": "Do not touch the patient."
+    "en": "Stop chest compressions. Do not touch the patient."
   },
   "marek_take_over": {
     "speaker": "marek",
     "de": "Ich drücke weiter – kleben Sie die Elektroden!",
     "pl": "Ja uciskam dalej – proszę naklejać elektrody!",
-    "style": "[urgent, determined]"
+    "style": "[urgent, determined]",
+    "en": "I'll keep pressing. You put on the pads!"
   },
   "marek_take_aed": {
     "speaker": "marek",
     "de": "Hier ist der AED!",
     "pl": "Tu jest AED!",
     "style": "[out of breath]",
-    "en": "I have brought the defibrillator."
+    "en": "Here is the defibrillator!"
   },
   "aed_press_shock": {
     "speaker": "aed",
-    "de": "Drücken Sie jetzt die blinkende Schocktaste.",
-    "pl": "Naciśnij teraz migający przycisk wyładowania.",
+    "de": "Drücken Sie jetzt die blinkende orange Taste.",
+    "pl": "Naciśnij teraz migający pomarańczowy przycisk.",
     "style": "[calm, clear, steady]",
     "en": "Press the flashing orange button now."
   }

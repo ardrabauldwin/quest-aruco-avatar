@@ -251,11 +251,6 @@
       "path": "res://assets/audio/coaching/en/coach_check_time.wav"
     },
     {
-      "text": "Place your hands correctly: the heel of your hand in the centre of the chest, on the yellow box.",
-      "language": "en",
-      "path": "res://assets/audio/coaching/en/coach_hands_on_box.wav"
-    },
-    {
       "text": "Take the bag from the stool and place the mask over his mouth and nose.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/coach_bvm_place_mask.wav"
@@ -269,11 +264,6 @@
       "text": "Hold the mask with your other hand while you squeeze.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/coach_bvm_hold_mask.wav"
-    },
-    {
-      "text": "I did not see you at his shoulders. Shake the shoulders and shout at him, then tell me.",
-      "language": "en",
-      "path": "res://assets/audio/coaching/en/error_shoulders_not_seen.wav"
     },
     {
       "text": "I did not see you open his airway. Tilt his head back, lift his chin, then tell me.",
@@ -561,22 +551,10 @@
       "path": "res://assets/audio/coaching/de/dispatcher_speech_not_understood.wav"
     },
     {
-      "text": "Nie zrozumiałem.",
-      "language": "pl",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/pl/dispatcher_speech_not_understood.wav"
-    },
-    {
       "text": "I did not catch that.",
       "language": "en",
       "speaker": "dispatcher",
       "path": "res://assets/audio/coaching/en/dispatcher_speech_not_understood.wav"
-    },
-    {
-      "text": "Keine Meldung bestätigt. Bitte sagen Sie, was Sie geprüft und festgestellt haben.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_repeat.wav"
     },
     {
       "text": "Nie potwierdzono zgłoszenia. Powiedz, co sprawdzono i jaki był wynik.",
@@ -843,59 +821,14 @@
       "path": "res://assets/audio/coaching/en/dispatcher_ack.wav"
     },
     {
-      "text": "Schau nach links und rechts, ob die Umgebung sicher ist, und melde es mir.",
-      "language": "de",
-      "path": "res://assets/audio/coaching/de/coach_look_left_right.wav"
-    },
-    {
-      "text": "Rozejrzyj się w lewo i w prawo, czy otoczenie jest bezpieczne, i zgłoś mi to.",
-      "language": "pl",
-      "path": "res://assets/audio/coaching/pl/coach_look_left_right.wav"
-    },
-    {
-      "text": "Please look left and right to check whether the environment is safe, and report to me.",
-      "language": "en",
-      "path": "res://assets/audio/coaching/en/coach_look_left_right.wav"
-    },
-    {
-      "text": "Sag mir jetzt: Ist die Umgebung sicher?",
-      "language": "de",
-      "path": "res://assets/audio/coaching/de/coach_report_safety.wav"
-    },
-    {
-      "text": "Teraz powiedz mi: czy otoczenie jest bezpieczne?",
-      "language": "pl",
-      "path": "res://assets/audio/coaching/pl/coach_report_safety.wav"
-    },
-    {
       "text": "Now tell me: is the scene safe?",
       "language": "en",
       "path": "res://assets/audio/coaching/en/coach_report_safety.wav"
     },
     {
-      "text": "Ich habe nicht gesehen, dass du beide Seiten geprüft hast. Bitte schau nach links und rechts und melde dann, ob die Umgebung sicher ist.",
-      "language": "de",
-      "path": "res://assets/audio/coaching/de/coach_look_both_sides_first.wav"
-    },
-    {
-      "text": "Nie widziałem, że sprawdzasz obie strony. Rozejrzyj się w lewo i w prawo, a potem powiedz, czy otoczenie jest bezpieczne.",
-      "language": "pl",
-      "path": "res://assets/audio/coaching/pl/coach_look_both_sides_first.wav"
-    },
-    {
       "text": "I didn't see you check both sides. Please look left and right, then report whether the scene is safe.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/coach_look_both_sides_first.wav"
-    },
-    {
-      "text": "Gut, die Umgebung ist sicher. Prüfe jetzt, ob die Person reagiert.",
-      "language": "de",
-      "path": "res://assets/audio/coaching/de/coach_scene_safe_ack.wav"
-    },
-    {
-      "text": "Dobrze, otoczenie jest bezpieczne. Teraz sprawdź, czy osoba reaguje.",
-      "language": "pl",
-      "path": "res://assets/audio/coaching/pl/coach_scene_safe_ack.wav"
     },
     {
       "text": "Good, the scene is safe. Now check whether the person responds.",
@@ -906,11 +839,6 @@
       "text": "30 Kompressionen abgeschlossen.",
       "language": "de",
       "path": "res://assets/audio/coaching/de/coach_thirty_done.wav"
-    },
-    {
-      "text": "30 uciśnięć wykonanych.",
-      "language": "pl",
-      "path": "res://assets/audio/coaching/pl/coach_thirty_done.wav"
     },
     {
       "text": "30 compressions completed.",
@@ -928,60 +856,6 @@
       "language": "de",
       "speaker": "dispatcher",
       "path": "res://assets/audio/coaching/de/dispatcher_aed_resume_only.wav"
-    },
-    {
-      "text": "Wenn Sie geschult und dazu in der Lage sind: Atemwege öffnen, Nase zuhalten, Mund dicht umschließen und etwa eine Sekunde beatmen, bis sich der Brustkorb hebt. Erst danach berichten. Wenn Beatmung nicht möglich ist, kontinuierlich komprimieren.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_breath_one.wav"
-    },
-    {
-      "text": "Geben Sie die zweite Atemspende: Drücken Sie den Beutel noch einmal langsam zusammen und achten Sie auf den Brustkorb.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_breath_two.wav"
-    },
-    {
-      "text": "CPR fortsetzen, bis professionelle Hilfe übernimmt, Lebenszeichen auftreten oder Sie nicht mehr können. In der Simulation die Übergabe anfordern, wenn die Lehrperson das Eintreffen der Hilfe bestätigt.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_handover.wav"
-    },
-    {
-      "text": "Prüfen Sie nicht länger als 10 Sekunden.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_coach_check_time.wav"
-    },
-    {
-      "text": "Legen Sie die Hände richtig: den Handballen in die Mitte des Brustkorbs, auf das grüne Feld.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_coach_hands_on_box.wav"
-    },
-    {
-      "text": "Halten Sie beim Drücken die Maske mit der anderen Hand.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_coach_bvm_hold_mask.wav"
-    },
-    {
-      "text": "Haben Sie festgestellt, dass er nicht normal atmet? Antworten Sie mit ja oder nein.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_conf_check_breathing.wav"
-    },
-    {
-      "text": "Haben Sie eine Beatmung durchgeführt? Antworten Sie mit ja oder nein.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_conf_ventilation.wav"
-    },
-    {
-      "text": "Haben Sie zwei Beatmungen durchgeführt? Antworten Sie mit ja oder nein.",
-      "language": "de",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/de/dispatcher_conf_pair.wav"
     },
     {
       "text": "Wznów uciskanie klatki piersiowej.",
@@ -1086,12 +960,6 @@
       "path": "res://assets/audio/coaching/en/dispatcher_coach_check_time.wav"
     },
     {
-      "text": "Place your hands correctly: the heel of your hand in the centre of the chest, on the yellow box.",
-      "language": "en",
-      "speaker": "dispatcher",
-      "path": "res://assets/audio/coaching/en/dispatcher_coach_hands_on_box.wav"
-    },
-    {
       "text": "Hold the mask with your other hand while you squeeze.",
       "language": "en",
       "speaker": "dispatcher",
@@ -1114,6 +982,343 @@
       "language": "en",
       "speaker": "dispatcher",
       "path": "res://assets/audio/coaching/en/dispatcher_conf_pair.wav"
+    },
+    {
+      "text": "Please look left and right to check whether the scene is safe, then tell me.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_look_left_right.wav"
+    },
+    {
+      "text": "Place your hands correctly: the heel of your hand in the centre of the chest, on the green box.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_hands_on_box.wav"
+    },
+    {
+      "text": "I did not see your hands on his shoulders. Shake his shoulders and shout at him, then tell me.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/error_shoulders_not_seen.wav"
+    },
+    {
+      "text": "Not on the outline yet. Try again.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/aed_pad_missed.wav"
+    },
+    {
+      "text": "Now the second pad: his left side, below the armpit.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/aed_pad_padleft.wav"
+    },
+    {
+      "text": "Now the second pad: right side of his chest, below the collarbone.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/aed_pad_padright.wav"
+    },
+    {
+      "text": "Bitte schauen Sie nach links und rechts, ob die Umgebung sicher ist, und sagen Sie es mir dann.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_look_left_right.wav"
+    },
+    {
+      "text": "Ich habe nicht gesehen, dass Sie beide Seiten geprüft haben. Bitte schauen Sie nach links und rechts und sagen Sie dann, ob die Umgebung sicher ist.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_look_both_sides_first.wav"
+    },
+    {
+      "text": "Sagen Sie mir jetzt: Ist die Umgebung sicher?",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_report_safety.wav"
+    },
+    {
+      "text": "Gut, die Umgebung ist sicher. Prüfen Sie jetzt, ob die Person reagiert.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_scene_safe_ack.wav"
+    },
+    {
+      "text": "Ich glaube, die Umgebung ist sicher. Bitte prüfen Sie noch einmal.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_scene_unsafe.wav"
+    },
+    {
+      "text": "Rütteln Sie kräftig, nicht nur antippen.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_shake_firmly.wav"
+    },
+    {
+      "text": "Denken Sie daran, zuerst die Atemwege zu öffnen: eine Hand an die Stirn, Kopf nach hinten, mit der anderen Hand das Kinn anheben.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_open_airway_hint.wav"
+    },
+    {
+      "text": "Prüfen Sie nicht länger als 10 Sekunden.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_check_time.wav"
+    },
+    {
+      "text": "Legen Sie die Hände richtig: den Handballen in die Mitte des Brustkorbs, auf das grüne Feld.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_hands_on_box.wav"
+    },
+    {
+      "text": "Nehmen Sie den Beutel vom Hocker und legen Sie die Maske über Mund und Nase.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_bvm_place_mask.wav"
+    },
+    {
+      "text": "Halten Sie die Maske mit einer Hand dicht und drücken Sie den Beutel mit der anderen langsam zusammen. Achten Sie darauf, dass sich der Brustkorb hebt.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_bvm_squeeze.wav"
+    },
+    {
+      "text": "Halten Sie beim Drücken die Maske mit der anderen Hand.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_bvm_hold_mask.wav"
+    },
+    {
+      "text": "Ich habe Ihre Hände nicht an seinen Schultern gesehen. Rütteln Sie an den Schultern und sprechen Sie ihn laut an, dann sagen Sie es mir.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/error_shoulders_not_seen.wav"
+    },
+    {
+      "text": "Ich habe nicht gesehen, dass Sie die Atemwege frei gemacht haben. Kopf überstrecken, Kinn anheben, dann sagen Sie es mir.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/error_breathing_not_seen.wav"
+    },
+    {
+      "text": "Ich habe nicht gesehen, dass Sie beatmet haben. Nehmen Sie den Beutel, legen Sie die Maske über Mund und Nase, halten Sie sie dicht und drücken Sie den Beutel langsam, eine Sekunde pro Atemspende.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/error_breaths_not_seen.wav"
+    },
+    {
+      "text": "Noch nicht auf dem Umriss. Versuchen Sie es noch einmal.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/aed_pad_missed.wav"
+    },
+    {
+      "text": "Jetzt die zweite Elektrode: seine linke Seite, unter der Achsel.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/aed_pad_padleft.wav"
+    },
+    {
+      "text": "Jetzt die zweite Elektrode: rechte Seite seiner Brust, unter dem Schlüsselbein.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/aed_pad_padright.wav"
+    },
+    {
+      "text": "Berühren Sie eine Elektrode und führen Sie sie zum goldenen Umriss auf der Brust. Dann die zweite Elektrode.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/aed_pads_how.wav"
+    },
+    {
+      "text": "Rozejrzyj się w lewo i w prawo, czy miejsce jest bezpieczne, a potem mi powiedz.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_look_left_right.wav"
+    },
+    {
+      "text": "Nie widziałem, jak sprawdzasz obie strony. Rozejrzyj się w lewo i w prawo, a potem powiedz, czy miejsce jest bezpieczne.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_look_both_sides_first.wav"
+    },
+    {
+      "text": "Teraz powiedz mi: czy miejsce jest bezpieczne?",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_report_safety.wav"
+    },
+    {
+      "text": "Dobrze, miejsce jest bezpieczne. Teraz sprawdź, czy osoba reaguje.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_scene_safe_ack.wav"
+    },
+    {
+      "text": "Wykonano 30 uciśnięć.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_thirty_done.wav"
+    },
+    {
+      "text": "Myślę, że miejsce jest bezpieczne. Sprawdź jeszcze raz.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_scene_unsafe.wav"
+    },
+    {
+      "text": "Potrząśnij zdecydowanie, nie tylko dotknij.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_shake_firmly.wav"
+    },
+    {
+      "text": "Pamiętaj, aby najpierw udrożnić drogi oddechowe: jedna ręka na czole, głowa do tyłu, drugą ręką unieś brodę.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_open_airway_hint.wav"
+    },
+    {
+      "text": "Nie sprawdzaj dłużej niż 10 sekund.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_check_time.wav"
+    },
+    {
+      "text": "Ułóż ręce prawidłowo: nasadę dłoni na środku klatki piersiowej, na zielonym polu.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_hands_on_box.wav"
+    },
+    {
+      "text": "Weź worek ze stołka i załóż maskę na usta i nos.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_bvm_place_mask.wav"
+    },
+    {
+      "text": "Jedną ręką trzymaj maskę szczelnie, drugą powoli ściskaj worek. Patrz, czy klatka piersiowa się unosi.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_bvm_squeeze.wav"
+    },
+    {
+      "text": "Podczas ściskania trzymaj maskę drugą ręką.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_bvm_hold_mask.wav"
+    },
+    {
+      "text": "Nie widziałem Twoich rąk na jego ramionach. Potrząśnij go za ramiona i zawołaj głośno, potem mi powiedz.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/error_shoulders_not_seen.wav"
+    },
+    {
+      "text": "Nie widziałem udrożnienia dróg oddechowych. Odchyl jego głowę, unieś podbródek, a potem mi powiedz.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/error_breathing_not_seen.wav"
+    },
+    {
+      "text": "Nie widziałem, żebyś podał oddechy. Weź worek, załóż maskę na usta i nos, trzymaj ją szczelnie i ściskaj worek powoli, jedna sekunda na oddech.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/error_breaths_not_seen.wav"
+    },
+    {
+      "text": "Jeszcze nie na konturze. Spróbuj jeszcze raz.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/aed_pad_missed.wav"
+    },
+    {
+      "text": "Teraz druga elektroda: jego lewy bok, pod pachą.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/aed_pad_padleft.wav"
+    },
+    {
+      "text": "Teraz druga elektroda: prawa strona jego klatki piersiowej, pod obojczykiem.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/aed_pad_padright.wav"
+    },
+    {
+      "text": "Dotknij elektrody i przenieś ją na złoty kontur na klatce piersiowej. Potem druga elektroda.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/aed_pads_how.wav"
+    },
+    {
+      "text": "Wenn du geschult bist und es kannst: Atemwege öffnen, Nase zuhalten, Mund dicht umschließen und etwa eine Sekunde beatmen, bis sich der Brustkorb hebt. Erst danach berichten. Wenn Beatmung nicht möglich ist, durchgehend drücken.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_breath_one.wav"
+    },
+    {
+      "text": "Gib die zweite Beatmung: Drück den Beutel noch einmal langsam zusammen und achte auf den Brustkorb.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_breath_two.wav"
+    },
+    {
+      "text": "Mach mit der Wiederbelebung weiter, bis der Rettungsdienst übernimmt, die Person Lebenszeichen zeigt oder du nicht mehr kannst. In der Simulation forderst du die Übergabe an, wenn die Lehrperson bestätigt, dass Hilfe da ist.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_handover.wav"
+    },
+    {
+      "text": "Prüf nicht länger als 10 Sekunden.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_check_time.wav"
+    },
+    {
+      "text": "Leg die Hände richtig: den Handballen in die Mitte des Brustkorbs, auf das grüne Feld.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_hands_on_box.wav"
+    },
+    {
+      "text": "Place your hands correctly: the heel of your hand in the centre of the chest, on the green box.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_hands_on_box.wav"
+    },
+    {
+      "text": "Halte beim Drücken die Maske mit der anderen Hand.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_bvm_hold_mask.wav"
+    },
+    {
+      "text": "Hast du festgestellt, dass er nicht normal atmet? Antworte mit ja oder nein.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_conf_check_breathing.wav"
+    },
+    {
+      "text": "Hast du eine Beatmung gegeben? Antworte mit ja oder nein.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_conf_ventilation.wav"
+    },
+    {
+      "text": "Hast du zwei Beatmungen gegeben? Antworte mit ja oder nein.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_conf_pair.wav"
+    },
+    {
+      "text": "Keine Meldung bestätigt. Sag bitte, was du geprüft und festgestellt hast.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_repeat.wav"
+    },
+    {
+      "text": "Nie zrozumiałam.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_speech_not_understood.wav"
+    },
+    {
+      "text": "Der AED ist da. Schalten Sie ihn jetzt ein: Berühren Sie den grünen Einschaltknopf.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/aed_arrived.wav"
+    },
+    {
+      "text": "Setzen Sie jetzt die Herzdruckmassage fort. Der Zähler beginnt wieder bei null: dreißig Kompressionen, dann zwei Beatmungen.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/aed_resume.wav"
+    },
+    {
+      "text": "Setzen Sie jetzt die Herzdruckmassage ohne Beatmung und ohne Pausen fort. Der Zähler beginnt wieder bei null.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/aed_resume_only.wav"
+    },
+    {
+      "text": "Marek holt den AED. Setzen Sie die Wiederbelebung fort und warten Sie nicht auf ihn.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/aed_wait.wav"
+    },
+    {
+      "text": "AED jest na miejscu. Włącz go teraz: dotknij zielonego przycisku zasilania.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/aed_arrived.wav"
+    },
+    {
+      "text": "Teraz wznów uciskanie klatki piersiowej. Licznik zaczyna znowu od zera: trzydzieści uciśnięć, potem dwa oddechy.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/aed_resume.wav"
+    },
+    {
+      "text": "Teraz wznów uciskanie bez oddechów i bez przerw. Licznik zaczyna znowu od zera.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/aed_resume_only.wav"
+    },
+    {
+      "text": "Marek przynosi AED. Kontynuuj RKO i nie czekaj na niego.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/aed_wait.wav"
     }
   ]
 }

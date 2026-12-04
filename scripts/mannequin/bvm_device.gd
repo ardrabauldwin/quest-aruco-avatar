@@ -148,6 +148,11 @@ var _taken_from := ""
 var _left_origin := false
 var _grab_from: Dictionary = {}  # pointer_id -> palm (mannequin-local) where it closed on the bag
 var _strap: MeshInstance3D
+## 4 Dec 2026 ("Marek should carry that too"): a copy of the device in the helper's left
+## hand while he brings the AED; he sets it down on its place with the AED.
+var _carry_proxy: Node3D
+var _carrier: Node3D
+const CARRY_SET_DOWN_S := 0.5
 var _strap_material: StandardMaterial3D
 var _strap_tween: Tween
 
@@ -158,7 +163,7 @@ func configure(mannequin: Node3D) -> void:
 		_model = (load(MODEL_PATH) as PackedScene).instantiate()
 		add_child(_model)
 		_bag = _model.find_child("Bag", true, false) as MeshInstance3D
-		_bend_bag()
+		_bend_bag(_model)
 		if _bag and _bag.mesh:
 			_squeeze_index = _bag.find_blend_shape_by_name("squeeze")
 	_spot_frame = _frame("SpotFrame", Vector2(0.22, 0.34))
@@ -169,7 +174,63 @@ func configure(mannequin: Node3D) -> void:
 	mannequin.add_child(_mouth_frame)
 	_strap = _make_strap()
 	mannequin.add_child(_strap)
+	set_process(false)
 	reset()
+
+func is_carried() -> bool:
+	return is_instance_valid(_carry_proxy)
+
+## The helper brings it: it hangs from his left hand by the bag, mask down. Only when it
+## is not out yet (a device already on its place or on the face is not brought twice).
+func carry_by(person: Node3D) -> void:
+	if state != State.HIDDEN or is_carried() or person == null or not ResourceLoader.exists(MODEL_PATH): return
+	_carrier = person
+	_carry_proxy = (load(MODEL_PATH) as PackedScene).instantiate()
+	_carry_proxy.name = "CarriedBagValveMask"
+	_bend_bag(_carry_proxy)
+	person.get_parent().add_child(_carry_proxy)
+	_follow_carrier()
+	set_process(true)
+	print("NARET_BVM carried by ", person.name)
+
+func _process(_delta: float) -> void:
+	if is_carried(): _follow_carrier()
+	else: set_process(false)
+
+func _follow_carrier() -> void:
+	if not is_instance_valid(_carrier) or not _carrier.is_visible_in_tree():
+		_carry_proxy.visible = false
+		return
+	_carry_proxy.visible = true
+	var hand: Vector3 = _carrier.call("left_hand_position") if _carrier.has_method("left_hand_position") else _carrier.global_position + Vector3(0.0, 0.8, 0.0)
+	var forward := (-_carrier.global_basis.z).slide(Vector3.UP)
+	if forward.length_squared() < 0.0001: forward = Vector3.FORWARD
+	# The bag (model +X) up in the hand, the mask hanging below it.
+	var up := Vector3.UP
+	var basis := Basis(up, forward.normalized(), up.cross(forward.normalized()))
+	_carry_proxy.global_transform = Transform3D(basis, hand - basis * BAG_OFFSET)
+
+## Set down with the AED: from his hand onto its place, waiting there for the breaths.
+func set_down_on_spot() -> void:
+	var from := _carry_proxy.global_transform if is_carried() and _carry_proxy.visible else Transform3D()
+	var animate := is_carried() and _carry_proxy.visible
+	if is_carried(): _carry_proxy.queue_free()
+	_carry_proxy = null
+	_carrier = null
+	set_process(false)
+	if state != State.HIDDEN or _mannequin == null: return
+	state = State.OFFERED
+	holder = ""
+	visible = _model != null
+	transform = spot_transform()
+	if _spot_frame: _spot_frame.visible = false
+	if _mouth_frame: _mouth_frame.visible = false
+	print("NARET_BVM set down on its place")
+	if animate and is_inside_tree() and DisplayServer.get_name() != "headless":
+		if _return_move and _return_move.is_valid(): _return_move.kill()
+		global_transform = from
+		_return_move = create_tween()
+		_return_move.tween_property(self, "transform", spot_transform(), CARRY_SET_DOWN_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 ## A band from one side of the mask, under the ear, round the back of the head and up
 ## to the other side. Built as a ribbon in the patient's frame, centred on STRAP_CENTRE so
@@ -332,14 +393,14 @@ func _frame(frame_name: String, size: Vector2) -> Node3D:
 static func _frame_material(frame: Node3D) -> StandardMaterial3D:
 	return (frame.get_child(0) as MeshInstance3D).material_override as StandardMaterial3D
 
-func _bend_bag() -> void:
+func _bend_bag(model: Node3D) -> void:
 	## Everything above the mask turns about the valve, toward the model's -X.
 	var pivot := Node3D.new()
 	pivot.name = "BagBend"
 	var at := Vector3(0.0, BAG_PIVOT_Y_M, 0.0)
 	pivot.transform = Transform3D(Basis(Vector3(0, 0, 1), BAG_BEND_RAD), at) * Transform3D(Basis(), -at)
 	var parts: Array[Node] = []
-	for part in _model.find_children("*", "MeshInstance3D", true, false):
+	for part in model.find_children("*", "MeshInstance3D", true, false):
 		if not String(part.name).begins_with("Mask") and part.get_parent() != null:
 			parts.append(part)
 	if parts.is_empty(): return
@@ -406,11 +467,17 @@ func reset() -> void:
 	if _spot_frame: _spot_frame.visible = false
 	if _mouth_frame: _mouth_frame.visible = false
 	_show_strap(false)
+	if is_carried(): _carry_proxy.queue_free()
+	_carry_proxy = null
+	_carrier = null
+	set_process(false)
 
 func offer() -> void:
 	## The breaths are due: show the device on its spot and the target over the mouth.
 	if state == State.PLACED:
 		return
+	# Still in the helper's hand: it goes onto its place now, as the breaths are due.
+	if is_carried(): set_down_on_spot()
 	state = State.OFFERED
 	holder = ""
 	transform = spot_transform()

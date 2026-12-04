@@ -86,6 +86,17 @@ var head_scan := NaretHeadScan.new()
 var _call_state := 0
 ## The phone rings this long before the dispatcher answers (two rings of the ringback).
 const CALL_CONNECT_S := 4.0
+## The call itself (4 Dec 2026): the dispatcher asks what has happened and where, waits for
+## the trainee's own words, asks only for what is missing, thanks, then guides.
+## 0 not yet, 1 waiting for the answer, 2 done.
+var _call_dialog := 0
+var _call_has_what := false
+var _call_has_where := false
+var _call_asks := 0
+var _call_quiet_since_ms := 0
+## Silence after a question before it is asked again (or, after three, the call goes on).
+const CALL_ANSWER_WAIT_MS := 12000
+const CALL_MAX_ASKS := 3
 var _safe_report_waiting := false
 var _look_around_said_ms := -100000
 
@@ -147,6 +158,9 @@ func _ready() -> void:
 	add_child(director)
 	director.configure(scenario, $Bystanders/Anna, $Bystanders/Marek, mannequin, aed)
 	director.delivery_ready = _prepare_aed_delivery
+	# Marek brings the breathing mask with the AED and sets both down (4 Dec 2026).
+	director.device_picked_up.connect(func(): if bvm: bvm.carry_by($Bystanders/Marek))
+	director.device_delivered.connect(func(): if bvm and bvm.is_carried(): bvm.set_down_on_spot())
 	director.keep_in_room = _keep_in_play_area
 	aed.rest_height = _aed_rest_y
 	# Marek shares the instructor's model and clips; he gets the instructor's calm
@@ -1473,6 +1487,9 @@ func _process(delta: float) -> void:
 		_update_head_scan()
 		if audio_manager:
 			audio_manager.instructor_voice = "dispatcher" if _dispatcher_guides() else ""
+		_update_call_dialog()
+		# An errand that ends without the delivery still leaves the mask on its place.
+		if bvm and bvm.is_carried() and director and not director.presenting: bvm.set_down_on_spot()
 	# Stall detector (2026-11-03): two Java out-of-memory crashes came from camera frames
 	# piling up while this thread was stalled for ~30 s. Log every long frame with the
 	# current step, so the next trace shows what the app was doing when it froze.
@@ -1606,6 +1623,7 @@ func _clear_training_session() -> void:
 	head_scan.reset()
 	_safe_report_waiting = false
 	_call_state = 0
+	_call_dialog = 0
 	if audio_manager: audio_manager.instructor_voice = ""
 	audio_manager.reset_training()
 	_last_coach_step = ""
@@ -1865,10 +1883,56 @@ func _connect_dispatcher() -> void:
 	if _phone_ring and _phone_ring.playing: _phone_ring.stop()
 	print("NARET_DISPATCHER connected step=", NaretTrainingCoach.step(scenario))
 	audio_manager.instructor_voice = "dispatcher"
+	_call_dialog = 1
+	_call_has_what = false
+	_call_has_where = false
+	_call_asks = 0
+	_ask_caller("dispatcher.ask")
+
+func _ask_caller(key: String) -> void:
+	_call_asks += 1
+	_call_quiet_since_ms = Time.get_ticks_msec()
+	print("NARET_CALL ask=", key, " n=", _call_asks)
+	var line := NaretLanguage.text(key, _language)
+	_show_reply("112: " + line)
+	if not _smoke_mode: audio_manager.speak(line, _language, "", "dispatcher")
+
+## The trainee's answer on the phone.
+func _on_call_report(text: String) -> void:
+	_call_has_what = _call_has_what or NaretCallReport.what_happened(text)
+	_call_has_where = _call_has_where or NaretCallReport.location(text)
+	print("NARET_CALL heard what=%s where=%s text=%s" % [_call_has_what, _call_has_where, text.left(120)])
+	_call_next_question()
+
+func _call_next_question() -> void:
+	if (_call_has_what and _call_has_where) or _call_asks >= CALL_MAX_ASKS:
+		_finish_call()
+	elif not _call_has_what and not _call_has_where:
+		_ask_caller("dispatcher.again")
+	elif not _call_has_where:
+		_ask_caller("dispatcher.where")
+	else:
+		_ask_caller("dispatcher.what")
+
+func _finish_call() -> void:
+	_call_dialog = 2
+	print("NARET_CALL done what=%s where=%s asks=%d" % [_call_has_what, _call_has_where, _call_asks])
 	if not _smoke_mode:
-		audio_manager.speak(NaretLanguage.text("dispatcher.on_line", _language), _language, "", "dispatcher")
+		for key in ["dispatcher.ack", "dispatcher.on_line"]:
+			audio_manager.speak(NaretLanguage.text(key, _language), _language, "", "dispatcher")
 	_last_coach_step = "" # the dispatcher gives the current step, whatever it is by now
 	_announce_coach_step()
+
+## No answer: the question again (what is still missing), at most CALL_MAX_ASKS in all.
+func _update_call_dialog() -> void:
+	if _call_dialog != 1 or audio_manager == null: return
+	var now := Time.get_ticks_msec()
+	if audio_manager.is_speaking() or audio_manager.recording:
+		_call_quiet_since_ms = now
+		return
+	if now - _call_quiet_since_ms < CALL_ANSWER_WAIT_MS: return
+	print("NARET_CALL no answer")
+	_call_next_question()
 
 func _continue_sequence() -> void:
 	while not _pending_sequence.is_empty():
@@ -2130,6 +2194,10 @@ func _on_transcript(text: String) -> void:
 	if text.strip_edges().is_empty(): return
 	# A newer utterance supersedes an outstanding model interpretation/repair.
 	if observation_interpreter: observation_interpreter.cancel_pending()
+	if _call_dialog == 1:
+		_last_heard_report = text.left(100)
+		_on_call_report(text)
+		return
 	if preload("res://scripts/scenario/spoken_observation.gd").reports_breath_pair(text):
 		_last_heard_report = text.left(100)
 		_record_speech_status("heard")
@@ -2308,8 +2376,9 @@ func _announce_coach_step() -> void:
 		_unclassified_spoken_step = ""
 		return
 	if key == _last_coach_step: return
-	# The call is ringing: the dispatcher gives this step once it connects.
-	if _call_state == 1: return
+	# The call is ringing, or the dispatcher is still asking what happened and where: the
+	# step comes once the call has been answered.
+	if _call_state == 1 or _call_dialog == 1: return
 	# The AED's own voice first (14 Nov 2026: "resume compressions" was spoken over
 	# "shock advised" and "shock delivered"). Its lines are recorded clips on the
 	# device's own speaker, so they are not in the instructor's queue; he waits here.

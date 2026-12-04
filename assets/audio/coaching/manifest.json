@@ -787,6 +787,75 @@
       "language": "en",
       "speaker": "dispatcher",
       "path": "res://assets/audio/coaching/en/dispatcher_aed_clear.wav"
+    },
+    {
+      "text": "Notruf 112. Was ist passiert, und wo bist du?",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_ask.wav"
+    },
+    {
+      "text": "Numer alarmowy 112. Co się stało i gdzie jesteś?",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_ask.wav"
+    },
+    {
+      "text": "Emergency 112. What has happened, and where are you?",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_ask.wav"
+    },
+    {
+      "text": "Was ist mit der Person passiert?",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_what.wav"
+    },
+    {
+      "text": "Co się stało tej osobie?",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_what.wav"
+    },
+    {
+      "text": "What has happened to the person?",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_what.wav"
+    },
+    {
+      "text": "Danke. Ein Rettungswagen ist unterwegs.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_ack.wav"
+    },
+    {
+      "text": "Dziękuję. Karetka jest już w drodze.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_ack.wav"
+    },
+    {
+      "text": "Thank you. An ambulance is on its way.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_ack.wav"
+    },
+    {
+      "text": "Schau nach links und rechts, ob die Umgebung sicher ist, und melde es mir.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_look_left_right.wav"
+    },
+    {
+      "text": "Rozejrzyj się w lewo i w prawo, czy otoczenie jest bezpieczne, i zgłoś mi to.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_look_left_right.wav"
+    },
+    {
+      "text": "Please look left and right to check whether the environment is safe, and report to me.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_look_left_right.wav"
     }
   ]
 }

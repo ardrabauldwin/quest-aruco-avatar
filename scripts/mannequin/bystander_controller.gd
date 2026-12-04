@@ -590,6 +590,19 @@ func _place_in_hand(node: Node3D, offset: Transform3D) -> void:
 	var hand := _hand_attachment()
 	node.global_transform = hand.global_transform.orthonormalized() * offset
 
+## Where the left hand is (world), e.g. for the bag-valve-mask Marek brings with the AED.
+var _hand_l: BoneAttachment3D
+func left_hand_position() -> Vector3:
+	if _hand_l == null:
+		var skeletons := find_children("*", "Skeleton3D", true, false)
+		var skeleton: Skeleton3D = skeletons[0] if not skeletons.is_empty() else null
+		if skeleton != null and skeleton.find_bone("hand_l") >= 0:
+			_hand_l = BoneAttachment3D.new()
+			_hand_l.name = "LeftHand"
+			_hand_l.bone_name = "hand_l"
+			skeleton.add_child(_hand_l)
+	return _hand_l.global_position if _hand_l else global_position + Vector3(0.0, 0.8, 0.0)
+
 func _hand_attachment() -> BoneAttachment3D:
 	if _hand:
 		return _hand

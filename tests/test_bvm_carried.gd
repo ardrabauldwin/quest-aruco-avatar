@@ -1,0 +1,40 @@
+extends "res://tests/suite.gd"
+## 4 Dec 2026: Marek brings the breathing mask with the AED and sets it down on its place.
+const BVM = preload("res://scripts/mannequin/bvm_device.gd")
+
+func run() -> Array[String]:
+	failures.clear()
+	var tree := Engine.get_main_loop() as SceneTree
+	var stage := Node3D.new()
+	tree.root.add_child(stage)
+	var patient: Node3D = load("res://scenes/mannequin.tscn").instantiate()
+	stage.add_child(patient)
+	var helper := Node3D.new()
+	helper.name = "Helper"
+	stage.add_child(helper)
+	helper.global_position = Vector3(1.0, 0.0, 1.0)
+	var device: Node3D = BVM.new()
+	patient.add_child(device)
+	device.configure(patient)
+	device.carry_by(helper)
+	check(device.is_carried() and device.state == BVM.State.HIDDEN, "the helper carries it; it is not on its place yet")
+	device.set_down_on_spot()
+	check(not device.is_carried() and device.state == BVM.State.OFFERED and device.visible, "set down, it is on its place")
+	check(device.transform.origin.distance_to(device.spot_transform().origin) < 0.001, "exactly on its place")
+	check(not device._mouth_frame.visible, "no breathing target before the breaths are due")
+	device.offer()
+	check(device._mouth_frame.visible, "the breaths make the target appear")
+	device.reset()
+	device.offer()
+	device.carry_by(helper)
+	check(not device.is_carried(), "a device already out is not brought a second time")
+	device.reset()
+	device.carry_by(helper)
+	device.offer()
+	check(not device.is_carried() and device.state == BVM.State.OFFERED, "breaths due before he arrives: it goes onto its place")
+	device.reset()
+	device.carry_by(helper)
+	device.reset()
+	check(not device.is_carried(), "reset takes it out of his hand")
+	stage.free()
+	return failures

@@ -12,8 +12,9 @@ func run() -> Array[String]:
 	check(audio.dispatcher_text(breathing, "en").begins_with("Check the breathing"), "the dispatcher has his own words for the breathing step")
 	check(audio.dispatcher_text("Something unrecorded.", "en") == "Something unrecorded.", "a line without a dispatcher version keeps its words")
 	for lang in ["en", "de", "pl"]:
-		var opening := NaretLanguage.text("dispatcher.on_line", lang)
-		check(audio._coach_clips.has(lang + ":dispatcher:" + opening), "the dispatcher's first line is recorded in " + lang)
+		for key in ["dispatcher.on_line", "dispatcher.ask", "dispatcher.what", "dispatcher.where", "dispatcher.again", "dispatcher.ack"]:
+			check(audio._coach_clips.has(lang + ":dispatcher:" + NaretLanguage.text(key, lang)), "%s is recorded in the dispatcher's voice in %s" % [key, lang])
+		check(audio._coach_clips.has(lang + ":instructor:" + NaretLanguage.text("coach.look_left_right", lang)), "look left and right is recorded in " + lang)
 		var request := NaretLanguage.text("coach.send_marek_aed", lang)
 		check(request != "coach.send_marek_aed" and request.to_lower().contains("mask"), "Marek is asked for the defibrillator and the mask in " + lang)
 		check(audio._coach_clips.has(lang + ":instructor:" + request), "the request is recorded in the instructor's voice in " + lang)

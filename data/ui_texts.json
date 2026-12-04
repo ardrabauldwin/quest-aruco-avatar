@@ -81,7 +81,12 @@
       "coach.bvm_put_back": "Put the bag and mask back on the stool.",
       "coach.scene_unsafe_again": "I have checked too: no traffic, fire, electricity, gas or water here. The scene is safe.",
       "coach.send_marek_aed": "Marek, please bring the defibrillator and the breathing mask.",
-      "dispatcher.on_line": "Stay with the person. I will stay on the line and help you."
+      "dispatcher.on_line": "Stay with the person. I will stay on the line and help you.",
+      "dispatcher.ask": "Emergency 112. What has happened, and where are you?",
+      "dispatcher.what": "What has happened to the person?",
+      "dispatcher.where": "Where exactly are you?",
+      "dispatcher.again": "I did not catch that. What has happened, and where are you?",
+      "dispatcher.ack": "Thank you. An ambulance is on its way."
     },
     "de": {
       "state.idle": "Bereit",
@@ -158,7 +163,12 @@
       "coach.bvm_put_back": "Legen Sie Beutel und Maske zurück auf den Hocker.",
       "coach.scene_unsafe_again": "Ich habe auch nachgesehen: kein Verkehr, kein Feuer, kein Strom, kein Gas, kein Wasser. Die Umgebung ist sicher.",
       "coach.send_marek_aed": "Marek, bitte holen Sie den Defibrillator und die Beatmungsmaske.",
-      "dispatcher.on_line": "Bleib bei der Person. Ich bleibe dran und helfe dir."
+      "dispatcher.on_line": "Bleib bei der Person. Ich bleibe dran und helfe dir.",
+      "dispatcher.ask": "Notruf 112. Was ist passiert, und wo bist du?",
+      "dispatcher.what": "Was ist mit der Person passiert?",
+      "dispatcher.where": "Wo genau bist du?",
+      "dispatcher.again": "Ich habe dich nicht verstanden. Was ist passiert, und wo bist du?",
+      "dispatcher.ack": "Danke. Ein Rettungswagen ist unterwegs."
     },
     "pl": {
       "state.idle": "Gotowość",
@@ -235,7 +245,12 @@
       "coach.bvm_put_back": "Odłóż worek z maską z powrotem na stołek.",
       "coach.scene_unsafe_again": "Też sprawdziłem: nie ma tu ruchu ulicznego, ognia, prądu, gazu ani wody. Miejsce jest bezpieczne.",
       "coach.send_marek_aed": "Marku, proszę, przynieś defibrylator i maskę do sztucznego oddychania.",
-      "dispatcher.on_line": "Zostań przy tej osobie. Jestem na linii i pomogę ci."
+      "dispatcher.on_line": "Zostań przy tej osobie. Jestem na linii i pomogę ci.",
+      "dispatcher.ask": "Numer alarmowy 112. Co się stało i gdzie jesteś?",
+      "dispatcher.what": "Co się stało tej osobie?",
+      "dispatcher.where": "Gdzie dokładnie jesteś?",
+      "dispatcher.again": "Nie zrozumiałam. Co się stało i gdzie jesteś?",
+      "dispatcher.ack": "Dziękuję. Karetka jest już w drodze."
     }
   },
   "ui_en": {

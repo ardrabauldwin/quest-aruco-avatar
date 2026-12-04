@@ -76,6 +76,8 @@ var delivered := false
 var presenting := false
 var phase := ""
 signal device_delivered
+## He has the device in his hand and is coming back (4 Dec 2026: with the breathing mask).
+signal device_picked_up
 var _phase_until := INF
 var _return_at := INF
 var _spot_home := Transform3D.IDENTITY
@@ -303,6 +305,7 @@ func advance(delta: float) -> void:
 			presenting = true
 			marek.visible = true
 			aed.pick_up(marek)
+			device_picked_up.emit()
 			if not hand_over or (_hands_busy() and scenario.compression_only): _walk(_set_down_stand(), "walk_in")
 			else: _walk(_offer_point(), "walk_offer")
 		"walk_offer":

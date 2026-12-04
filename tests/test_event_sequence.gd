@@ -46,7 +46,7 @@ func run() -> Array[String]:
 	var helper: Node = load("res://scripts/scenario/aed_helper_director.gd").new()
 	main.director = helper
 	helper.fetching = true
-	check(main._aed_before_breaths(), "Marek still on his way at 30: the breaths wait for the AED")
+	check(not main._aed_before_breaths(), "Marek still on his way at 30: the breaths are given, nobody waits")
 	helper.fetching = false
 	helper.delivered = true
 	scenario.aed_available = true

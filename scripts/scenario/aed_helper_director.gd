@@ -36,7 +36,7 @@ const HELPER_FETCH_S := 5.0
 ## He turns back at the latest at this compression of the first cycle, so that the AED
 ## and the mask are down a few compressions before the 30 are complete.
 ## 20 -> 15 (4 Dec 2026, "by 30 he puts everything down, so next can always be the
-## defibrillator"): back with a margin; main holds the breaths if he is still on his way.
+## defibrillator"): back with a margin. Still on his way at 30, the breaths are given.
 const RETURN_BY_COMPRESSION := 15
 ## He is asked at the call for help now (13 Nov 2026), so 15 s would bring him back
 ## during the breathing check, before a single compression. He comes back when the

@@ -222,7 +222,7 @@ func configure(aed: Node3D, mannequin: NaretMannequin) -> void:
 		if not _queued_voice.is_empty():
 			var next := _queued_voice
 			_queued_voice = ""
-			_play_voice(next))
+			if _voice_still_due(next): _play_voice(next))
 	_screen = model.find_child("Screen", true, false) as MeshInstance3D
 	if _screen:
 		_build_screen()
@@ -531,6 +531,7 @@ func touch(pointer_id: String, tip: Vector3, grip: Vector3, pinched: bool, palm:
 				_holding[pointer_id] = pad
 				_pinch_seen_ms[pointer_id] = Time.get_ticks_msec()
 				print("NARET_AED pad_taken ", name, " hand=", pointer_id)
+				pad_activity_ms = Time.get_ticks_msec()
 				return true
 	if _power and not powered:
 		var distance := tip.distance_to(_power.global_position)
@@ -867,8 +868,28 @@ func _beep_on() -> void:
 		_beeper.stream = wav
 	_beeper.play()
 
+## When a pad was last taken or let go (or the device switched on), for the pad coach.
+var pad_activity_ms := 0
+
+## The pad places still empty, by pose name ("PadRight", "PadLeft").
+func missing_pads() -> Array[String]:
+	var out: Array[String] = []
+	for pose in PAD_POSES:
+		if not _placed.has(pose): out.append(pose)
+	return out
+
+func has_pad_in_hand() -> bool:
+	return not _holding.is_empty()
+
+## A queued device line that is no longer true is dropped (4 Dec 2026: "attach the pads"
+## waited behind the instructor and was said after both pads were on).
+func _voice_still_due(key: String) -> bool:
+	if key == "aed_pads": return powered and not _attached and _placed.size() < PAD_POSES.size()
+	return true
+
 func _power_on() -> void:
 	if not powered:
+		pad_activity_ms = Time.get_ticks_msec()
 		print("NARET_AED power_on device_y=%.3f" % model.global_position.y)
 		_beep_on()
 	powered = true
@@ -912,6 +933,7 @@ func _drop(pad: Node3D) -> void:
 	for pose in PAD_POSES:
 		if not _placed.has(pose): nearest = minf(nearest, pad.global_position.distance_to(_pad_target(pose).origin))
 	print("NARET_AED pad_released %s nearest_target_cm=%.1f snap_cm=%.1f placed=%s" % [pad.name, nearest * 100.0, PAD_SNAP_M * 100.0, best])
+	pad_activity_ms = Time.get_ticks_msec()
 	if best.is_empty():
 		pad.create_tween().tween_property(pad, "transform", _pad_rest[String(pad.name)], 0.35).set_trans(Tween.TRANS_SINE)
 		pad_missed.emit(pad.name)
@@ -1048,7 +1070,7 @@ func _process(delta: float) -> void:
 	if not _queued_voice.is_empty() and _voice != null and not _voice.playing and not _others_speaking():
 		var waiting := _queued_voice
 		_queued_voice = ""
-		_play_voice(waiting)
+		if _voice_still_due(waiting): _play_voice(waiting)
 	if _button_material:
 		var target := (0.5 + 0.5 * sin(_clock * TAU * 1.6)) * 3.0 if _blink else 0.0
 		_button_material.emission_energy_multiplier = move_toward(_button_material.emission_energy_multiplier, target, delta * 12.0)

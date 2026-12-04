@@ -856,6 +856,21 @@
       "text": "Please look left and right to check whether the environment is safe, and report to me.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/coach_look_left_right.wav"
+    },
+    {
+      "text": "Sag mir jetzt: Ist die Umgebung sicher?",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_report_safety.wav"
+    },
+    {
+      "text": "Teraz powiedz mi: czy otoczenie jest bezpieczne?",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_report_safety.wav"
+    },
+    {
+      "text": "Now tell me: is the scene safe?",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_report_safety.wav"
     }
   ]
 }

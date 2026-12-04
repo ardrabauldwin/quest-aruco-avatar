@@ -98,6 +98,15 @@ var _call_quiet_since_ms := 0
 const CALL_ANSWER_WAIT_MS := 12000
 const CALL_MAX_ASKS := 3
 var _safe_report_waiting := false
+## After the look, the report is asked for if none comes within this time.
+const SAFETY_PROMPT_AFTER_MS := 4000
+var _safety_prompt_due_ms := 0
+## The pad coach (4 Dec 2026): it waits while the trainee works on the pads, says only
+## what is still missing, and nothing once both pads are on.
+const PAD_HINT_WAIT_MS := 8000
+const PAD_MISSED_WAIT_MS := 3000
+var _pad_missed := ""
+var _pad_hint_ms := 0
 var _look_around_said_ms := -100000
 
 
@@ -130,6 +139,7 @@ func _ready() -> void:
 	aed.preview_visible = default_character_placement and not xr.active
 	aed.ekg = ekg
 	aed.requested.connect(func(action: String): _on_action(action, {"source": "aed_device"}))
+	aed.pad_missed.connect(func(pad_name: String): _pad_missed = pad_name)
 	# QCPR manikin data: today over the laptop bridge (tools/qcpr_probe.py --udp), later a
 	# native plugin. While the manikin delivers, its strokes and depth replace the
 	# hand-tracked ones (9 Nov 2026: hand tracking counts and times strokes reliably but
@@ -146,14 +156,9 @@ func _ready() -> void:
 		var text := director.line_text(key, lang) if director else key
 		_toast(text)
 		if not _smoke_mode and not ResourceLoader.exists("res://assets/audio/tts_%s/%s.wav" % [lang, key]):
-			audio_manager.speak(text, lang, "", "aed")
-		if key == "aed_pads" and not _smoke_mode:
-			# The device has just said "attach the pads"; the instructor says how, after it.
-			get_tree().create_timer(AED_PADS_HOW_AFTER_S).timeout.connect(func():
-				if aed.powered and not aed.pads_ready() and scenario.state == NaretScenario.State.CPR:
-					var how := NaretTrainingCoach.instruction("aed_pads_how", _language)
-					_toast(how)
-					audio_manager.speak(how, _language, "", "instructor")))
+			audio_manager.speak(text, lang, "", "aed"))
+	# 4 Dec 2026: how to place the pads no longer follows "attach the pads" on a fixed
+	# timer, which spoke while the trainee was already placing them; see _update_pad_coach.
 	director = load("res://scripts/scenario/aed_helper_director.gd").new()
 	add_child(director)
 	director.configure(scenario, $Bystanders/Anna, $Bystanders/Marek, mannequin, aed)
@@ -1488,6 +1493,7 @@ func _process(delta: float) -> void:
 		if audio_manager:
 			audio_manager.instructor_voice = "dispatcher" if _dispatcher_guides() else ""
 		_update_call_dialog()
+		_update_pad_coach()
 		# An errand that ends without the delivery still leaves the mask on its place.
 		if bvm and bvm.is_carried() and director and not director.presenting: bvm.set_down_on_spot()
 	# Stall detector (2026-11-03): two Java out-of-memory crashes came from camera frames
@@ -1622,6 +1628,9 @@ func _clear_training_session() -> void:
 	llm.cancel_pending()
 	head_scan.reset()
 	_safe_report_waiting = false
+	_safety_prompt_due_ms = 0
+	_pad_missed = ""
+	_pad_hint_ms = 0
 	_call_state = 0
 	_call_dialog = 0
 	if audio_manager: audio_manager.instructor_voice = ""
@@ -1705,6 +1714,11 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 		_marek_send_state = 0
 		if bvm: bvm.reset()
 	if str(details.get("source", "")) == "speech" and action in ["attach_aed", "analyze_rhythm", "shock", "reassess", "resume_cpr"]: return
+	# Marek is sent for the AED during the compressions, not before (4 Dec 2026: a touch on
+	# the hand menu sent him right after the responsiveness check).
+	if action == "request_aed" and scenario and scenario.state != NaretScenario.State.CPR:
+		print("NARET_ACTION request_aed refused before CPR source=", details.get("source", ""))
+		return
 	# Strict order (4 Dec 2026): from the accepted call until the dispatcher has heard what
 	# happened and where, no step counts, from any source (speech, hand menu, hands). The
 	# breathing check comes after the call, never during it.
@@ -1755,11 +1769,15 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 			details = {"source": "desktop", "measurement_verified": false,
 				"rate_bpm": 60000.0 / (now - _last_compression_ms) if _last_compression_ms > 0 and now > _last_compression_ms else 0.0}
 		_last_compression_ms = now
+	if action == "begin_check" and _head_scan_gate_active() and str(details.get("source", "")) != "speech":
+		# The scene safety is reported in words (4 Dec 2026): a button is not a report.
+		print("NARET_SAFETY not spoken source=", details.get("source", ""))
+		_toast(NaretLanguage.text("coach.report_safety", _language))
+		return
 	if action == "begin_check" and _head_scan_gate_active() and not head_scan.done():
-		# Looked left and right first (4 Dec 2026). The report is kept: it counts as soon
-		# as the head has turned to both sides, so the learner need not say it again.
-		_safe_report_waiting = true
-		print("NARET_SAFETY waiting for look left=%s right=%s" % [head_scan.left, head_scan.right])
+		# Both, in this order (4 Dec 2026): look left and right, then say it. A report made
+		# before the look is not kept, so looking alone never completes the step.
+		print("NARET_SAFETY report before the look left=%s right=%s" % [head_scan.left, head_scan.right])
 		if Time.get_ticks_msec() - _look_around_said_ms > 6000:
 			_look_around_said_ms = Time.get_ticks_msec()
 			var line := NaretLanguage.text("coach.look_left_right", _language)
@@ -1846,9 +1864,14 @@ func _update_head_scan() -> void:
 	if scenario.state != NaretScenario.State.INTRO or not _head_scan_gate_active(): return
 	if head_scan.update(-xr_camera.global_basis.z):
 		print("NARET_SAFETY looked around")
-		if _safe_report_waiting:
-			_safe_report_waiting = false
-			_on_action("begin_check")
+		_safety_prompt_due_ms = Time.get_ticks_msec() + SAFETY_PROMPT_AFTER_MS
+	# Looked around and said nothing: asked once for the report.
+	if head_scan.done() and _safety_prompt_due_ms > 0 and Time.get_ticks_msec() >= _safety_prompt_due_ms \
+			and not audio_manager.is_speaking() and not audio_manager.recording:
+		_safety_prompt_due_ms = 0
+		var line := NaretLanguage.text("coach.report_safety", _language)
+		_toast(line)
+		audio_manager.speak(line, _language, "", "instructor")
 
 func _shoulder_gate_active() -> bool:
 	return SHOULDER_GATE and xr != null and xr.active and interaction != null and interaction.shoulder_check.active and interaction.hands_seen_recently()
@@ -1879,6 +1902,28 @@ func _play_phone_ring() -> void:
 	_phone_ring.play()
 
 const NaretTrainingCoach = preload("res://scripts/ai/training_coach.gd")
+
+func _update_pad_coach() -> void:
+	if aed == null or audio_manager == null or _smoke_mode or scenario.cpr_witness_only: return
+	if not aed.powered or aed.pads_ready() or scenario.aed_attached:
+		_pad_missed = ""
+		return
+	if aed.has_pad_in_hand(): return
+	var now := Time.get_ticks_msec()
+	var wait := PAD_MISSED_WAIT_MS if not _pad_missed.is_empty() else PAD_HINT_WAIT_MS
+	if now - maxi(aed.pad_activity_ms, _pad_hint_ms) < wait: return
+	# A sentence already begun is said in full; the hint waits for silence.
+	if audio_manager.is_speaking() or audio_manager.recording or aed.device_voice_pending(): return
+	var missing: Array[String] = aed.missing_pads()
+	var key := ""
+	if not _pad_missed.is_empty(): key = "aed.pad_missed"
+	elif missing.size() == 1: key = "aed.pad_" + missing[0].to_lower()
+	var line := NaretLanguage.text(key, _language) if not key.is_empty() else NaretTrainingCoach.instruction("aed_pads_how", _language)
+	print("NARET_PAD_COACH hint=%s missing=%s" % [key if not key.is_empty() else "aed_pads_how", missing])
+	_pad_missed = ""
+	_pad_hint_ms = now
+	_toast(line)
+	audio_manager.speak(line, _language, "", "instructor")
 
 ## The steps that wait for the end of the call.
 const CALL_LOCKED_ACTIONS := ["check_breathing", "compression", "ventilation", "compression_only", "handover",
@@ -2378,7 +2423,6 @@ func _queue_coach_question(text: String) -> void:
 	llm.enqueue_transcript(text, context)
 
 ## The device's own "attach the pads" takes about this long.
-const AED_PADS_HOW_AFTER_S := 4.0
 var _last_coach_step := ""
 var _coach_waits_for_aed := false
 ## How often "the scene is not safe" was said in this exercise.

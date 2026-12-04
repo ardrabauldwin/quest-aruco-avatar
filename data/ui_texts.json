@@ -87,7 +87,11 @@
       "dispatcher.where": "Where exactly are you?",
       "dispatcher.again": "I did not catch that. What has happened, and where are you?",
       "dispatcher.ack": "Thank you. An ambulance is on its way.",
-      "coach.answer_dispatcher_first": "First answer the dispatcher: what has happened, and where are you?"
+      "coach.answer_dispatcher_first": "First answer the dispatcher: what has happened, and where are you?",
+      "coach.report_safety": "Now tell me: is the scene safe?",
+      "aed.pad_padleft": "Now the second pad: his left side, below the armpit.",
+      "aed.pad_padright": "Now the second pad: right side of his chest, below the collarbone.",
+      "aed.pad_missed": "Not on the outline yet. Try again."
     },
     "de": {
       "state.idle": "Bereit",
@@ -170,7 +174,11 @@
       "dispatcher.where": "Wo genau bist du?",
       "dispatcher.again": "Ich habe dich nicht verstanden. Was ist passiert, und wo bist du?",
       "dispatcher.ack": "Danke. Ein Rettungswagen ist unterwegs.",
-      "coach.answer_dispatcher_first": "Beantworte zuerst die Fragen der Leitstelle: Was ist passiert, und wo bist du?"
+      "coach.answer_dispatcher_first": "Beantworte zuerst die Fragen der Leitstelle: Was ist passiert, und wo bist du?",
+      "coach.report_safety": "Sag mir jetzt: Ist die Umgebung sicher?",
+      "aed.pad_padleft": "Jetzt die zweite Elektrode: linke Seite, unter der Achsel.",
+      "aed.pad_padright": "Jetzt die zweite Elektrode: rechte Brustseite, unter dem Schlüsselbein.",
+      "aed.pad_missed": "Noch nicht auf dem Umriss. Versuch es noch einmal."
     },
     "pl": {
       "state.idle": "Gotowość",
@@ -253,7 +261,11 @@
       "dispatcher.where": "Gdzie dokładnie jesteś?",
       "dispatcher.again": "Nie zrozumiałam. Co się stało i gdzie jesteś?",
       "dispatcher.ack": "Dziękuję. Karetka jest już w drodze.",
-      "coach.answer_dispatcher_first": "Najpierw odpowiedz dyspozytorce: co się stało i gdzie jesteś?"
+      "coach.answer_dispatcher_first": "Najpierw odpowiedz dyspozytorce: co się stało i gdzie jesteś?",
+      "coach.report_safety": "Teraz powiedz mi: czy otoczenie jest bezpieczne?",
+      "aed.pad_padleft": "Teraz druga elektroda: lewy bok, pod pachą.",
+      "aed.pad_padright": "Teraz druga elektroda: prawa strona klatki piersiowej, pod obojczykiem.",
+      "aed.pad_missed": "Jeszcze nie na konturze. Spróbuj jeszcze raz."
     }
   },
   "ui_en": {

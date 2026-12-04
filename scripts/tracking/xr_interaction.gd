@@ -745,19 +745,29 @@ func _update_hands(delta: float) -> void:
 		var gap := tip.distance_to(thumb_tip)
 		var pinched := gap < (0.035 if _pinched[index] else 0.022)
 		var grabbing := _is_hand_grabbing(hand, palm_pos, _grabbing[index])
-		# The bag-valve-mask takes a whole-hand grab before the patient does.
-		if bvm and bvm.touch(pointer_id, palm_world, grabbing, _grabbing[index]):
+		# The bag-valve-mask takes a whole-hand grab before the patient does. A hand at an
+		# AED pad (or carrying the AED or a pad) goes to the AED first, unless it already
+		# holds the mask (4 Dec 2026: the mask's 20 cm reach took hands closing on a pad).
+		var grip := (tip + thumb_tip) * 0.5
+		var aed_first: bool = aed != null and not (bvm != null and str(bvm.holder) == pointer_id) \
+				and aed.claims_hand(pointer_id, tip, grip, pinched, palm_pos, grabbing)
+		if not aed_first and bvm and bvm.touch(pointer_id, palm_world, grabbing, _grabbing[index]):
 			_rays[index].visible = false
 			if _pinched[index]:
 				_click_from_pose(Transform3D.IDENTITY, false, pointer_id)
 			_pinched[index] = false
 			_grabbing[index] = grabbing
+			# A head held for the tilt is let go: nothing else releases it while the hand
+			# works the mask, and the head stayed pulled to a stale point (the patient
+			# "waggling", 4 Dec 2026).
+			if _ragdoll and _ragdoll.holds(pointer_id): _ragdoll.release(pointer_id)
 			continue
-		if aed and aed.touch(pointer_id, tip, (tip + thumb_tip) * 0.5, pinched, palm_pos, grabbing):
+		if aed and aed.touch(pointer_id, tip, grip, pinched, palm_pos, grabbing):
 			_rays[index].visible = false
 			if _pinched[index]:
 				_click_from_pose(Transform3D.IDENTITY, false, pointer_id)
 			_pinched[index] = false
+			if _ragdoll and _ragdoll.holds(pointer_id): _ragdoll.release(pointer_id)
 			continue
 
 		# Whole-hand grab gesture on the patient holds limbs or lifts the torso using palm position.

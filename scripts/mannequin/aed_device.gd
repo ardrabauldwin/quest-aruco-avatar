@@ -442,6 +442,28 @@ func _automate(scenario: NaretScenario) -> void:
 		_remind_press = true
 		_last_voice = ""
 
+## 4 Dec 2026 (headset: "when I try to pick up the electrode pads, the breathing mask also
+## moves with my hand"): the hand loop asked the bag-valve-mask first, and the mask takes a
+## closing hand within 20 cm of its spot, so a hand closing on a pad 8 cm away was taken by
+## the mask and never reached the pads. True when this hand is the AED's: carrying the
+## device, holding a pad, or within the same reach of a free pad that touch() takes it
+## with. The hand loop then gives the hand to the AED before the mask.
+func claims_hand(pointer_id: String, tip: Vector3, grip: Vector3, pinched: bool, palm: Vector3 = Vector3.INF, grabbing: bool = false) -> bool:
+	if model == null or not model.visible:
+		return false
+	if _carry_pointer == pointer_id or _holding.has(pointer_id):
+		return true
+	if not powered or _attached:
+		return false
+	var closed := pinched or grabbing
+	var hold := palm if grabbing and palm != Vector3.INF else grip
+	for name in _pads:
+		var pad: Node3D = _pads[name]
+		if pad.visible and not pad in _placed.values() and not pad in _holding.values() \
+				and ((closed and _pad_distance(pad, hold) < PAD_GRAB_M) or _pad_distance(pad, tip) < PAD_TOUCH_M):
+			return true
+	return false
+
 func touch(pointer_id: String, tip: Vector3, grip: Vector3, pinched: bool, palm: Vector3 = Vector3.INF, grabbing: bool = false) -> bool:
 	## One tracked hand: index fingertip, pinch point, pinch state, and for carrying the
 	## whole device the palm and whether the hand is closed. True while the hand works

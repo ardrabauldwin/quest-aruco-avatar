@@ -525,6 +525,10 @@ func speak(text: String, lang: String = "pl", clip_key: String = "calm", speaker
 	var voice := speaker
 	if speaker == "instructor_request": voice = "instructor"
 	elif speaker == "instructor" and not instructor_voice.is_empty(): voice = instructor_voice
+	# "guide_event": a line tied to an event (4 Dec 2026: "the AED is here"), in the voice
+	# that guides now (the dispatcher after the call). Queued like a person's line: a newer
+	# step instruction neither replaces nor cuts it, and it does not jump ahead of one.
+	elif speaker == "guide_event": voice = instructor_voice if not instructor_voice.is_empty() else "instructor"
 	var item := {"text": text.left(1000), "language": target_language, "clip_key": clip_key, "speaker": speaker,
 		"voice": voice, "queued_ms": Time.get_ticks_msec()}
 	if voice == "dispatcher":

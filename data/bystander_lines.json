@@ -114,10 +114,10 @@
   },
   "marek_go_aed": {
     "speaker": "marek",
-    "de": "Ich hole den Defibrillator!",
-    "pl": "Idę po defibrylator!",
+    "de": "Ich hole beides, den Defibrillator und die Beatmungsausrüstung.",
+    "pl": "Przyniosę i defibrylator, i sprzęt do oddychania.",
     "style": "[urgent]",
-    "en": "I will get the defibrillator."
+    "en": "I'll get both the defibrillator and the breathing equipment."
   },
   "marek_prompt_aed": {
     "speaker": "marek",

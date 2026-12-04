@@ -409,15 +409,6 @@
       "sha256": "d7ec3d4b3d90f25423f767d910b64108ed1cea482c066b32ad4f8f8244000c97"
     },
     {
-      "key": "marek_go_aed",
-      "language": "de",
-      "speaker": "marek",
-      "text": "Ich hole den Defibrillator!",
-      "file": "tts_de/marek_go_aed.wav",
-      "duration_s": 1.858,
-      "sha256": "43dc13e969d37846e5c156299aa8af844c795ecbf04145c939b1404ba484294c"
-    },
-    {
       "key": "marek_prompt_aed",
       "language": "de",
       "speaker": "marek",
@@ -524,15 +515,6 @@
       "file": "tts_pl/marek_prompt_call.wav",
       "duration_s": 2.461,
       "sha256": "59eb8c618370ef80fc6112ef3a9d20f03db614513c0e6fd327eae1a8327275e1"
-    },
-    {
-      "key": "marek_go_aed",
-      "language": "pl",
-      "speaker": "marek",
-      "text": "Idę po defibrylator!",
-      "file": "tts_pl/marek_go_aed.wav",
-      "duration_s": 1.625,
-      "sha256": "e3c773ab0978914efeb935bf162881ac2e30511263386f8da08a4bace0c8fb22"
     },
     {
       "key": "marek_prompt_aed",
@@ -809,36 +791,6 @@
       "duration_s": 3.843,
       "sha256": "5c74f409b3363b24106b5e64d473699d699ab9f37213cf478d423aedd5581f77",
       "generator": "Windows System.Speech, Microsoft Hazel Desktop"
-    },
-    {
-      "key": "marek_take_aed",
-      "language": "de",
-      "speaker": "marek",
-      "text": "Hier ist der AED!",
-      "file": "tts_de/marek_take_aed.wav",
-      "duration_s": 1.67,
-      "sha256": "3bdb9fa1dad7cd51cf1a1c9fca71a9f97a435d01a9be838cdda0e821e674eb1b",
-      "generator": "first sentence cut from marek_back_aed.wav (fish-audio-s2-pro)"
-    },
-    {
-      "key": "marek_take_aed",
-      "language": "pl",
-      "speaker": "marek",
-      "text": "Tu jest AED!",
-      "file": "tts_pl/marek_take_aed.wav",
-      "duration_s": 1.53,
-      "sha256": "bbb98071f05cc8364b7442409c4df4b5731bcb542a94851e08196b40234541bb",
-      "generator": "first sentence cut from marek_back_aed.wav (fish-audio-s2-pro)"
-    },
-    {
-      "key": "marek_go_aed",
-      "language": "en",
-      "speaker": "marek",
-      "text": "I will get the defibrillator.",
-      "file": "tts_en/marek_go_aed.wav",
-      "duration_s": 2.229,
-      "sha256": "a388a0c81480ee2103622656f3cff5d0ea545d3141a4f7d85b508da7bf7841e8",
-      "generator": "cloud tts-1 bm_george"
     },
     {
       "key": "marek_back_aed",
@@ -1279,6 +1231,56 @@
       "duration_s": 2.984,
       "sha256": "c7b2b39b06f02f06ef41ff84321240ec7580535921df637e7f79ca92e62bd4dc",
       "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "marek_go_aed",
+      "language": "de",
+      "speaker": "marek",
+      "text": "Ich hole beides, den Defibrillator und die Beatmungsausrüstung.",
+      "file": "tts_de/marek_go_aed.wav",
+      "duration_s": 4.176,
+      "sha256": "7db34662bb52d918a4779f1240b4c2a2069cb1d93d8f6a361938675b2ed0c737",
+      "generator": "piper de_DE-thorsten-medium, pitch -9 %"
+    },
+    {
+      "key": "marek_take_aed",
+      "language": "de",
+      "speaker": "marek",
+      "text": "Hier ist der AED!",
+      "file": "tts_de/marek_take_aed.wav",
+      "duration_s": 1.278,
+      "sha256": "a6bd21e0cec081459a3f955808ada59d4e1c124c5eb10f65df3870ca3d82eca9",
+      "generator": "piper de_DE-thorsten-medium, pitch -9 %"
+    },
+    {
+      "key": "marek_go_aed",
+      "language": "pl",
+      "speaker": "marek",
+      "text": "Przyniosę i defibrylator, i sprzęt do oddychania.",
+      "file": "tts_pl/marek_go_aed.wav",
+      "duration_s": 3.429,
+      "sha256": "6c6ec5e9f4cfa5f54f6358793eb8af72d4068bdc6f0ce50d07574a3e32e31160",
+      "generator": "piper pl_PL-darkman-medium, pitch -9 %"
+    },
+    {
+      "key": "marek_take_aed",
+      "language": "pl",
+      "speaker": "marek",
+      "text": "Tu jest AED!",
+      "file": "tts_pl/marek_take_aed.wav",
+      "duration_s": 1.417,
+      "sha256": "a4add9dff70a270504c54ce29d40b6af9c520783adb87aa648339a56179c0a3a",
+      "generator": "piper pl_PL-darkman-medium, pitch -9 %"
+    },
+    {
+      "key": "marek_go_aed",
+      "language": "en",
+      "speaker": "marek",
+      "text": "I'll get both the defibrillator and the breathing equipment.",
+      "file": "tts_en/marek_go_aed.wav",
+      "duration_s": 3.757,
+      "sha256": "c9e2eab59b523025228647725ef2d8293f7b27656249d790a85f1485d022ce05",
+      "generator": "cloud tts-1 bm_george"
     }
   ]
 }

@@ -99,7 +99,6 @@ const CALL_ANSWER_WAIT_MS := 12000
 const CALL_MAX_ASKS := 3
 var _safe_report_waiting := false
 ## After the look, the report is asked for if none comes within this time.
-const SAFETY_PROMPT_AFTER_MS := 4000
 var _safety_prompt_due_ms := 0
 ## The trainee said the scene is safe; the next instruction answers it.
 var _scene_safe_said := false
@@ -184,15 +183,10 @@ func _ready() -> void:
 	# One short sentence when the AED is there, and the pads only after it is switched
 	# on (see aed.spoke below). The former text explained power, both pads, the outlines
 	# and the whole shock pattern in one 40 s speech that every CPR prompt cut off.
-	# 4 Dec 2026: the AED and the mask come earlier, during the first 30 compressions. The
-	# first two breaths are given without waiting for the AED; "the AED is here" follows
-	# them (_update_aed_arrival). Arriving later, it is announced at once as before.
-	director.device_delivered.connect(func():
-		if scenario.state == NaretScenario.State.CPR and scenario.cycles == 0 and not scenario.compression_only:
-			_aed_arrival_pending = true
-			print("NARET_AED arrival announced after the first breaths")
-		else:
-			_announce_aed_arrival())
+	# 4 Dec 2026 ("play the AED dialogue as soon as the defibrillator arrives"): announced
+	# the moment Marek sets it down, never held back for the breaths. It waits only for a
+	# line already playing and is not dropped by a newer step instruction (guide_event).
+	director.device_delivered.connect(_announce_aed_arrival)
 	# The instructor is a speaker, not a second rescuer in the scenario.
 	$Instructor.patient = mannequin
 	$Instructor.attention = "trainee"
@@ -285,7 +279,8 @@ func _ready() -> void:
 		_toast(guidance)
 		# The patient-side text panel is removed. Give audible feedback once per
 		# step so an unrelated recognition cannot leave the learner in silence.
-		if not _smoke_mode and _unclassified_spoken_step != step:
+		# The safety step's question is not asked a second time (4 Dec 2026).
+		if not _smoke_mode and _unclassified_spoken_step != step and step != "safety":
 			_unclassified_spoken_step = step
 			audio_manager.speak(guidance, _language, "", "instructor"))
 	observation_interpreter.clarification.connect(func(text: String):
@@ -1505,7 +1500,7 @@ func _process(delta: float) -> void:
 			audio_manager.instructor_voice = "dispatcher" if _dispatcher_guides() else ""
 		_update_call_dialog()
 		_update_pad_coach()
-		_update_aed_arrival()
+		_update_breaths_gate()
 		# An errand that ends without the delivery still leaves the mask on its place.
 		if bvm and bvm.is_carried() and director and not director.presenting: bvm.set_down_on_spot()
 	# Stall detector (2026-11-03): two Java out-of-memory crashes came from camera frames
@@ -1653,7 +1648,7 @@ func _clear_training_session() -> void:
 	_unclassified_spoken_step = ""
 	_last_heard_report = ""
 	_aed_announced = false
-	_aed_arrival_pending = false
+	_breaths_held = false
 	_last_compression_ms = 0
 	if interaction: interaction.rearm_cpr_cycle()
 	logger.reset()
@@ -1816,6 +1811,9 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 			get_tree().create_timer(RESPONSE_HOLD_S).timeout.connect(_release_response_report)
 			return
 		print("NARET_SHOULDERS gate seen=", details["shoulders_seen"], " shaken=", interaction.shoulder_check.shaken())
+	if action == "ventilation" and _breaths_held:
+		print("NARET_BVM breath before the breathing instruction ended source=", details.get("source", ""))
+		return
 	if action == "ventilation" and str(details.get("source", "")) == "speech" and _bvm_gate_active():
 		# The breaths are proven by the bag: a counted squeeze already went in, so a sentence
 		# after it would double-count, and a sentence without it is refused (once per pair).
@@ -1905,14 +1903,8 @@ func _update_head_scan() -> void:
 	if scenario.state != NaretScenario.State.INTRO or not _head_scan_gate_active(): return
 	if head_scan.update(-xr_camera.global_basis.z):
 		print("NARET_SAFETY looked around")
-		_safety_prompt_due_ms = Time.get_ticks_msec() + SAFETY_PROMPT_AFTER_MS
-	# Looked around and said nothing: asked once for the report.
-	if head_scan.done() and _safety_prompt_due_ms > 0 and Time.get_ticks_msec() >= _safety_prompt_due_ms \
-			and not audio_manager.is_speaking() and not audio_manager.recording:
-		_safety_prompt_due_ms = 0
-		var line := NaretLanguage.text("coach.report_safety", _language)
-		_toast(line)
-		audio_manager.speak(line, _language, "", "instructor")
+	# 4 Dec 2026 ("do not repeat the safety question"): after the look the instructor
+	# waits for the trainee's own "the scene is safe"; he no longer asks again.
 
 func _shoulder_gate_active() -> bool:
 	return SHOULDER_GATE and xr != null and xr.active and interaction != null and interaction.shoulder_check.active and interaction.hands_seen_recently()
@@ -1968,19 +1960,25 @@ func _update_pad_coach() -> void:
 	# (4 Dec 2026): he is in the room and sees the pads; the dispatcher on the phone cannot.
 	audio_manager.speak(line, _language, "", "instructor_request")
 
-var _aed_arrival_pending := false
+## Breaths wait for the breathing instruction (4 Dec 2026: "only then should the
+## breathing key become active").
+var _breaths_held := false
+var _breaths_held_since_ms := 0
+const BREATHS_HOLD_MAX_MS := 15000
+
+func _update_breaths_gate() -> void:
+	if not _breaths_held: return
+	if NaretTrainingCoach.step(scenario) != "breaths" or not audio_manager.is_speaking() \
+			or Time.get_ticks_msec() - _breaths_held_since_ms > BREATHS_HOLD_MAX_MS:
+		_breaths_held = false
+		print("NARET_BVM breaths open")
 
 func _announce_aed_arrival() -> void:
-	_aed_arrival_pending = false
 	_aed_announced = true
 	var guidance := NaretTrainingCoach.instruction("aed_arrived", _language)
+	print("NARET_AED arrived, announced")
 	_toast(guidance)
-	if not _smoke_mode: audio_manager.speak(guidance, _language, "", "instructor")
-
-func _update_aed_arrival() -> void:
-	if not _aed_arrival_pending or scenario == null: return
-	if scenario.state != NaretScenario.State.CPR or scenario.compression_only or scenario.cycles >= 1:
-		_announce_aed_arrival()
+	if not _smoke_mode: audio_manager.speak(guidance, _language, "", "guide_event")
 
 ## The steps that wait for the end of the call.
 const CALL_LOCKED_ACTIONS := ["check_breathing", "compression", "ventilation", "compression_only", "handover",
@@ -2510,25 +2508,22 @@ func _announce_coach_step() -> void:
 				_coach_waits_for_aed = false
 				_announce_coach_step())
 		return
-	# The AED is there and its pads are not on yet: that is the one thing to do now. The
-	# 30-compressions and two-breaths prompts stay silent until the pads are on; they
-	# used to cut off the AED instructions every time the count passed 30.
-	# The same while Marek is on his way in with it: he arrives at the end of the first
-	# 30 compressions, and "now two breaths" would be cut off by "the AED is here".
-	# (4 Dec 2026: no longer while Marek is still on his way or the announcement waits for
-	# the first breaths: the breaths are given without waiting for him.)
-	if _aed_announced and scenario.aed_available and not scenario.aed_attached and key in ["breaths", "breath_one", "breath_two", "compressions", "compression_only"]:
-		return
+	# 4 Dec 2026 ("keep each announcement tied to its event"): the CPR prompts are no
+	# longer held back while the AED is there; the queue says them one after the other.
 	# Replies requested during the previous step must not follow its replacement.
 	llm.cancel_pending()
 	observation_interpreter.cancel_pending()
-	if key in ["breaths", "breath_one", "breath_two", "compressions", "compression_only"]:
-		audio_manager.stop_speech()
+	# A line already playing is said in full, and lines tied to events stay queued (4 Dec
+	# 2026): no stop_speech() here; a newer step line replaces only a waiting step line.
 	# 4 Dec 2026: the count is closed in the instructor's own voice first, "30 compressions
 	# completed.", then the breaths. One after the other: the queue keeps a person's line
 	# ahead of the step instruction and never plays two at once.
 	if key == "breaths":
 		audio_manager.speak(NaretLanguage.text("coach.thirty_done", _language), _language, "", "instructor_request")
+		# The breaths count once the dispatcher has given the breathing instruction:
+		# _update_breaths_gate opens them when the queue has said it (at most 15 s).
+		_breaths_held = true
+		_breaths_held_since_ms = Time.get_ticks_msec()
 	_last_coach_step = key
 	_unclassified_spoken_step = ""
 	print("NARET_COACH_STEP ", key, " count=", scenario.cycle_compressions)

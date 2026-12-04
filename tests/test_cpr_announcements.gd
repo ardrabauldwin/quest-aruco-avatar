@@ -29,20 +29,15 @@ func run() -> Array[String]:
 	device._last_voice = "aed_shocked"
 	check(not device.device_voice_pending() or device._voice.playing, "once it is said, he goes on")
 	for node in [device, model, patient]: node.free()
-	# The AED that arrives during the first 30 is announced after the first breaths.
+	# 4 Dec 2026: the AED is announced the moment it arrives, also during the first 30.
 	var main: Node = load("res://scripts/main.gd").new()
 	main._smoke_mode = true
 	var scenario := NaretScenario.new()
 	main.scenario = scenario
 	for action in ["start", "begin_check", "check_responsiveness", "call_emergency", "check_breathing"]: scenario.submit_action(action)
-	main._aed_arrival_pending = true
-	main._update_aed_arrival()
-	check(main._aed_arrival_pending and not main._aed_announced, "during the first 30 the AED waits; the breaths come first")
-	for i in 30: scenario.submit_action("compression", {"source": "hand_tracking"})
-	scenario.submit_action("ventilation", {"source": "hand_tracking"})
-	scenario.submit_action("ventilation", {"source": "hand_tracking"})
-	main._update_aed_arrival()
-	check(not main._aed_arrival_pending and main._aed_announced, "after the first breaths the AED is announced")
+	for i in 12: scenario.submit_action("compression", {"source": "hand_tracking"})
+	main._announce_aed_arrival()
+	check(main._aed_announced, "during the first 30 the AED is announced at once")
 	scenario.free()
 	main.free()
 	return failures

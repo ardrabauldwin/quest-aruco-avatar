@@ -86,6 +86,19 @@ func _ready() -> void:
 	analyzer.fft_size = AudioEffectSpectrumAnalyzer.FFT_SIZE_256
 	AudioServer.add_bus_effect(speech_bus, analyzer)
 	_spectrum = AudioServer.get_bus_effect_instance(speech_bus, 0) as AudioEffectSpectrumAnalyzerInstance
+	# The dispatcher speaks from Anna's phone (4 Dec 2026): telephone band, 300-3400 Hz,
+	# sent on to the speech bus so the voice meter still hears it.
+	AudioServer.add_bus()
+	var phone_bus := AudioServer.bus_count - 1
+	_phone_bus_name = "NaretPhone_" + str(get_instance_id())
+	AudioServer.set_bus_name(phone_bus, _phone_bus_name)
+	var high_pass := AudioEffectHighPassFilter.new()
+	high_pass.cutoff_hz = 300.0
+	var low_pass := AudioEffectLowPassFilter.new()
+	low_pass.cutoff_hz = 3400.0
+	AudioServer.add_bus_effect(phone_bus, high_pass)
+	AudioServer.add_bus_effect(phone_bus, low_pass)
+	AudioServer.set_bus_send(phone_bus, _speech_bus_name)
 	for index in 2:
 		var player := AudioStreamPlayer.new()
 		player.name = "SpeechBuffer" + str(index)
@@ -96,10 +109,20 @@ func _ready() -> void:
 	_load_offline_clips()
 	var coach_manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/coaching/manifest.json")) if FileAccess.file_exists("res://assets/audio/coaching/manifest.json") else {}
 	if coach_manifest is Dictionary:
+		var instructor_by_file := {}
+		var dispatcher_by_file := {}
 		for clip: Dictionary in coach_manifest.get("clips", []):
-			# Dispatcher and ambulance crew clips (issue #1) carry their speaker.
-			var coach_key: = str(clip.language) + ":instructor:" + str(clip.text)
+			# Dispatcher clips (recorded for Szenario 1, 26-27 Nov 2026) carry their speaker.
+			var clip_speaker := str(clip.get("speaker", "instructor"))
+			var coach_key := str(clip.language) + ":" + clip_speaker + ":" + str(clip.text)
 			_coach_clips[coach_key] = load(str(clip.path))
+			var file := str(clip.language) + "/" + str(clip.path).get_file().get_basename()
+			if clip_speaker == "dispatcher": dispatcher_by_file[file.replace("/dispatcher_", "/")] = str(clip.text)
+			elif clip_speaker == "instructor": instructor_by_file[file] = str(clip.text)
+		# The dispatcher's own wording of an instructor line: the clip of the same step.
+		for file in instructor_by_file:
+			if dispatcher_by_file.has(file):
+				_dispatcher_texts[file.get_slice("/", 0) + ":" + instructor_by_file[file]] = dispatcher_by_file[file]
 	# Exact one/two-breath and multilingual confirmation clips must work even
 	# when the reply TTS endpoint is unavailable.
 	var confirmation_path := "res://assets/audio/confirmation/manifest.json"
@@ -456,6 +479,19 @@ func _handle_transcription(result: Dictionary) -> void:
 		_: status_changed.emit("asr_offline_use_text")
 
 
+## While set ("dispatcher"), the instructor's lines are spoken in this voice: from the
+## connected 112 call on, the dispatcher guides (4 Dec 2026). The lines keep their place
+## in the instructor's queue; only the voice, the wording and the phone sound change.
+var instructor_voice := ""
+var _phone_bus_name := ""
+## "lang:instructor text" -> the dispatcher's wording of the same step.
+var _dispatcher_texts: Dictionary = {}
+
+## The words the dispatcher says for an instructor line (the same text when there is no
+## recorded dispatcher version).
+func dispatcher_text(text: String, lang: String) -> String:
+	return str(_dispatcher_texts.get(lang + ":" + text, text))
+
 func speak(text: String, lang: String = "pl", clip_key: String = "calm", speaker: String = "bystander") -> void :
 	## keep: an instructor line that a newer instruction must not replace (feedback such as
 	## "Richtig. Erst Sicherheit prüfen", which comes right before the next step's line).
@@ -465,8 +501,17 @@ func speak(text: String, lang: String = "pl", clip_key: String = "calm", speaker
 	if speaker == "anna": speaker = "bystander"
 	if _pending.size() >= 6:
 		_pending.pop_front()
+	# "instructor_request": the instructor asks for equipment in his own voice while the
+	# dispatcher guides. It is queued like a person's line, so it neither replaces nor is
+	# replaced by a waiting instruction.
+	var voice := speaker
+	if speaker == "instructor_request": voice = "instructor"
+	elif speaker == "instructor" and not instructor_voice.is_empty(): voice = instructor_voice
 	var item := {"text": text.left(1000), "language": target_language, "clip_key": clip_key, "speaker": speaker,
-		"queued_ms": Time.get_ticks_msec()}
+		"voice": voice, "queued_ms": Time.get_ticks_msec()}
+	if voice == "dispatcher":
+		item["instructor_text"] = item["text"]
+		item["text"] = dispatcher_text(item["text"], target_language)
 	if speaker == "instructor":
 		_instruction_revision += 1
 		item["instruction_revision"] = _instruction_revision
@@ -524,10 +569,16 @@ func _prepare_next() -> void:
 		var requested_clip: String = item["language"] + "/" + item["clip_key"]
 		var scripted: bool = item["text"].is_empty() or _clip_texts.get(requested_clip, "") == item["text"]
 		var spoken_text := str(item["text"]) if not str(item["text"]).is_empty() else str(_clip_texts.get(requested_clip, ""))
-		var cache_key := str(item["language"]) + ":" + str(item.get("speaker", "bystander")) + ":" + spoken_text
+		var voice := str(item.get("voice", item.get("speaker", "bystander")))
+		var cache_key := str(item["language"]) + ":" + voice + ":" + spoken_text
 		stream = _coach_clips.get(cache_key, _voice_cache.get(cache_key))
+		if stream == null and item.has("instructor_text"):
+			# No dispatcher recording of this line: the instructor's, over the phone, at once
+			# (a cloud voice would come seconds late, in the middle of the compressions).
+			stream = _coach_clips.get(str(item["language"]) + ":instructor:" + str(item["instructor_text"]))
+			if stream != null: item["text"] = item["instructor_text"]
 		if stream == null and (not scripted or not _api.local_ai_url.is_empty()) and not spoken_text.is_empty() and _api.is_available(_api.tts_model):
-			var result: Dictionary = await _api.synthesize(spoken_text, item["language"], item.get("speaker", "bystander"))
+			var result: Dictionary = await _api.synthesize(spoken_text, item["language"], voice)
 			if result.get("ok", false):
 				stream = NaretUniAPIClient.decode_audio(result["body"])
 				# The AED is a machine and sounds like one (13 Nov 2026).
@@ -577,15 +628,17 @@ func _play_next() -> void:
 		item = _ready_audio.pop_front()
 	_player_index = 1 - _player_index
 	var player := _players[_player_index]
+	var voice := str(item.get("voice", item.get("speaker", "bystander")))
+	player.bus = _phone_bus_name if voice == "dispatcher" and not _phone_bus_name.is_empty() else _speech_bus_name
 	player.stream = item["stream"]
 	player.play()
 	print("NARET_T event=playback_start ms=%d speaker=%s text=%s" % [Time.get_ticks_msec(), str(item.get("speaker", "")), str(item["text"]).left(40)])
 	current_text = str(item["text"])
-	print("NARET_VOICE_START speaker=", item.get("speaker", "bystander"), " source=", item["source"])
+	print("NARET_VOICE_START speaker=", item.get("speaker", "bystander"), " voice=", voice, " source=", item["source"])
 	if not _playing:
 		_playing = true
 		playback_changed.emit(true)
-	utterance_started.emit(item["text"], item["language"], item["source"], item.get("speaker", "bystander"))
+	utterance_started.emit(item["text"], item["language"], item["source"], voice)
 
 
 func _on_playback_finished() -> void:

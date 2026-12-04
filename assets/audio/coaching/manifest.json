@@ -306,19 +306,487 @@
       "path": "res://assets/audio/coaching/pl/coach_scene_unsafe_again.wav"
     },
     {
-      "text": "Marek, bitte holen Sie den Defibrillator.",
+      "text": "Marek, bitte holen Sie den Defibrillator und die Beatmungsmaske.",
       "language": "de",
       "path": "res://assets/audio/coaching/de/coach_send_marek_aed.wav"
     },
     {
-      "text": "Marku, proszę, przynieś defibrylator.",
+      "text": "Marku, proszę, przynieś defibrylator i maskę do sztucznego oddychania.",
       "language": "pl",
       "path": "res://assets/audio/coaching/pl/coach_send_marek_aed.wav"
     },
     {
-      "text": "Marek, please bring the defibrillator.",
+      "text": "Marek, please bring the defibrillator and the breathing mask.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/coach_send_marek_aed.wav"
+    },
+    {
+      "text": "Notruf 112. Was ist passiert und wo?",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_answer.wav"
+    },
+    {
+      "text": "Numer alarmowy 112. Co się stało i gdzie?",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_answer.wav"
+    },
+    {
+      "text": "Emergency 112. What has happened, and where?",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_answer.wav"
+    },
+    {
+      "text": "Drück jetzt weiter. Die nächsten 30 Kompressionen.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_resume_compressions.wav"
+    },
+    {
+      "text": "Teraz uciskaj dalej. Kolejne 30 uciśnięć.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_resume_compressions.wav"
+    },
+    {
+      "text": "Keep pushing now. The next 30 compressions.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_resume_compressions.wav"
+    },
+    {
+      "text": "Beginn jetzt mit der Herzdruckmassage: Handballen in die Mitte der Brust, fest und schnell drücken, etwa zweimal pro Sekunde, 5 bis 6 Zentimeter tief.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_compressions.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Zacznij teraz uciskanie klatki piersiowej: nasada dłoni na środku klatki, uciskaj mocno i szybko, mniej więcej dwa razy na sekundę, na głębokość 5 do 6 centymetrów.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_compressions.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Start chest compressions now: the heel of your hand in the middle of the chest, push hard and fast, about twice a second, 5 to 6 centimetres deep.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_compressions.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Beginn jetzt mit der Herzdruckmassage und hör nicht auf: Handballen in die Mitte der Brust, fest und schnell drücken, etwa zweimal pro Sekunde, 5 bis 6 Zentimeter tief.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_compression_only.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Zacznij teraz uciskanie klatki piersiowej i nie przerywaj: nasada dłoni na środku klatki, uciskaj mocno i szybko, mniej więcej dwa razy na sekundę, na głębokość 5 do 6 centymetrów.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_compression_only.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Start chest compressions now and do not stop: the heel of your hand in the middle of the chest, push hard and fast, about twice a second, 5 to 6 centimetres deep.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_compression_only.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Jetzt zweimal beatmen, dann sofort weiterdrücken.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_breaths.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Teraz wykonaj dwa oddechy, potem od razu uciskaj dalej.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_breaths.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Now give two breaths, then keep pushing straight away.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_breaths.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Unterbrich die Herzdruckmassage nicht länger als 10 Sekunden.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_pause_too_long.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Nie przerywaj uciskania na dłużej niż 10 sekund.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_pause_too_long.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Do not interrupt the compressions for longer than 10 seconds.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_pause_too_long.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Bleib bei der Person. Ich bleibe dran und helfe dir.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_speaker.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Zostań przy tej osobie. Jestem na linii i pomogę ci.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_speaker.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Stay with the person. I will stay on the line and help you.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_speaker.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Überstreck zuerst den Kopf: eine Hand an die Stirn, mit der anderen das Kinn anheben.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_tilt_head.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Najpierw odchyl głowę: jedna ręka na czole, drugą unieś brodę.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_tilt_head.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "First tilt the head back: one hand on the forehead, lift the chin with the other.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_tilt_head.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Geh mit dem Ohr näher an den Mund und schau dabei auf den Brustkorb.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_closer_to_mouth.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Przyłóż ucho bliżej ust i patrz przy tym na klatkę piersiową.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_closer_to_mouth.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Bring your ear closer to the mouth and look at the chest while you do.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_closer_to_mouth.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Bleib bitte bei der Person.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_stay_with_person.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Zostań przy tej osobie.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_stay_with_person.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Stay with the person.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_stay_with_person.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Ich habe dich nicht verstanden. Was ist passiert, und wo bist du?",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_again.wav"
+    },
+    {
+      "text": "Nie zrozumiałam. Co się stało i gdzie jesteś?",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_again.wav"
+    },
+    {
+      "text": "I did not catch that. What has happened, and where are you?",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_again.wav"
+    },
+    {
+      "text": "Prüf die Atmung: Kopf nach hinten, Kinn hoch, Ohr an den Mund. Atmet die Person normal oder nicht?",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_breathing.wav"
+    },
+    {
+      "text": "Sprawdź oddech: głowa do tyłu, broda w górę, ucho przy ustach. Czy ta osoba oddycha normalnie, czy nie?",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_breathing.wav"
+    },
+    {
+      "text": "Check the breathing: head back, chin up, ear to the mouth. Is the person breathing normally or not?",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_breathing.wav"
+    },
+    {
+      "text": "Wo genau bist du?",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_where.wav"
+    },
+    {
+      "text": "Gdzie dokładnie jesteś?",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_where.wav"
+    },
+    {
+      "text": "Where exactly are you?",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_where.wav"
+    },
+    {
+      "text": "Ich habe das nicht verstanden.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_speech_not_understood.wav"
+    },
+    {
+      "text": "Nie zrozumiałem.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_speech_not_understood.wav"
+    },
+    {
+      "text": "I did not catch that.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_speech_not_understood.wav"
+    },
+    {
+      "text": "Keine Meldung bestätigt. Bitte sagen Sie, was Sie geprüft und festgestellt haben.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_repeat.wav"
+    },
+    {
+      "text": "Nie potwierdzono zgłoszenia. Powiedz, co sprawdzono i jaki był wynik.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_repeat.wav"
+    },
+    {
+      "text": "No report confirmed. Please state the completed check and finding.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_repeat.wav"
+    },
+    {
+      "text": "Nimm die Beatmungsmaske und setz sie auf Mund und Nase.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_bvm_place_mask.wav"
+    },
+    {
+      "text": "Weź maskę do oddychania i załóż ją na usta i nos.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_bvm_place_mask.wav"
+    },
+    {
+      "text": "Take the breathing mask and place it over his mouth and nose.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_bvm_place_mask.wav"
+    },
+    {
+      "text": "Halte die Maske mit einer Hand dicht und drück den Beutel mit der anderen langsam zusammen.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_bvm_squeeze.wav"
+    },
+    {
+      "text": "Jedną ręką trzymaj maskę szczelnie, drugą powoli ściskaj worek.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_bvm_squeeze.wav"
+    },
+    {
+      "text": "Hold the mask sealed with one hand and squeeze the bag slowly with the other.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_bvm_squeeze.wav"
+    },
+    {
+      "text": "Denk daran, zuerst die Atemwege freizumachen: eine Hand an die Stirn, Kopf nach hinten, mit der anderen Hand das Kinn anheben.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_open_airway_hint.wav"
+    },
+    {
+      "text": "Pamiętaj, aby najpierw udrożnić drogi oddechowe: jedna ręka na czole, głowa do tyłu, drugą ręką unieś brodę.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_open_airway_hint.wav"
+    },
+    {
+      "text": "Remember to open the airway first: one hand on the forehead, tilt the head back, lift the chin with the other hand.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_open_airway_hint.wav"
+    },
+    {
+      "text": "Ich habe nicht gesehen, dass du beatmet hast. Nimm den Beutel, leg die Maske über Mund und Nase, halte sie dicht und drück den Beutel langsam, eine Sekunde pro Beatmung.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_error_breaths_not_seen.wav"
+    },
+    {
+      "text": "Nie widziałem, żebyś podał oddechy. Weź worek, załóż maskę na usta i nos, trzymaj ją szczelnie i ściskaj worek powoli, jedna sekunda na oddech.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_error_breaths_not_seen.wav"
+    },
+    {
+      "text": "I did not see you give the breaths. Take the bag, place the mask over his mouth and nose, hold it sealed, and squeeze the bag slowly, one second per breath.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_error_breaths_not_seen.wav"
+    },
+    {
+      "text": "Ich habe nicht gesehen, dass du die Atmung geprüft hast. Kopf überstrecken, Kinn anheben, Ohr an den Mund und Blick auf den Brustkorb, dann sag es mir.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_error_breathing_not_seen.wav"
+    },
+    {
+      "text": "Nie widziałem, żebyś sprawdził oddech. Odchyl głowę, unieś podbródek, przyłóż ucho do ust i patrz na klatkę piersiową, potem mi powiedz.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_error_breathing_not_seen.wav"
+    },
+    {
+      "text": "I did not see you check his breathing. Tilt the head back, lift the chin, put your ear to his mouth and look at his chest, then tell me.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_error_breathing_not_seen.wav"
+    },
+    {
+      "text": "Der AED ist da. Schalte ihn jetzt ein: Berühre den grünen Einschaltknopf.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_aed_arrived.wav"
+    },
+    {
+      "text": "AED jest na miejscu. Włącz go teraz: dotknij zielonego przycisku zasilania.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_aed_arrived.wav"
+    },
+    {
+      "text": "The AED is here. Switch it on now: touch its green power button.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_aed_arrived.wav"
+    },
+    {
+      "text": "Berühre eine Elektrode und führe sie zum goldenen Umriss auf der Brust. Dann die zweite Elektrode.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_aed_pads_how.wav"
+    },
+    {
+      "text": "Dotknij elektrody i przenieś ją na złoty kontur na klatce piersiowej. Potem druga elektroda.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_aed_pads_how.wav"
+    },
+    {
+      "text": "Touch a pad and bring it to the golden outline on his chest. Then the second pad.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_aed_pads_how.wav"
+    },
+    {
+      "text": "Jetzt die zweite Elektrode: linke Seite, unter der Achsel.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_aed_pad_padleft.wav"
+    },
+    {
+      "text": "Teraz druga elektroda: lewy bok, pod pachą.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_aed_pad_padleft.wav"
+    },
+    {
+      "text": "Now the second pad: his left side, below the armpit.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_aed_pad_padleft.wav"
+    },
+    {
+      "text": "Jetzt die zweite Elektrode: rechte Brustseite, unter dem Schlüsselbein.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_aed_pad_padright.wav"
+    },
+    {
+      "text": "Teraz druga elektroda: prawa strona klatki piersiowej, pod obojczykiem.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_aed_pad_padright.wav"
+    },
+    {
+      "text": "Now the second pad: right side of his chest, below the collarbone.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_aed_pad_padright.wav"
+    },
+    {
+      "text": "Noch nicht auf dem Umriss. Versuch es noch einmal.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_aed_pad_missed_padleft.wav"
+    },
+    {
+      "text": "Jeszcze nie na konturze. Spróbuj jeszcze raz.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_aed_pad_missed_padleft.wav"
+    },
+    {
+      "text": "Not on the outline yet. Try again.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_aed_pad_missed_padleft.wav"
+    },
+    {
+      "text": "Hände weg von der Person, solange der AED analysiert. Drück die blinkende Schocktaste, wenn er dazu auffordert.",
+      "language": "de",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/de/dispatcher_aed_clear.wav"
+    },
+    {
+      "text": "Ręce precz od osoby, gdy AED analizuje. Naciśnij migający przycisk wyładowania, gdy AED o to poprosi.",
+      "language": "pl",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/pl/dispatcher_aed_clear.wav"
+    },
+    {
+      "text": "Hands off the person while the AED analyses. Press the flashing shock button when it tells you to.",
+      "language": "en",
+      "speaker": "dispatcher",
+      "path": "res://assets/audio/coaching/en/dispatcher_aed_clear.wav"
     }
   ]
 }

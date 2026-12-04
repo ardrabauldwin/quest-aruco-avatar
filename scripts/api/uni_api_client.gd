@@ -241,7 +241,8 @@ const CLOUD_ENGLISH_MODEL_LISTED := "kokoro:82m"
 ## the defibrillator" was heard as the instructor saying it. bm_george checked against
 ## the service the same day. The AED speaks with a woman's voice (af_bella, checked too),
 ## so it is told apart from the instructor at once.
-const CLOUD_ENGLISH_VOICES := {"instructor": "am_adam", "bystander": "af_sky", "marek": "bm_george", "aed": "af_bella"}
+const CLOUD_ENGLISH_VOICES := {"instructor": "am_adam", "bystander": "af_sky", "marek": "bm_george", "aed": "af_bella",
+	"dispatcher": "af_sarah"}
 
 static func cloud_speech_payload(text: String, language: String, speaker: String, model: String, voice: String) -> Dictionary:
 	## English keeps one voice per person, matching the saved clips. A configured voice wins.

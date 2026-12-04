@@ -80,7 +80,8 @@
       "coach.scene_unsafe": "I think the scene is safe. Please check again.",
       "coach.bvm_put_back": "Put the bag and mask back on the stool.",
       "coach.scene_unsafe_again": "I have checked too: no traffic, fire, electricity, gas or water here. The scene is safe.",
-      "coach.send_marek_aed": "Marek, please bring the defibrillator."
+      "coach.send_marek_aed": "Marek, please bring the defibrillator and the breathing mask.",
+      "dispatcher.on_line": "Stay with the person. I will stay on the line and help you."
     },
     "de": {
       "state.idle": "Bereit",
@@ -156,7 +157,8 @@
       "coach.scene_unsafe": "Ich glaube, die Umgebung ist sicher. Bitte prüfen Sie noch einmal.",
       "coach.bvm_put_back": "Legen Sie Beutel und Maske zurück auf den Hocker.",
       "coach.scene_unsafe_again": "Ich habe auch nachgesehen: kein Verkehr, kein Feuer, kein Strom, kein Gas, kein Wasser. Die Umgebung ist sicher.",
-      "coach.send_marek_aed": "Marek, bitte holen Sie den Defibrillator."
+      "coach.send_marek_aed": "Marek, bitte holen Sie den Defibrillator und die Beatmungsmaske.",
+      "dispatcher.on_line": "Bleib bei der Person. Ich bleibe dran und helfe dir."
     },
     "pl": {
       "state.idle": "Gotowość",
@@ -232,7 +234,8 @@
       "coach.scene_unsafe": "Myślę, że miejsce jest bezpieczne. Sprawdź jeszcze raz.",
       "coach.bvm_put_back": "Odłóż worek z maską z powrotem na stołek.",
       "coach.scene_unsafe_again": "Też sprawdziłem: nie ma tu ruchu ulicznego, ognia, prądu, gazu ani wody. Miejsce jest bezpieczne.",
-      "coach.send_marek_aed": "Marku, proszę, przynieś defibrylator."
+      "coach.send_marek_aed": "Marku, proszę, przynieś defibrylator i maskę do sztucznego oddychania.",
+      "dispatcher.on_line": "Zostań przy tej osobie. Jestem na linii i pomogę ci."
     }
   },
   "ui_en": {

@@ -81,6 +81,11 @@ var _pending_sequence: Array[String] = []
 var _smoke_mode := false
 ## 4 Dec 2026: "the scene is safe" counts only after the head turned left and right.
 var head_scan := NaretHeadScan.new()
+## 4 Dec 2026: once Anna's 112 call connects, the dispatcher guides; the instructor only
+## asks for equipment. 0 no call, 1 ringing, 2 connected.
+var _call_state := 0
+## The phone rings this long before the dispatcher answers (two rings of the ringback).
+const CALL_CONNECT_S := 4.0
 var _safe_report_waiting := false
 var _look_around_said_ms := -100000
 
@@ -220,6 +225,7 @@ func _ready() -> void:
 		$Bystanders/Marek.speaking = speaker == "marek"
 		_record_speech_status("voice_started_" + speaker)
 		if speaker in ["bystander", "anna"]: _show_reply(text, source)
+		elif speaker == "dispatcher": _toast("112: " + text)
 		else: _toast(text))
 	audio_manager.playback_changed.connect(func(active: bool):
 		if interaction: interaction.set_audio_busy(active or audio_manager.recording)
@@ -1434,17 +1440,13 @@ func _send_marek_for_aed() -> void:
 		if scenario.state != NaretScenario.State.CPR: return
 		if scenario.cycles == 0 and scenario.cycle_compressions < MAREK_SEND_AFTER: return
 		if audio_manager.recording: return
-		if audio_manager.is_speaking():
-			# The trainee is already pressing: the rest of the instructor's own compressions
-			# instruction is not needed, and is cut for the line to Marek. Anything else
-			# being said (Anna, Marek, another instruction) is let finish.
-			var pressing_prompt := NaretTrainingCoach.current_instruction(scenario, _language)
-			if audio_manager.current_text != pressing_prompt or audio_manager._pending.size() > 0: return
-			audio_manager.stop_speech()
-			print("NARET_COACH compressions_prompt_cut_for_marek")
+		# 4 Dec 2026: the dispatcher is talking to the trainee now; the instructor's
+		# request waits until the line is free instead of cutting the dispatcher off.
+		if audio_manager.is_speaking(): return
+		# The instructor asks for both: the defibrillator and the bag-valve-mask.
 		var line := NaretLanguage.text("coach.send_marek_aed", _language)
 		_toast(line)
-		audio_manager.speak(line, _language, "", "instructor")
+		audio_manager.speak(line, _language, "", "instructor_request")
 		print("NARET_COACH send_marek_aed")
 		_marek_send_state = 1
 		_marek_send_ms = Time.get_ticks_msec()
@@ -1469,6 +1471,8 @@ func _process(delta: float) -> void:
 	if scenario:
 		_watchdog_step = NaretTrainingCoach.step(scenario)
 		_update_head_scan()
+		if audio_manager:
+			audio_manager.instructor_voice = "dispatcher" if _dispatcher_guides() else ""
 	# Stall detector (2026-11-03): two Java out-of-memory crashes came from camera frames
 	# piling up while this thread was stalled for ~30 s. Log every long frame with the
 	# current step, so the next trace shows what the app was doing when it froze.
@@ -1601,6 +1605,8 @@ func _clear_training_session() -> void:
 	llm.cancel_pending()
 	head_scan.reset()
 	_safe_report_waiting = false
+	_call_state = 0
+	if audio_manager: audio_manager.instructor_voice = ""
 	audio_manager.reset_training()
 	_last_coach_step = ""
 	_unclassified_spoken_step = ""
@@ -1849,6 +1855,21 @@ func _play_phone_ring() -> void:
 
 const NaretTrainingCoach = preload("res://scripts/ai/training_coach.gd")
 
+## From the connected call until the end of the exercise (not in the results).
+func _dispatcher_guides() -> bool:
+	return _call_state == 2 and scenario != null and scenario.state not in [NaretScenario.State.IDLE, NaretScenario.State.RECOVERY]
+
+func _connect_dispatcher() -> void:
+	if _call_state != 1 or scenario == null or not scenario.emergency_called: return
+	_call_state = 2
+	if _phone_ring and _phone_ring.playing: _phone_ring.stop()
+	print("NARET_DISPATCHER connected step=", NaretTrainingCoach.step(scenario))
+	audio_manager.instructor_voice = "dispatcher"
+	if not _smoke_mode:
+		audio_manager.speak(NaretLanguage.text("dispatcher.on_line", _language), _language, "", "dispatcher")
+	_last_coach_step = "" # the dispatcher gives the current step, whatever it is by now
+	_announce_coach_step()
+
 func _continue_sequence() -> void:
 	while not _pending_sequence.is_empty():
 		var next_action: String = _pending_sequence.pop_front()
@@ -1871,6 +1892,10 @@ func _on_event(event: Dictionary) -> void:
 		# speaking. Tied to the event, not to the spoken text, so the baked fallback clip
 		# (different wording) rings too.
 		get_tree().create_timer(1.5).timeout.connect(_play_phone_ring)
+		# The dispatcher answers after two rings and from then on guides the trainee. The
+		# next step's instruction waits for the call (see _announce_coach_step).
+		_call_state = 1
+		get_tree().create_timer(1.5 + CALL_CONNECT_S).timeout.connect(_connect_dispatcher)
 	if event.get("accepted", false) and event.get("action", "") in ["shock", "resume_cpr"]:
 		_last_coach_step = "" # Always announce the fresh set after either AED outcome.
 		_last_compression_ms = 0 # Do not turn the AED pause into a CPR rate interval.
@@ -2262,6 +2287,7 @@ func _on_conversation(text: String) -> void:
 func _queue_coach_question(text: String) -> void:
 	var context := NaretTrainingCoach.context(scenario, _language)
 	context["speaker"] = "instructor"
+	if _dispatcher_guides(): context["guide_role"] = "dispatcher"
 	llm.enqueue_transcript(text, context)
 
 ## The device's own "attach the pads" takes about this long.
@@ -2282,6 +2308,8 @@ func _announce_coach_step() -> void:
 		_unclassified_spoken_step = ""
 		return
 	if key == _last_coach_step: return
+	# The call is ringing: the dispatcher gives this step once it connects.
+	if _call_state == 1: return
 	# The AED's own voice first (14 Nov 2026: "resume compressions" was spoken over
 	# "shock advised" and "shock delivered"). Its lines are recorded clips on the
 	# device's own speaker, so they are not in the instructor's queue; he waits here.

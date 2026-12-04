@@ -901,146 +901,6 @@
       "generator": "cloud tts-1 af_bella + robot effect"
     },
     {
-      "key": "aed_pads",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Kleben Sie die Elektroden auf die nackte Brust des Patienten.",
-      "file": "tts_de/aed_pads.wav",
-      "duration_s": 3.456,
-      "sha256": "576fdfb1c4219a46fdadc4af6e2a791fd7687c77ec44752ea5aefdc79f606cc4",
-      "generator": "piper de_DE-kerstin-low + robot effect"
-    },
-    {
-      "key": "aed_analyse",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Patienten nicht berühren. Herzrhythmus wird analysiert.",
-      "file": "tts_de/aed_analyse.wav",
-      "duration_s": 3.216,
-      "sha256": "069771b7b80be62ad7ecc53b81a5ac8de21f75c508333e2fd28315e19cd5824b",
-      "generator": "piper de_DE-kerstin-low + robot effect"
-    },
-    {
-      "key": "aed_shock_advised",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Schock empfohlen. Zurücktreten, niemand berührt den Patienten. Drücken Sie jetzt die blinkende orange Taste.",
-      "file": "tts_de/aed_shock_advised.wav",
-      "duration_s": 6.864,
-      "sha256": "d85a6d93c2ae4ae2bec358f441c053b19c33479aed16d0129dbc10d5ecd24546",
-      "generator": "piper de_DE-kerstin-low + robot effect"
-    },
-    {
-      "key": "aed_shocked",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Schock wurde abgegeben.",
-      "file": "tts_de/aed_shocked.wav",
-      "duration_s": 1.648,
-      "sha256": "85e06115bcec45d99653050308ed2611604a05e3262aebd9c2f3c4ee049d70d2",
-      "generator": "piper de_DE-kerstin-low + robot effect"
-    },
-    {
-      "key": "aed_no_shock",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Kein Schock empfohlen.",
-      "file": "tts_de/aed_no_shock.wav",
-      "duration_s": 1.376,
-      "sha256": "7af43e92dfaf3e31e204e8714497038ea7422eda023e784d9b56acfba586a2b6",
-      "generator": "piper de_DE-kerstin-low + robot effect"
-    },
-    {
-      "key": "aed_stop_cpr",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Herzdruckmassage unterbrechen. Patienten nicht berühren.",
-      "file": "tts_de/aed_stop_cpr.wav",
-      "duration_s": 3.632,
-      "sha256": "936672cdce73ebfa3f2887fa39095802b57d92663784431960a734881f90acf8",
-      "generator": "piper de_DE-kerstin-low + robot effect"
-    },
-    {
-      "key": "aed_press_shock",
-      "language": "de",
-      "speaker": "aed",
-      "text": "Drücken Sie jetzt die blinkende orange Taste.",
-      "file": "tts_de/aed_press_shock.wav",
-      "duration_s": 2.752,
-      "sha256": "da52c830226ebbe7ad5395870dcb0f298b30e943559381f8211c06662a3badb3",
-      "generator": "piper de_DE-kerstin-low + robot effect"
-    },
-    {
-      "key": "aed_pads",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Naklej elektrody na odsłoniętą klatkę piersiową pacjenta.",
-      "file": "tts_pl/aed_pads.wav",
-      "duration_s": 4.052,
-      "sha256": "04399475e73b3f1dc2bc76e74f87f2dfbd195236c7ce0971a75c8b0b7e4b100f",
-      "generator": "piper pl_PL-gosia-medium + robot effect"
-    },
-    {
-      "key": "aed_analyse",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Nie dotykaj pacjenta. Trwa analiza rytmu serca.",
-      "file": "tts_pl/aed_analyse.wav",
-      "duration_s": 3.413,
-      "sha256": "7882a4b86fe7b56d568dc834359bbe01126063c02063d1a9bdabdcbe9d69c866",
-      "generator": "piper pl_PL-gosia-medium + robot effect"
-    },
-    {
-      "key": "aed_shock_advised",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Zalecane wyładowanie. Odsuń się, nikt nie dotyka pacjenta. Naciśnij teraz migający pomarańczowy przycisk.",
-      "file": "tts_pl/aed_shock_advised.wav",
-      "duration_s": 7.372,
-      "sha256": "c9a308cd5179f9773e552b03bab7de2408aca7321538e58a8bd369afa53b00cb",
-      "generator": "piper pl_PL-gosia-medium + robot effect"
-    },
-    {
-      "key": "aed_shocked",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Wyładowanie wykonane.",
-      "file": "tts_pl/aed_shocked.wav",
-      "duration_s": 1.509,
-      "sha256": "90e25408a5c7730f702acd58595f0a100ed64d923d3f3d8052cbf2b51a3872e9",
-      "generator": "piper pl_PL-gosia-medium + robot effect"
-    },
-    {
-      "key": "aed_no_shock",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Wyładowanie niezalecane.",
-      "file": "tts_pl/aed_no_shock.wav",
-      "duration_s": 1.753,
-      "sha256": "fd274f3590a047ebd456d6f39fda554f9e08521760834a69ba76a7393723bd50",
-      "generator": "piper pl_PL-gosia-medium + robot effect"
-    },
-    {
-      "key": "aed_stop_cpr",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Przerwij uciskanie. Nie dotykaj pacjenta.",
-      "file": "tts_pl/aed_stop_cpr.wav",
-      "duration_s": 2.902,
-      "sha256": "70d4c4fb63836dd3196828a84c088eb1c81b988b15d5f57aac7d2428d4df20bf",
-      "generator": "piper pl_PL-gosia-medium + robot effect"
-    },
-    {
-      "key": "aed_press_shock",
-      "language": "pl",
-      "speaker": "aed",
-      "text": "Naciśnij teraz migający pomarańczowy przycisk.",
-      "file": "tts_pl/aed_press_shock.wav",
-      "duration_s": 2.972,
-      "sha256": "bc161e59f0779bab155a8fd06f594945e32a2fc6c6467e12c27fae4af833ce07",
-      "generator": "piper pl_PL-gosia-medium + robot effect"
-    },
-    {
       "key": "anna_breathing",
       "language": "en",
       "speaker": "anna",
@@ -1279,6 +1139,146 @@
       "duration_s": 2.24,
       "sha256": "fe1d247be10996cdd4ac183daa5e4ea438c48f4a2a5ec1fa64dcd4034a782f6f",
       "generator": "cloud tts-1 bm_george"
+    },
+    {
+      "key": "aed_pads",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Kleben Sie die Elektroden auf die nackte Brust des Patienten.",
+      "file": "tts_de/aed_pads.wav",
+      "duration_s": 3.424,
+      "sha256": "50ab30957801b75414cffcc805fee41e4616910a90f0ac50d1b76066119da38e",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_analyse",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Patienten nicht berühren. Herzrhythmus wird analysiert.",
+      "file": "tts_de/aed_analyse.wav",
+      "duration_s": 3.152,
+      "sha256": "38507fec8769079be4be55ebcf303d17b9d66cc32b84c682ef9a147cca40a28f",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_shock_advised",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Schock empfohlen. Zurücktreten, niemand berührt den Patienten. Drücken Sie jetzt die blinkende orange Taste.",
+      "file": "tts_de/aed_shock_advised.wav",
+      "duration_s": 6.912,
+      "sha256": "571eb6934834ebd702211e8f81e24a06ce313c97cb4101d0f1edd6024715802e",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_shocked",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Schock wurde abgegeben.",
+      "file": "tts_de/aed_shocked.wav",
+      "duration_s": 1.696,
+      "sha256": "4adeaa1cab053e9034897a6e0f8500025699dc8230cbdc913e46e020cddbf7ef",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_no_shock",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Kein Schock empfohlen.",
+      "file": "tts_de/aed_no_shock.wav",
+      "duration_s": 1.696,
+      "sha256": "88530d1a7c4603e13b6cb0eab70eb7aeadf75c9a3763baa0fa4f92c9848ba005",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_stop_cpr",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Herzdruckmassage unterbrechen. Patienten nicht berühren.",
+      "file": "tts_de/aed_stop_cpr.wav",
+      "duration_s": 3.6,
+      "sha256": "d4eeefd147c0c51a9c1a54306e8a9ba2fc60478f8b7dfaf9b147e29ac8572c8c",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_press_shock",
+      "language": "de",
+      "speaker": "aed",
+      "text": "Drücken Sie jetzt die blinkende orange Taste.",
+      "file": "tts_de/aed_press_shock.wav",
+      "duration_s": 2.688,
+      "sha256": "ed91b5a5aad44bcf5b35b9c3265df9adb65d69fa4e3a5003137ee270c9331305",
+      "generator": "piper de_DE-kerstin-low + robot effect"
+    },
+    {
+      "key": "aed_pads",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Naklej elektrody na odsłoniętą klatkę piersiową pacjenta.",
+      "file": "tts_pl/aed_pads.wav",
+      "duration_s": 3.994,
+      "sha256": "5570eaadd9022c399a94332891242e37db3011a43481af3f21c0c852da5cfe20",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_analyse",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Nie dotykaj pacjenta. Trwa analiza rytmu serca.",
+      "file": "tts_pl/aed_analyse.wav",
+      "duration_s": 3.448,
+      "sha256": "934bf298f7e3052ecdb871d05882d17360411c513a359fb197c4df23106bd1db",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_shock_advised",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Zalecane wyładowanie. Odsuń się, nikt nie dotyka pacjenta. Naciśnij teraz migający pomarańczowy przycisk.",
+      "file": "tts_pl/aed_shock_advised.wav",
+      "duration_s": 7.198,
+      "sha256": "8e16ab11bc77a6ac519a1c2c4db45709545071a67ba15882559b890be49af977",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_shocked",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Wyładowanie wykonane.",
+      "file": "tts_pl/aed_shocked.wav",
+      "duration_s": 1.533,
+      "sha256": "79ed5e48a106b030babe29a9e018d757c94dd8e68ce8a1c509106a23569526ce",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_no_shock",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Wyładowanie niezalecane.",
+      "file": "tts_pl/aed_no_shock.wav",
+      "duration_s": 1.753,
+      "sha256": "484ef41eb32b84b88d32d8dd6cd75db110754c64e645d86701923df0d4d621e9",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_stop_cpr",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Przerwij uciskanie. Nie dotykaj pacjenta.",
+      "file": "tts_pl/aed_stop_cpr.wav",
+      "duration_s": 2.891,
+      "sha256": "213ce80288993808ec722b3119dac6caa94ab976459882d75cf877016386f3aa",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
+    },
+    {
+      "key": "aed_press_shock",
+      "language": "pl",
+      "speaker": "aed",
+      "text": "Naciśnij teraz migający pomarańczowy przycisk.",
+      "file": "tts_pl/aed_press_shock.wav",
+      "duration_s": 2.984,
+      "sha256": "c7b2b39b06f02f06ef41ff84321240ec7580535921df637e7f79ca92e62bd4dc",
+      "generator": "piper pl_PL-gosia-medium + robot effect"
     }
   ]
 }

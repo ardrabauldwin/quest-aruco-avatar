@@ -266,11 +266,6 @@
       "path": "res://assets/audio/coaching/en/coach_bvm_hold_mask.wav"
     },
     {
-      "text": "I did not see you open his airway. Tilt his head back, lift his chin, then tell me.",
-      "language": "en",
-      "path": "res://assets/audio/coaching/en/error_breathing_not_seen.wav"
-    },
-    {
       "text": "I did not see you give the breaths. Take the bag, place the mask over his mouth and nose, hold it sealed, and squeeze the bag slowly, one second per breath.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/error_breaths_not_seen.wav"
@@ -1079,11 +1074,6 @@
       "path": "res://assets/audio/coaching/de/error_shoulders_not_seen.wav"
     },
     {
-      "text": "Ich habe nicht gesehen, dass Sie die Atemwege frei gemacht haben. Kopf überstrecken, Kinn anheben, dann sagen Sie es mir.",
-      "language": "de",
-      "path": "res://assets/audio/coaching/de/error_breathing_not_seen.wav"
-    },
-    {
       "text": "Ich habe nicht gesehen, dass Sie beatmet haben. Nehmen Sie den Beutel, legen Sie die Maske über Mund und Nase, halten Sie sie dicht und drücken Sie den Beutel langsam, eine Sekunde pro Atemspende.",
       "language": "de",
       "path": "res://assets/audio/coaching/de/error_breaths_not_seen.wav"
@@ -1177,11 +1167,6 @@
       "text": "Nie widziałem Twoich rąk na jego ramionach. Potrząśnij go za ramiona i zawołaj głośno, potem mi powiedz.",
       "language": "pl",
       "path": "res://assets/audio/coaching/pl/error_shoulders_not_seen.wav"
-    },
-    {
-      "text": "Nie widziałem udrożnienia dróg oddechowych. Odchyl jego głowę, unieś podbródek, a potem mi powiedz.",
-      "language": "pl",
-      "path": "res://assets/audio/coaching/pl/error_breathing_not_seen.wav"
     },
     {
       "text": "Nie widziałem, żebyś podał oddechy. Weź worek, załóż maskę na usta i nos, trzymaj ją szczelnie i ściskaj worek powoli, jedna sekunda na oddech.",
@@ -1319,6 +1304,21 @@
       "text": "Marek przynosi AED. Kontynuuj RKO i nie czekaj na niego.",
       "language": "pl",
       "path": "res://assets/audio/coaching/pl/aed_wait.wav"
+    },
+    {
+      "text": "You haven't opened the airway yet. Please tilt the head back, lift the chin, then check breathing and report what you find.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/error_breathing_not_seen.wav"
+    },
+    {
+      "text": "Sie haben die Atemwege noch nicht geöffnet. Bitte überstrecken Sie den Kopf, heben Sie das Kinn an, prüfen Sie dann die Atmung und sagen Sie mir, was Sie feststellen.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/error_breathing_not_seen.wav"
+    },
+    {
+      "text": "Drogi oddechowe nie są jeszcze udrożnione. Odchyl głowę do tyłu, unieś brodę, potem sprawdź oddech i powiedz mi, co stwierdzasz.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/error_breathing_not_seen.wav"
     }
   ]
 }

@@ -344,6 +344,10 @@ func _ready() -> void:
 		_toast("Head-tilt gesture detected — technique unverified"))
 	# Shoulders touched but no report within 10 s: ask the step's yes/no question.
 	interaction.shoulders_touched.connect(func(_shaken: bool):
+		# A report that waited for the hands counts as soon as they are there.
+		if not _held_response_report.is_empty():
+			_release_response_report()
+			return
 		get_tree().create_timer(10.0).timeout.connect(func():
 			if scenario and scenario.state == NaretScenario.State.CHECK_PATIENT and not scenario.responsiveness_checked \
 					and audio_manager and not audio_manager.is_speaking() and not audio_manager.recording:
@@ -1635,6 +1639,7 @@ func _save_alignment() -> void:
 func _clear_training_session() -> void:
 	llm.cancel_pending()
 	head_scan.reset()
+	_held_response_report = {}
 	_safe_report_waiting = false
 	_safety_prompt_due_ms = 0
 	_scene_safe_said = false
@@ -1800,6 +1805,16 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 		# Hand tracking is on: the report counts only with a palm at the shoulders (12 Nov 2026).
 		details = details.duplicate()
 		details["shoulders_seen"] = interaction.shoulder_check.evidence_recent()
+		# 4 Dec 2026 ("the instructor speaks too quickly ... wait for my answer"): "he does
+		# not respond" said while the hands are still on their way was refused at once, and
+		# the touch came 2 s later. The report now waits a short moment for the shoulders;
+		# only then does the instructor say he did not see them.
+		if not details["shoulders_seen"] and not details.has("held_for_shoulders"):
+			_held_response_report = details
+			_held_response_report["held_for_shoulders"] = true
+			print("NARET_SHOULDERS report held for the touch")
+			get_tree().create_timer(RESPONSE_HOLD_S).timeout.connect(_release_response_report)
+			return
 		print("NARET_SHOULDERS gate seen=", details["shoulders_seen"], " shaken=", interaction.shoulder_check.shaken())
 	if action == "ventilation" and str(details.get("source", "")) == "speech" and _bvm_gate_active():
 		# The breaths are proven by the bag: a counted squeeze already went in, so a sentence
@@ -1809,7 +1824,7 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 			print("NARET_BVM spoken breaths refused")
 			_toast(NaretLanguage.text("error.breaths_not_seen", _language))
 			if audio_manager and not _smoke_mode:
-				audio_manager.speak(NaretLanguage.text("error.breaths_not_seen", _language), _language, "", "instructor")
+				audio_manager.speak(NaretLanguage.text("error.breaths_not_seen", _language), _language, "", "instructor_request") # he sees the bag
 		return
 	if action == "check_breathing" and _face_gate_active():
 		# The headset was at the face for 3 s, or the report is refused (12 Nov 2026).
@@ -1857,8 +1872,24 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 		_toast(NaretLanguage.text(scenario.last_error, _language))
 		if scenario.last_error in ["error.shoulders_not_seen", "error.breathing_not_seen"] and audio_manager and not _smoke_mode:
 			# Spoken, not only shown: the trainee is looking at the patient, not at a panel.
+			# In the instructor's own voice, also during the call (4 Dec 2026): he is in the
+			# room and sees the hands; the dispatcher on the phone cannot.
 			_speech_confirmation.clear()
-			audio_manager.speak(NaretLanguage.text(scenario.last_error, _language), _language, "", "instructor")
+			audio_manager.speak(NaretLanguage.text(scenario.last_error, _language), _language, "", "instructor_request")
+
+## A responsiveness report made just before the hands reach the shoulders.
+const RESPONSE_HOLD_S := 3.0
+var _held_response_report := {}
+
+## The shoulders were touched while a report waited: it counts now. Called from the
+## shoulder signal, and at the end of the wait (then it is decided as it stands).
+func _release_response_report() -> void:
+	if _held_response_report.is_empty(): return
+	var details := _held_response_report
+	_held_response_report = {}
+	if scenario == null or scenario.state != NaretScenario.State.CHECK_PATIENT or scenario.responsiveness_checked: return
+	print("NARET_SHOULDERS held report decided seen=", interaction.shoulder_check.evidence_recent())
+	_on_action("check_responsiveness", details)
 
 ## The shoulder gate applies only where it can be satisfied: XR with tracked hands seen
 ## recently. Controllers or desktop keep the plain report, as before.

@@ -1394,6 +1394,69 @@
       "language": "pl",
       "path": "res://assets/audio/coaching/pl/dispatcher_breaths.wav",
       "speaker": "dispatcher"
+    },
+    {
+      "text": "Keep pushing. The ambulance is almost there. Do not stop until the paramedics take over.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_ems_coming.wav"
+    },
+    {
+      "text": "The paramedics are taking over now. You can stop and step back. Well done.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_ems_takeover.wav"
+    },
+    {
+      "text": "Let's look back at your training together. Your debrief is in front of you.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_debrief_intro.wav"
+    },
+    {
+      "text": "Keep pushing. The ambulance is almost there. Do not stop until the paramedics take over.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/dispatcher_coach_ems_coming.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Drücken Sie weiter. Der Rettungswagen ist gleich da. Hören Sie erst auf, wenn der Rettungsdienst übernimmt.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_ems_coming.wav"
+    },
+    {
+      "text": "Der Rettungsdienst übernimmt jetzt. Sie können aufhören und zurücktreten. Gut gemacht.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_ems_takeover.wav"
+    },
+    {
+      "text": "Schauen wir uns Ihr Training gemeinsam an. Ihre Auswertung sehen Sie vor sich.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_debrief_intro.wav"
+    },
+    {
+      "text": "Drück weiter. Der Rettungswagen ist gleich da. Hör erst auf, wenn der Rettungsdienst übernimmt.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/dispatcher_coach_ems_coming.wav",
+      "speaker": "dispatcher"
+    },
+    {
+      "text": "Uciskaj dalej. Karetka zaraz będzie. Nie przerywaj, dopóki ratownicy nie przejmą.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_ems_coming.wav"
+    },
+    {
+      "text": "Ratownicy przejmują teraz pomoc. Możesz przerwać i się odsunąć. Dobra robota.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_ems_takeover.wav"
+    },
+    {
+      "text": "Przyjrzyjmy się razem twojemu treningowi. Podsumowanie masz przed sobą.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_debrief_intro.wav"
+    },
+    {
+      "text": "Uciskaj dalej. Karetka zaraz będzie. Nie przerywaj, dopóki ratownicy nie przejmą.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/dispatcher_coach_ems_coming.wav",
+      "speaker": "dispatcher"
     }
   ]
 }

@@ -1499,6 +1499,7 @@ func _process(delta: float) -> void:
 		_update_breaths_gate()
 		_update_breath_feedback()
 		_update_aed_line()
+		_update_ambulance()
 		# An errand that ends without the delivery still leaves the mask on its place.
 		if bvm and bvm.is_carried() and director and not director.presenting: bvm.set_down_on_spot()
 	# Stall detector (2026-11-03): two Java out-of-memory crashes came from camera frames
@@ -1647,6 +1648,9 @@ func _clear_training_session() -> void:
 	_last_heard_report = ""
 	_aed_announced = false
 	_aed_line_waiting = false
+	_sets_of_30 = 0
+	_ambulance_phase = 0
+	if _siren: _siren.stop()
 	_breaths_held = false
 	_last_compression_ms = 0
 	if interaction: interaction.rearm_cpr_cycle()
@@ -1827,6 +1831,7 @@ func _on_action(action: String, details: Dictionary = {}) -> void:
 		# two breaths." comes ahead of the dispatcher's "resume compressions".
 		_last_breath_ms = Time.get_ticks_msec()
 		if scenario.cycle_ventilations == 1 and audio_manager and not _smoke_mode:
+			if _sets_of_30 >= AMBULANCE_AFTER_SETS and _ambulance_phase == 0: _ambulance_phase = 1
 			print("NARET_BVM two breaths given")
 			audio_manager.speak(NaretLanguage.text("coach.breaths_two_done", _language), _language, "", "instructor_request")
 	if action == "ventilation" and str(details.get("source", "")) == "speech" and _bvm_gate_active():
@@ -2045,6 +2050,52 @@ func _announce_aed_arrival() -> void:
 		return
 	_say_aed_line()
 
+## 4 Dec 2026 ("after the second group of compressions and breathing, let the ambulance
+## arrive and the debrief occur"). After the breaths of the AMBULANCE_AFTER_SETS-th set of
+## 30 the dispatcher says to keep pushing, a siren comes closer, Marek says "The ambulance
+## is here", the instructor says the paramedics take over, the scenario ends with the
+## handover and the debrief opens. The trainee keeps compressing until the takeover.
+const AMBULANCE_AFTER_SETS := 2
+const AMBULANCE_ARRIVE_S := 8.0
+var _sets_of_30 := 0
+var _ambulance_phase := 0 # 1 due, 2 coming, 3 here (lines playing), 4 handed over
+var _siren: AudioStreamPlayer
+
+func _start_ambulance() -> void:
+	_ambulance_phase = 2
+	print("NARET_EMS coming after sets=", _sets_of_30)
+	var line := NaretLanguage.text("coach.ems_coming", _language)
+	_toast(line)
+	audio_manager.speak(line, _language, "", "instructor")
+	if _siren == null and ResourceLoader.exists("res://assets/audio/sfx/siren.wav"):
+		_siren = AudioStreamPlayer.new()
+		_siren.stream = load("res://assets/audio/sfx/siren.wav")
+		_siren.volume_db = -14.0
+		add_child(_siren)
+	if _siren: _siren.play()
+	get_tree().create_timer(AMBULANCE_ARRIVE_S).timeout.connect(_ambulance_arrives)
+
+func _ambulance_arrives() -> void:
+	if _ambulance_phase != 2: return
+	_ambulance_phase = 3
+	print("NARET_EMS arrived")
+	if director: director._say("marek_ems", 0.0)
+	var line := NaretLanguage.text("coach.ems_takeover", _language)
+	_toast(line)
+	audio_manager.speak(line, _language, "", "instructor_request")
+
+func _update_ambulance() -> void:
+	if _ambulance_phase != 3 or audio_manager.is_speaking(): return
+	_ambulance_phase = 4
+	print("NARET_EMS handover")
+	scenario.submit_action("handover", {"source": "ambulance"})
+
+func _start_debrief() -> void:
+	if _siren: _siren.stop()
+	var line := NaretLanguage.text("coach.debrief_intro", _language)
+	audio_manager.speak(line, _language, "", "instructor_request")
+	_open_briefing()
+
 func _update_aed_line() -> void:
 	if not _aed_line_waiting: return
 	var step := NaretTrainingCoach.step(scenario)
@@ -2183,6 +2234,8 @@ func _on_state_changed(state: int) -> void:
 		mannequin.zone.visible = false # no compressions any more
 		$Bystanders/Anna.set_emotion("grateful")
 		_export_session.call_deferred()
+		if scenario.outcome == "simulated_handover" and _ambulance_phase == 4 and not _smoke_mode:
+			_start_debrief.call_deferred()
 
 func bystander_language() -> String:
 	## Own-language mode keeps everyone in the trainee's language; the neighbour
@@ -2591,6 +2644,14 @@ func _announce_coach_step() -> void:
 				_coach_waits_for_aed = false
 				_announce_coach_step())
 		return
+	# The ambulance (4 Dec 2026): its own line replaces "resume compressions"; once it is
+	# coming, no step line any more until the handover.
+	if _ambulance_phase >= 2: return
+	if _ambulance_phase == 1 and key == "compressions":
+		_last_coach_step = key
+		_unclassified_spoken_step = ""
+		_start_ambulance()
+		return
 	# 4 Dec 2026 ("keep each announcement tied to its event"): the CPR prompts are no
 	# longer held back while the AED is there; the queue says them one after the other.
 	# Except the breaths (4 Dec 2026, headset: "give breaths" played while the pads were
@@ -2606,6 +2667,7 @@ func _announce_coach_step() -> void:
 	# completed.", then the breaths. One after the other: the queue keeps a person's line
 	# ahead of the step instruction and never plays two at once.
 	if key == "breaths":
+		_sets_of_30 += 1
 		audio_manager.speak(NaretLanguage.text("coach.thirty_done", _language), _language, "", "instructor_request")
 		if _aed_line_waiting: _say_aed_line()
 		if _aed_before_breaths():

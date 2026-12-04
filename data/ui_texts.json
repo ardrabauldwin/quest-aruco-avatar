@@ -99,7 +99,10 @@
       "coach.look_right_first": "I didn't see you look to the right. Please look right, then report whether the scene is safe.",
       "coach.breaths_two_done": "You have given two breaths.",
       "coach.breaths_one_more": "You have given one breath. Give one more.",
-      "coach.breaths_none": "You haven't given any breaths yet. Squeeze the bag to give two breaths."
+      "coach.breaths_none": "You haven't given any breaths yet. Squeeze the bag to give two breaths.",
+      "coach.ems_coming": "Keep pushing. The ambulance is almost there. Do not stop until the paramedics take over.",
+      "coach.ems_takeover": "The paramedics are taking over now. You can stop and step back. Well done.",
+      "coach.debrief_intro": "Let's look back at your training together. Your debrief is in front of you."
     },
     "de": {
       "state.idle": "Bereit",
@@ -194,7 +197,10 @@
       "coach.look_right_first": "Ich habe nicht gesehen, dass Sie nach rechts geschaut haben. Bitte schauen Sie nach rechts und sagen Sie dann, ob die Umgebung sicher ist.",
       "coach.breaths_two_done": "Sie haben zwei Beatmungen gegeben.",
       "coach.breaths_one_more": "Sie haben eine Beatmung gegeben. Geben Sie noch eine.",
-      "coach.breaths_none": "Sie haben noch keine Beatmung gegeben. Drücken Sie den Beutel, um zwei Beatmungen zu geben."
+      "coach.breaths_none": "Sie haben noch keine Beatmung gegeben. Drücken Sie den Beutel, um zwei Beatmungen zu geben.",
+      "coach.ems_coming": "Drücken Sie weiter. Der Rettungswagen ist gleich da. Hören Sie erst auf, wenn der Rettungsdienst übernimmt.",
+      "coach.ems_takeover": "Der Rettungsdienst übernimmt jetzt. Sie können aufhören und zurücktreten. Gut gemacht.",
+      "coach.debrief_intro": "Schauen wir uns Ihr Training gemeinsam an. Ihre Auswertung sehen Sie vor sich."
     },
     "pl": {
       "state.idle": "Gotowość",
@@ -289,7 +295,10 @@
       "coach.look_right_first": "Nie widziałem, jak patrzysz w prawo. Spójrz w prawo, a potem powiedz, czy miejsce jest bezpieczne.",
       "coach.breaths_two_done": "Wykonano dwa oddechy.",
       "coach.breaths_one_more": "Wykonano jeden oddech. Wykonaj jeszcze jeden.",
-      "coach.breaths_none": "Nie wykonano jeszcze żadnego oddechu. Ściśnij worek, aby wykonać dwa oddechy."
+      "coach.breaths_none": "Nie wykonano jeszcze żadnego oddechu. Ściśnij worek, aby wykonać dwa oddechy.",
+      "coach.ems_coming": "Uciskaj dalej. Karetka zaraz będzie. Nie przerywaj, dopóki ratownicy nie przejmą.",
+      "coach.ems_takeover": "Ratownicy przejmują teraz pomoc. Możesz przerwać i się odsunąć. Dobra robota.",
+      "coach.debrief_intro": "Przyjrzyjmy się razem twojemu treningowi. Podsumowanie masz przed sobą."
     }
   },
   "ui_en": {

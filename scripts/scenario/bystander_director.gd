@@ -236,7 +236,8 @@ func _on_event(event: Dictionary) -> void:
 			_shock_t = _t
 			_say("anna_shock", 0.0)
 		"handover":
-			_say("marek_ems", 0.0)
+			# Not again when he has just said it as the ambulance arrived (4 Dec 2026).
+			_say("marek_ems", 30.0)
 		"clear_patient":
 			# 1.13 The trainee cleared everyone; now Anna, frightened, steps in anyway.
 			if scenario.aed_stage == NaretScenario.AEDStage.READY_TO_ANALYZE and not _intruded:

@@ -28,13 +28,15 @@ extends "res://scripts/scenario/single_witness_director.gd"
 
 ## Real public AEDs are about a minute away; 45 s of an empty scene was too long for
 ## the exercise, so the errand is shortened further.
-const HELPER_FETCH_S := 15.0
+## 4 Dec 2026 ("make the defibrillator and breathing equipment arrive earlier"): 8 s and
+## back from the 10th stroke, so both are on the stool before the 30th.
+const HELPER_FETCH_S := 8.0
 ## He is asked at the call for help now (13 Nov 2026), so 15 s would bring him back
 ## during the breathing check, before a single compression. He comes back when the
 ## first set is nearly done: he starts walking in at this stroke and the device is on
 ## the stool about when the 30th is given, in the pause where the breaths would be.
 ## The AED is used at once; the first breaths follow the next 30 compressions.
-var return_after_compressions := 22
+var return_after_compressions := 10
 ## If nobody presses at all he still comes, this long after HELPER_FETCH_S.
 const RETURN_ANYWAY_S := 90.0
 const ANNOUNCE_S := 1.8
@@ -306,7 +308,8 @@ func advance(delta: float) -> void:
 			marek.visible = true
 			aed.pick_up(marek)
 			device_picked_up.emit()
-			if not hand_over or (_hands_busy() and scenario.compression_only): _walk(_set_down_stand(), "walk_in")
+			# Compression-only CPR has no pause to hand it over in: always set down.
+			if not hand_over or scenario.compression_only: _walk(_set_down_stand(), "walk_in")
 			else: _walk(_offer_point(), "walk_offer")
 		"walk_offer":
 			if not _walk_done(): return

@@ -91,6 +91,7 @@
       "coach.report_safety": "Now tell me: is the scene safe?",
       "coach.look_both_sides_first": "I didn't see you check both sides. Please look left and right, then report whether the scene is safe.",
       "coach.scene_safe_ack": "Good, the scene is safe. Now check whether the person responds.",
+      "coach.thirty_done": "30 compressions completed.",
       "aed.pad_padleft": "Now the second pad: his left side, below the armpit.",
       "aed.pad_padright": "Now the second pad: right side of his chest, below the collarbone.",
       "aed.pad_missed": "Not on the outline yet. Try again."
@@ -180,6 +181,7 @@
       "coach.report_safety": "Sag mir jetzt: Ist die Umgebung sicher?",
       "coach.look_both_sides_first": "Ich habe nicht gesehen, dass du beide Seiten geprüft hast. Bitte schau nach links und rechts und melde dann, ob die Umgebung sicher ist.",
       "coach.scene_safe_ack": "Gut, die Umgebung ist sicher. Prüfe jetzt, ob die Person reagiert.",
+      "coach.thirty_done": "30 Kompressionen abgeschlossen.",
       "aed.pad_padleft": "Jetzt die zweite Elektrode: linke Seite, unter der Achsel.",
       "aed.pad_padright": "Jetzt die zweite Elektrode: rechte Brustseite, unter dem Schlüsselbein.",
       "aed.pad_missed": "Noch nicht auf dem Umriss. Versuch es noch einmal."
@@ -269,6 +271,7 @@
       "coach.report_safety": "Teraz powiedz mi: czy otoczenie jest bezpieczne?",
       "coach.look_both_sides_first": "Nie widziałem, że sprawdzasz obie strony. Rozejrzyj się w lewo i w prawo, a potem powiedz, czy otoczenie jest bezpieczne.",
       "coach.scene_safe_ack": "Dobrze, otoczenie jest bezpieczne. Teraz sprawdź, czy osoba reaguje.",
+      "coach.thirty_done": "30 uciśnięć wykonanych.",
       "aed.pad_padleft": "Teraz druga elektroda: lewy bok, pod pachą.",
       "aed.pad_padright": "Teraz druga elektroda: prawa strona klatki piersiowej, pod obojczykiem.",
       "aed.pad_missed": "Jeszcze nie na konturze. Spróbuj jeszcze raz."

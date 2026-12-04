@@ -34,8 +34,13 @@ func run() -> Array[String]:
 	var placed_pose: Transform3D = device.placed_transform()
 	check(placed_pose.origin.distance_to(device.mouth_local()) < 0.04, "placed pose puts the mask over mouth and nose")
 	check(placed_pose.basis.y.is_equal_approx(Vector3.UP), "the mask's rim lies flat on the face")
-	var bag_at: Vector3 = placed_pose * BVM.BAG_OFFSET
-	check(bag_at.z > placed_pose.origin.z + 0.15 and absf(bag_at.y - placed_pose.origin.y - BVM.BAG_PIVOT_Y_M) < 0.01, "the bag is bent 90 degrees at the valve, toward the chin and chest (4 Dec 2026)")
+	var bag_at: Vector3 = placed_pose * device.bag_offset
+	check(absf(absf(bag_at.x - placed_pose.origin.x) - BVM.BAG_REACH_M) < 0.01 and absf(bag_at.z - placed_pose.origin.z) < 0.01 and absf(bag_at.y - placed_pose.origin.y - BVM.BAG_PIVOT_Y_M) < 0.01, "the bag is bent 90 degrees at the valve, to the side of the mask, not toward the chest")
+	for side in [1, -1]:
+		device.set_bag_side(side)
+		var to_side: Vector3 = placed_pose * device.bag_offset - placed_pose.origin
+		check(signf(to_side.x) == side, "the bag can lie on either side (%d)" % side)
+	device.set_bag_side(1)
 	var bend := device.find_child("BagBend", true, false) as Node3D
 	check(bend != null and bend.get_child_count() > 0, "the bag's parts hang from the bend")
 	check(is_equal_approx(placed_pose.basis.determinant(), 1.0), "placed pose is a proper rotation")
@@ -49,7 +54,7 @@ func run() -> Array[String]:
 	# The palm that puts the mask's rim at a given point (the device hangs from the hold).
 	var rim_from_palm: Vector3 = device._hold_offset.origin
 	check(device._hold_offset.basis.is_equal_approx(device.spot_transform().basis), "taken with an unturned hand, it keeps the turn it had on the stool")
-	check((device._hold_offset * BVM.BAG_OFFSET).distance_to(Vector3(0, -BVM.GRIP_OUT_M, 0)) < 0.001, "the bag's middle sits just in front of the palm")
+	check((device._hold_offset * device.bag_offset).distance_to(Vector3(0, -BVM.GRIP_OUT_M, 0)) < 0.001, "the bag's middle sits just in front of the palm")
 	var over_chest := Transform3D(Basis(), to_world * (Vector3(0.0, 0.3, 0.0) - rim_from_palm))
 	device.touch("left", over_chest, true, true)
 	device.touch("left", over_chest, false, true) # hand opened over the chest
@@ -73,7 +78,7 @@ func run() -> Array[String]:
 	device.squeeze_without_seal.connect(func(): no_seal[0] += 1)
 	var placed: Transform3D = device.transform
 	var mask_palm: Vector3 = placed * Vector3(0.0, 0.03, 0.0) + Vector3(0.04, 0.0, 0.0)
-	var bag_palm: Vector3 = placed * BVM.BAG_OFFSET + Vector3(0.05, 0.0, 0.0)
+	var bag_palm: Vector3 = placed * device.bag_offset + Vector3(0.05, 0.0, 0.0)
 	for i in 50: device.feed(mask_palm, bag_palm, true, 0.02)   # 1 s grip
 	for i in 30: device.feed(mask_palm, bag_palm, false, 0.02)  # release, 0.6 s open
 	check(breaths[0] == 1, "a one-second squeeze with the mask held is one breath")

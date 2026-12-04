@@ -184,10 +184,15 @@ func _ready() -> void:
 	# One short sentence when the AED is there, and the pads only after it is switched
 	# on (see aed.spoke below). The former text explained power, both pads, the outlines
 	# and the whole shock pattern in one 40 s speech that every CPR prompt cut off.
+	# 4 Dec 2026: the AED and the mask come earlier, during the first 30 compressions. The
+	# first two breaths are given without waiting for the AED; "the AED is here" follows
+	# them (_update_aed_arrival). Arriving later, it is announced at once as before.
 	director.device_delivered.connect(func():
-		var guidance := NaretTrainingCoach.instruction("aed_arrived", _language)
-		_toast(guidance)
-		if not _smoke_mode: audio_manager.speak(guidance, _language, "", "instructor"))
+		if scenario.state == NaretScenario.State.CPR and scenario.cycles == 0 and not scenario.compression_only:
+			_aed_arrival_pending = true
+			print("NARET_AED arrival announced after the first breaths")
+		else:
+			_announce_aed_arrival())
 	# The instructor is a speaker, not a second rescuer in the scenario.
 	$Instructor.patient = mannequin
 	$Instructor.attention = "trainee"
@@ -1496,6 +1501,7 @@ func _process(delta: float) -> void:
 			audio_manager.instructor_voice = "dispatcher" if _dispatcher_guides() else ""
 		_update_call_dialog()
 		_update_pad_coach()
+		_update_aed_arrival()
 		# An errand that ends without the delivery still leaves the mask on its place.
 		if bvm and bvm.is_carried() and director and not director.presenting: bvm.set_down_on_spot()
 	# Stall detector (2026-11-03): two Java out-of-memory crashes came from camera frames
@@ -1642,6 +1648,7 @@ func _clear_training_session() -> void:
 	_unclassified_spoken_step = ""
 	_last_heard_report = ""
 	_aed_announced = false
+	_aed_arrival_pending = false
 	_last_compression_ms = 0
 	if interaction: interaction.rearm_cpr_cycle()
 	logger.reset()
@@ -1927,6 +1934,20 @@ func _update_pad_coach() -> void:
 	_pad_hint_ms = now
 	_toast(line)
 	audio_manager.speak(line, _language, "", "instructor")
+
+var _aed_arrival_pending := false
+
+func _announce_aed_arrival() -> void:
+	_aed_arrival_pending = false
+	_aed_announced = true
+	var guidance := NaretTrainingCoach.instruction("aed_arrived", _language)
+	_toast(guidance)
+	if not _smoke_mode: audio_manager.speak(guidance, _language, "", "instructor")
+
+func _update_aed_arrival() -> void:
+	if not _aed_arrival_pending or scenario == null: return
+	if scenario.state != NaretScenario.State.CPR or scenario.compression_only or scenario.cycles >= 1:
+		_announce_aed_arrival()
 
 ## The steps that wait for the end of the call.
 const CALL_LOCKED_ACTIONS := ["check_breathing", "compression", "ventilation", "compression_only", "handover",
@@ -2461,14 +2482,20 @@ func _announce_coach_step() -> void:
 	# used to cut off the AED instructions every time the count passed 30.
 	# The same while Marek is on his way in with it: he arrives at the end of the first
 	# 30 compressions, and "now two breaths" would be cut off by "the AED is here".
-	var arriving: bool = director != null and director.get("presenting") == true
-	if (arriving or (scenario.aed_available and not scenario.aed_attached)) and key in ["breaths", "breath_one", "breath_two", "compressions", "compression_only"]:
+	# (4 Dec 2026: no longer while Marek is still on his way or the announcement waits for
+	# the first breaths: the breaths are given without waiting for him.)
+	if _aed_announced and scenario.aed_available and not scenario.aed_attached and key in ["breaths", "breath_one", "breath_two", "compressions", "compression_only"]:
 		return
 	# Replies requested during the previous step must not follow its replacement.
 	llm.cancel_pending()
 	observation_interpreter.cancel_pending()
 	if key in ["breaths", "breath_one", "breath_two", "compressions", "compression_only"]:
 		audio_manager.stop_speech()
+	# 4 Dec 2026: the count is closed in the instructor's own voice first, "30 compressions
+	# completed.", then the breaths. One after the other: the queue keeps a person's line
+	# ahead of the step instruction and never plays two at once.
+	if key == "breaths":
+		audio_manager.speak(NaretLanguage.text("coach.thirty_done", _language), _language, "", "instructor_request")
 	_last_coach_step = key
 	_unclassified_spoken_step = ""
 	print("NARET_COACH_STEP ", key, " count=", scenario.cycle_compressions)

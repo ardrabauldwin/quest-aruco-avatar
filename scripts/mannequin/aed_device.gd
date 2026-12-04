@@ -351,10 +351,10 @@ func _announce(scenario: NaretScenario, language: String) -> void:
 	elif _attached:
 		var now := Time.get_ticks_msec() / 1000.0
 		if now < _shocked_until:
-			# "Shock delivered" is shown, not spoken (14 Nov 2026): as a spoken line it came
-			# after the instructor's "resume compressions". The sign over the device appears
-			# with the shock itself (_show_shock_sign), and the instructor speaks at once.
-			key = ""
+			# "Shock delivered" is spoken again (4 Dec 2026), and the instructor's "resume
+			# compressions" waits for it (device_voice_pending), so they never overlap. The
+			# sign over the device still appears with the shock itself.
+			key = "aed_shocked"
 		elif scenario.state == NaretScenario.State.RECOVERY:
 			key = "aed_no_shock"
 		elif scenario.state == NaretScenario.State.AED:
@@ -396,7 +396,7 @@ func device_voice_pending() -> bool:
 	## it. The instructor waits for this before his next prompt
 	## (main._announce_coach_step). "Shock delivered" is shown, not spoken, so the shock
 	## itself does not make him wait.
-	return (_voice != null and _voice.playing) or not _queued_voice.is_empty()
+	return (_voice != null and _voice.playing) or not _queued_voice.is_empty() 		or (Time.get_ticks_msec() / 1000.0 < _shocked_until and _last_voice != "aed_shocked")
 
 func is_speaking() -> bool:
 	return (_voice != null and (_voice.playing or not _queued_voice.is_empty())) or (external_speech_busy.is_valid() and external_speech_busy.call())

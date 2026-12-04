@@ -901,6 +901,21 @@
       "text": "Good, the scene is safe. Now check whether the person responds.",
       "language": "en",
       "path": "res://assets/audio/coaching/en/coach_scene_safe_ack.wav"
+    },
+    {
+      "text": "30 Kompressionen abgeschlossen.",
+      "language": "de",
+      "path": "res://assets/audio/coaching/de/coach_thirty_done.wav"
+    },
+    {
+      "text": "30 uciśnięć wykonanych.",
+      "language": "pl",
+      "path": "res://assets/audio/coaching/pl/coach_thirty_done.wav"
+    },
+    {
+      "text": "30 compressions completed.",
+      "language": "en",
+      "path": "res://assets/audio/coaching/en/coach_thirty_done.wav"
     }
   ]
 }

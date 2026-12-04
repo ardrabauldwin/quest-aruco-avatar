@@ -69,9 +69,29 @@ const PLACED_TILT_RAD := 0.611
 ## face, instead of standing up from it. A negative angle bends toward +X.
 const BAG_PIVOT_Y_M := 0.075
 const BAG_BEND_RAD := -PI / 2.0
+## Later on 4 Dec 2026 ("position the breathing bag to the side of the mask, rather than
+## pointing towards the patient's chest"): still 90 degrees at the valve, but sideways,
+## level with the face, toward the trainee's side. The bend turns about the model's X
+## (nose to chin) instead of its Z; the side is chosen when the mask is seated, from where
+## the hand holding the bag is (+1: the patient's +X side, -1: his -X side).
+const BAG_REACH_M := 0.165
+var bag_side := 1
+var _bend_pivot: Node3D
 ## Middle of the bag in the device's frame: 16.5 cm past the valve, along +X. (Straight
 ## up it was (0, 0.24, 0); with the 55 degree bend toward -X, (-0.135, 0.170, 0).)
-const BAG_OFFSET := Vector3(0.165, BAG_PIVOT_Y_M, 0.0)
+var bag_offset := Vector3(0.0, BAG_PIVOT_Y_M, -BAG_REACH_M)
+
+## Model +Z lies along the patient's -X when seated (placed_transform), so the bag goes to
+## the patient's side `side` along the model's -side Z.
+static func bend_basis(side: int) -> Basis:
+	return Basis(Vector3(1, 0, 0), -side * PI / 2.0)
+
+func set_bag_side(side: int) -> void:
+	bag_side = 1 if side >= 0 else -1
+	bag_offset = Vector3(0.0, BAG_PIVOT_Y_M, -bag_side * BAG_REACH_M)
+	if is_instance_valid(_bend_pivot):
+		var at := Vector3(0.0, BAG_PIVOT_Y_M, 0.0)
+		_bend_pivot.transform = Transform3D(bend_basis(bag_side), at) * Transform3D(Basis(), -at)
 ## 4 Dec 2026 ("once placed on the patient's face, keep it attached there. Currently, it
 ## comes back into my hand"): a hand that closed on the bag and moved away took the mask
 ## off the face; while squeezing, a tracked hand drifts that far. Now the placed mask
@@ -205,10 +225,11 @@ func _follow_carrier() -> void:
 	var hand: Vector3 = _carrier.call("left_hand_position") if _carrier.has_method("left_hand_position") else _carrier.global_position + Vector3(0.0, 0.8, 0.0)
 	var forward := (-_carrier.global_basis.z).slide(Vector3.UP)
 	if forward.length_squared() < 0.0001: forward = Vector3.FORWARD
-	# The bag (model +X) up in the hand, the mask hanging below it.
-	var up := Vector3.UP
-	var basis := Basis(up, forward.normalized(), up.cross(forward.normalized()))
-	_carry_proxy.global_transform = Transform3D(basis, hand - basis * BAG_OFFSET)
+	# The bag (along the model's -bag_side Z) up in the hand, the mask hanging below it.
+	var x := forward.normalized()
+	var z := Vector3.DOWN * bag_side
+	var basis := Basis(x, z.cross(x), z)
+	_carry_proxy.global_transform = Transform3D(basis, hand - basis * bag_offset)
 
 ## Set down with the AED: from his hand onto its place, waiting there for the breaths.
 func set_down_on_spot() -> void:
@@ -398,7 +419,8 @@ func _bend_bag(model: Node3D) -> void:
 	var pivot := Node3D.new()
 	pivot.name = "BagBend"
 	var at := Vector3(0.0, BAG_PIVOT_Y_M, 0.0)
-	pivot.transform = Transform3D(Basis(Vector3(0, 0, 1), BAG_BEND_RAD), at) * Transform3D(Basis(), -at)
+	pivot.transform = Transform3D(bend_basis(bag_side), at) * Transform3D(Basis(), -at)
+	if model == _model: _bend_pivot = pivot
 	var parts: Array[Node] = []
 	for part in model.find_children("*", "MeshInstance3D", true, false):
 		if not String(part.name).begins_with("Mask") and part.get_parent() != null:
@@ -424,7 +446,7 @@ var _hold_offset := Transform3D.IDENTITY
 
 func _take_hold(palm_world: Transform3D) -> void:
 	var turn := (palm_world.affine_inverse() * global_transform).basis.orthonormalized()
-	_hold_offset = Transform3D(turn, Vector3(0.0, -GRIP_OUT_M, 0.0) - turn * BAG_OFFSET)
+	_hold_offset = Transform3D(turn, Vector3(0.0, -GRIP_OUT_M, 0.0) - turn * bag_offset)
 
 func mouth_local() -> Vector3:
 	var mouth := _mannequin.get_node_or_null("MouthZone") as Node3D if _mannequin else null
@@ -514,7 +536,7 @@ func touch(pointer_id: String, palm_world: Transform3D, grabbing: bool, was_grab
 	match state:
 		State.OFFERED:
 			# At the bag, where a hand takes it, or at the mask.
-			if grabbing and not was_grabbing and minf(palm_local.distance_to(_spot * BAG_OFFSET), palm_local.distance_to(_spot.origin)) <= GRAB_REACH_M:
+			if grabbing and not was_grabbing and minf(palm_local.distance_to(_spot * bag_offset), palm_local.distance_to(_spot.origin)) <= GRAB_REACH_M:
 				state = State.HELD
 				holder = pointer_id
 				_held_seen_s = _clock
@@ -550,6 +572,9 @@ func touch(pointer_id: String, palm_world: Transform3D, grabbing: bool, was_grab
 			var rim_offset: Vector3 = rim - placed_transform().origin
 			if (_taken_from != "face" or _left_origin) and mask_on_target(rim_offset):
 				holder = ""
+				# The bag lies on the side where the hand holding it is (the trainee's side).
+				var side_x: float = palm_local.x - placed_transform().origin.x
+				if absf(side_x) > 0.02: set_bag_side(1 if side_x > 0.0 else -1)
 				state = State.PLACED
 				_placed_breaths = 0
 				_return_at_s = INF
@@ -561,7 +586,7 @@ func touch(pointer_id: String, palm_world: Transform3D, grabbing: bool, was_grab
 				placed.emit()
 			return true
 		State.PLACED:
-			var bag_centre: Vector3 = transform * BAG_OFFSET
+			var bag_centre: Vector3 = transform * bag_offset
 			if not grabbing:
 				_grab_from.erase(pointer_id)
 				return false
@@ -608,7 +633,7 @@ func tick(delta: float) -> void:
 		_set_squeeze(0.0)
 		return
 	var mask_centre: Vector3 = transform * Vector3(0.0, 0.03, 0.0)
-	var bag_centre: Vector3 = transform * BAG_OFFSET
+	var bag_centre: Vector3 = transform * bag_offset
 	var seal := ""
 	var squeezer := ""
 	for id in _hands:
